@@ -1,0 +1,26 @@
+# Ori — Startup Website
+
+Ori için hazırlanmış, Türkçe, responsive ve GitHub Pages uyumlu statik startup web sitesi.
+
+## Dosyalar
+
+- `index.html` — sayfa yapısı ve içerik
+- `styles.css` — koyu/premium tasarım ve responsive düzen
+- `script.js` — mobil menü, yıl bilgisi ve e-posta ile iletişim formu
+
+## GitHub Pages üzerinde yayınlama
+
+1. GitHub'da yeni bir repository oluşturun (ör. `ori-website`).
+2. Bu klasördeki dosyaların tamamını repository'nin ana dizinine yükleyin.
+3. Repository içinde **Settings → Pages** bölümüne gidin.
+4. **Build and deployment** altında `Deploy from a branch` seçin.
+5. Branch olarak `main`, klasör olarak `/ (root)` seçip **Save**'e basın.
+6. Birkaç dakika sonra GitHub Pages adresiniz yayınlanır.
+
+## Yayına almadan önce düzenleyin
+
+`script.js` içinde `hello@ori.studio` adresini kendi e-posta adresinizle değiştirin. Aynı adresi `index.html` içindeki iletişim bölümünde de güncelleyin.
+
+İletişim formu bir backend kullanmaz; ziyaretçinin varsayılan e-posta uygulamasında doldurulmuş bir e-posta taslağı açar. Gerçek sunucu taraflı form gönderimi için Formspree, Netlify Forms veya kendi API'niz entegre edilebilir.
+
+Google Fonts bağlantısı internet bağlantısı gerektirir; fontlar yüklenemezse sistem fontları kullanılır.
