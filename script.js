@@ -19,7 +19,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 document.getElementById('contactForm').addEventListener('submit', event => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
-  const recipient = 'hello@ori.studio'; // Yayına almadan önce kendi e-posta adresinizle değiştirin.
+  const recipient = 'orwinyath@gmail.com';
   const subject = encodeURIComponent(`Ori web sitesi — ${form.get('service')}`);
   const body = encodeURIComponent(
     `Ad: ${form.get('name')}\nE-posta: ${form.get('email')}\nKonu: ${form.get('service')}\n\nProje:\n${form.get('message')}`
