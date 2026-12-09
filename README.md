@@ -24,3 +24,9 @@ Ori için hazırlanmış, Türkçe, responsive ve GitHub Pages uyumlu statik sta
 İletişim formu bir backend kullanmaz; ziyaretçinin varsayılan e-posta uygulamasında doldurulmuş bir e-posta taslağı açar. Gerçek sunucu taraflı form gönderimi için Formspree, Netlify Forms veya kendi API'niz entegre edilebilir.
 
 Google Fonts bağlantısı internet bağlantısı gerektirir; fontlar yüklenemezse sistem fontları kullanılır.
+
+## Dil desteği (TR / EN)
+
+Site Türkçe ve İngilizce çalışır. Türkçe metinler `index.html` içinde, İngilizce karşılıklar `script.js` içindeki `EN` sözlüğündedir.
+
+Dil seçimi sırası: bağlantıdaki `?lang=en` / `?lang=tr` → ziyaretçinin menüden daha önce yaptığı seçim → Türkiye saat dilimi veya Türkçe tarayıcı dili ise Türkçe, diğer herkese İngilizce. Sağ üstteki TR / EN menüsüyle her zaman değiştirilebilir.

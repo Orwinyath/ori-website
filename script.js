@@ -1,29 +1,210 @@
+// ---------- Dil (TR / EN) ----------
+// Türkçe metinler doğrudan index.html içinde durur; İngilizce karşılıklar burada.
+const EN = {
+  'meta.title': 'Ori — Let’s build the digital future together',
+  'meta.description': 'Ori — AI, software, web design, e-commerce and digital growth solutions.',
+  'meta.ogDescription': 'From AI to e-commerce, smart digital solutions for your brand.',
+  'aria.brand': 'Ori home',
+  'aria.nav': 'Main menu',
+  'aria.visual': 'Ori digital technology illustration',
+  'aria.ticker': 'Service areas',
+  'menu.open': 'Open menu',
+  'menu.close': 'Close menu',
+
+  'nav.solutions': 'Solutions',
+  'nav.approach': 'Our approach',
+  'nav.process': 'Process',
+  'nav.cta': 'Let’s talk about your project <span>↗</span>',
+
+  'hero.eyebrow': 'TAKE YOUR IDEA INTO THE FUTURE',
+  'hero.title': 'Digitally,<br>one step <span class="gradient-text">ahead.</span>',
+  'hero.lead': 'We bring together artificial intelligence, software and creative digital experiences. For your brand, we design not only for today but for tomorrow.',
+  'hero.cta': 'Let’s build together <span>↗</span>',
+  'hero.more': 'What do we do? <span>↓</span>',
+  'hero.proof': 'From idea to launch, one digital partner.',
+  'hero.bottom': 'TOMORROW’S TECHNOLOGY, TODAY’S IDEA',
+  'card.ai': 'Smart solutions',
+  'card.code': 'Digital products',
+  'card.growth': 'Measurable growth',
+
+  'services.eyebrow': 'WHAT WE DO',
+  'services.title': 'Expanding what’s<br>possible with <span class="gradient-text">technology.</span>',
+  'services.lead': 'We understand what your business needs and match the right technology with the right idea.',
+  's1.title': 'AI<br>solutions',
+  's1.text': 'AI-powered systems that speed up your workflows and help you engage with customers more intelligently.',
+  's2.title': 'Software &<br>automation',
+  's2.text': 'Custom web applications, workflows and efficiency-focused software built around your needs.',
+  's3.title': 'Web design<br>& experience',
+  's3.text': 'Fast, accessible, conversion-focused websites that make your brand look strong.',
+  's4.title': 'E-commerce<br>platforms',
+  's4.text': 'Sales-ready stores and integrations that bring your products to customers online.',
+  's5.title': 'Advertising &<br>digital growth',
+  's5.text': 'Campaigns that reach the right audience, content strategies and performance tracking.',
+  's6.title': 'As unique as<br>your <span class="gradient-text">needs.</span>',
+  's6.text': 'Instead of ready-made templates, we design solutions shaped around your goals.',
+  's6.link': 'Tell us your idea <span>↗</span>',
+  'service.link': 'Let’s explore <span>↗</span>',
+
+  'approach.eyebrow': 'THE ORI APPROACH',
+  'approach.title': 'Technology isn’t<br>just a tool.<br><span class="gradient-text">It’s your edge.</span>',
+  'approach.text': 'We believe every project has a real need behind it, waiting to be solved. We listen first, then build a strategy and develop digital products that actually work.',
+  'p1.title': 'Human-centred',
+  'p1.text': 'We start from real needs.',
+  'p2.title': 'Smart technology',
+  'p2.text': 'The right technology in the right place.',
+  'p3.title': 'Continuous improvement',
+  'p3.text': 'We measure, learn and improve.',
+
+  'process.eyebrow': 'HOW WE WORK',
+  'process.title': 'A clear idea.<br><span class="gradient-text">A solid process.</span>',
+  'process.lead': 'With transparent communication and planned steps, we turn your idea into a working digital solution.',
+  'step1.title': 'Discovery',
+  'step1.text': 'We define your goals, needs and priorities together.',
+  'step2.title': 'Strategy',
+  'step2.text': 'We plan the roadmap, scope and technologies that fit you.',
+  'step3.title': 'Production',
+  'step3.text': 'We move design and development forward with your feedback.',
+  'step4.title': 'Launch',
+  'step4.text': 'We bring your solution to life and track its growth together.',
+
+  'contact.eyebrow': 'THE NEXT STEP',
+  'contact.title': 'Got an idea?<br><span class="gradient-text">Let’s talk.</span>',
+  'contact.lead': 'Describe your project in a few sentences, and let’s see what we can build together.',
+  'contact.label': 'PROJECTS & PARTNERSHIPS',
+  'form.name': 'Your name',
+  'form.namePh': 'Enter your name',
+  'form.email': 'Your email address',
+  'form.emailPh': 'you@example.com',
+  'form.service': 'What do you need help with?',
+  'form.message': 'Tell us about your project',
+  'form.messagePh': 'Share the idea you have in mind...',
+  'form.submit': 'Prepare message <span>↗</span>',
+  'form.note': 'The button opens your email app with your message ready to send.',
+  'form.status': 'Opening your email app...',
+  'opt.ai': 'AI solutions',
+  'opt.software': 'Software & automation',
+  'opt.web': 'Web design',
+  'opt.ecom': 'E-commerce platform',
+  'opt.ads': 'Advertising & digital growth',
+  'opt.other': 'Other / Not sure yet',
+
+  'footer.rights': 'All rights reserved.',
+  'footer.contact': 'Contact',
+  'footer.top': 'Back to top ↑',
+
+  'mail.subject': 'Ori website',
+  'mail.name': 'Name',
+  'mail.email': 'Email',
+  'mail.topic': 'Topic',
+  'mail.project': 'Project'
+};
+
+const TR_EXTRA = {
+  'menu.open': 'Menüyü aç',
+  'menu.close': 'Menüyü kapat',
+  'form.status': 'E-posta uygulamanız açılıyor...',
+  'mail.subject': 'Ori web sitesi',
+  'mail.name': 'Ad',
+  'mail.email': 'E-posta',
+  'mail.topic': 'Konu',
+  'mail.project': 'Proje'
+};
+
+const STORAGE_KEY = 'ori-lang';
+const metaDesc = document.querySelector('meta[name="description"]');
+const ogTitle = document.querySelector('meta[property="og:title"]');
+const ogDesc = document.querySelector('meta[property="og:description"]');
+
+// Sayfadaki Türkçe orijinalleri sakla
+const textNodes = document.querySelectorAll('[data-i18n]');
+const phNodes = document.querySelectorAll('[data-i18n-ph]');
+const ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+textNodes.forEach(n => { n.dataset.tr = n.innerHTML; });
+phNodes.forEach(n => { n.dataset.trPh = n.placeholder; });
+ariaNodes.forEach(n => { n.dataset.trAria = n.getAttribute('aria-label'); });
+const TR_META = { title: document.title, description: metaDesc.content, ogTitle: ogTitle.content, ogDescription: ogDesc.content };
+
+let currentLang = 'tr';
+const t = key => (currentLang === 'en' ? EN[key] : TR_EXTRA[key]) ?? key;
+
+function detectLanguage() {
+  // 1) Bağlantıda ?lang=en / ?lang=tr varsa onu kullan
+  const fromUrl = new URLSearchParams(location.search).get('lang');
+  if (fromUrl === 'tr' || fromUrl === 'en') return fromUrl;
+  // 2) Ziyaretçi daha önce menüden seçtiyse onu hatırla
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'tr' || saved === 'en') return saved;
+  } catch (e) { /* depolama kapalı olabilir */ }
+  // 3) Konum: Türkiye saat dilimindeyse Türkçe
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+  if (tz === 'Europe/Istanbul' || tz === 'Asia/Istanbul') return 'tr';
+  // 4) Tarayıcı dili Türkçeyse Türkçe, diğer herkes için İngilizce
+  const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  return langs.some(l => /^tr\b/i.test(l)) ? 'tr' : 'en';
+}
+
+function applyLanguage(lang) {
+  currentLang = lang === 'en' ? 'en' : 'tr';
+  const en = currentLang === 'en';
+  document.documentElement.lang = currentLang;
+
+  textNodes.forEach(n => { n.innerHTML = en ? (EN[n.dataset.i18n] ?? n.dataset.tr) : n.dataset.tr; });
+  phNodes.forEach(n => { n.placeholder = en ? (EN[n.dataset.i18nPh] ?? n.dataset.trPh) : n.dataset.trPh; });
+  ariaNodes.forEach(n => { n.setAttribute('aria-label', en ? (EN[n.dataset.i18nAria] ?? n.dataset.trAria) : n.dataset.trAria); });
+
+  document.title = en ? EN['meta.title'] : TR_META.title;
+  metaDesc.content = en ? EN['meta.description'] : TR_META.description;
+  ogTitle.content = en ? EN['meta.title'] : TR_META.ogTitle;
+  ogDesc.content = en ? EN['meta.ogDescription'] : TR_META.ogDescription;
+
+  const isOpen = nav.classList.contains('open');
+  menuButton.setAttribute('aria-label', t(isOpen ? 'menu.close' : 'menu.open'));
+
+  document.querySelectorAll('.lang-switch button').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang));
+  });
+  document.getElementById('formStatus').textContent = '';
+}
+
+// ---------- Menü ----------
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 
 menuButton.addEventListener('click', () => {
   const isOpen = nav.classList.toggle('open');
   menuButton.setAttribute('aria-expanded', String(isOpen));
-  menuButton.setAttribute('aria-label', isOpen ? 'Menüyü kapat' : 'Menüyü aç');
+  menuButton.setAttribute('aria-label', t(isOpen ? 'menu.close' : 'menu.open'));
 });
 
 nav.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => {
     nav.classList.remove('open');
     menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', t('menu.open'));
   });
 });
 
+document.querySelectorAll('.lang-switch button').forEach(button => {
+  button.addEventListener('click', () => {
+    applyLanguage(button.dataset.lang);
+    try { localStorage.setItem(STORAGE_KEY, currentLang); } catch (e) { /* yoksay */ }
+  });
+});
+
+applyLanguage(detectLanguage());
+
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// ---------- İletişim formu ----------
 document.getElementById('contactForm').addEventListener('submit', event => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
   const recipient = 'orwinyath@gmail.com';
-  const subject = encodeURIComponent(`Ori web sitesi — ${form.get('service')}`);
+  const subject = encodeURIComponent(`${t('mail.subject')} — ${form.get('service')}`);
   const body = encodeURIComponent(
-    `Ad: ${form.get('name')}\nE-posta: ${form.get('email')}\nKonu: ${form.get('service')}\n\nProje:\n${form.get('message')}`
+    `${t('mail.name')}: ${form.get('name')}\n${t('mail.email')}: ${form.get('email')}\n${t('mail.topic')}: ${form.get('service')}\n\n${t('mail.project')}:\n${form.get('message')}`
   );
-  document.getElementById('formStatus').textContent = 'E-posta uygulamanız açılıyor...';
+  document.getElementById('formStatus').textContent = t('form.status');
   window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
 });

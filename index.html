@@ -17,77 +17,80 @@
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Ori ana sayfa"><span class="brand-mark">o</span><span>ori<span class="brand-dot">.</span></span></a>
-    <button class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav" aria-label="Ana menü">
-      <a href="#cozumler">Çözümler</a><a href="#yaklasim">Yaklaşımımız</a><a href="#surec">Süreç</a><a href="#iletisim" class="nav-cta">Projenizi konuşalım <span>↗</span></a>
+    <a class="brand" href="#top" aria-label="Ori ana sayfa" data-i18n-aria="aria.brand"><span class="brand-mark">o</span><span>ori<span class="brand-dot">.</span></span></a>
+    <nav class="nav" aria-label="Ana menü" data-i18n-aria="aria.nav">
+      <a href="#cozumler" data-i18n="nav.solutions">Çözümler</a><a href="#yaklasim" data-i18n="nav.approach">Yaklaşımımız</a><a href="#surec" data-i18n="nav.process">Süreç</a><a href="#iletisim" class="nav-cta" data-i18n="nav.cta">Projenizi konuşalım <span>↗</span></a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" aria-pressed="true" title="Türkçe">TR</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+    </div>
+    <button class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
   </header>
 
   <main id="top">
     <section class="hero section-wrap">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> FİKRİNİZİ GELECEĞE TAŞIYIN</div>
-        <h1>Dijital dünyada<br>bir adım <span class="gradient-text">önde.</span></h1>
-        <p class="hero-lead">Yapay zekâ, yazılım ve yaratıcı dijital deneyimleri bir araya getiriyoruz. Markanız için sadece bugünü değil, yarını da tasarlıyoruz.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#iletisim">Birlikte üretelim <span>↗</span></a><a class="text-link" href="#cozumler">Neler yapıyoruz? <span>↓</span></a></div>
-        <div class="hero-proof"><div class="proof-avatars"><i>O</i><i>R</i><i>I</i></div><span>Fikirden yayına, tek bir dijital partner.</span></div>
+        <div class="eyebrow"><span class="pulse"></span> <span data-i18n="hero.eyebrow">FİKRİNİZİ GELECEĞE TAŞIYIN</span></div>
+        <h1 data-i18n="hero.title">Dijital dünyada<br>bir adım <span class="gradient-text">önde.</span></h1>
+        <p class="hero-lead" data-i18n="hero.lead">Yapay zekâ, yazılım ve yaratıcı dijital deneyimleri bir araya getiriyoruz. Markanız için sadece bugünü değil, yarını da tasarlıyoruz.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#iletisim" data-i18n="hero.cta">Birlikte üretelim <span>↗</span></a><a class="text-link" href="#cozumler" data-i18n="hero.more">Neler yapıyoruz? <span>↓</span></a></div>
+        <div class="hero-proof"><div class="proof-avatars"><i>O</i><i>R</i><i>I</i></div><span data-i18n="hero.proof">Fikirden yayına, tek bir dijital partner.</span></div>
       </div>
-      <div class="hero-visual" aria-label="Ori dijital teknoloji illüstrasyonu">
+      <div class="hero-visual" aria-label="Ori dijital teknoloji illüstrasyonu" data-i18n-aria="aria.visual">
         <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
         <div class="core-glow"></div>
         <div class="core"><span>o</span><small>ORI INTELLIGENCE</small></div>
-        <div class="float-card card-ai"><span class="mini-icon">✳</span><div><b>AI-powered</b><small>Akıllı çözümler</small></div><span class="live-dot"></span></div>
-        <div class="float-card card-code"><span class="code-symbol">&lt;/&gt;</span><div><b>Build & create</b><small>Dijital ürünler</small></div></div>
-        <div class="float-card card-growth"><span class="growth-icon">↗</span><div><b>Growth mindset</b><small>Ölçülebilir büyüme</small></div></div>
+        <div class="float-card card-ai"><span class="mini-icon">✳</span><div><b>AI-powered</b><small data-i18n="card.ai">Akıllı çözümler</small></div><span class="live-dot"></span></div>
+        <div class="float-card card-code"><span class="code-symbol">&lt;/&gt;</span><div><b>Build & create</b><small data-i18n="card.code">Dijital ürünler</small></div></div>
+        <div class="float-card card-growth"><span class="growth-icon">↗</span><div><b>Growth mindset</b><small data-i18n="card.growth">Ölçülebilir büyüme</small></div></div>
         <div class="visual-caption">IDEAS INTO IMPACT <span>✦</span> EST. 2026</div>
       </div>
-      <div class="hero-bottom"><span>01 / 04</span><div class="hero-line"></div><span>YARININ TEKNOLOJİSİ, BUGÜNÜN FİKRİ</span></div>
+      <div class="hero-bottom"><span>01 / 04</span><div class="hero-line"></div><span data-i18n="hero.bottom">YARININ TEKNOLOJİSİ, BUGÜNÜN FİKRİ</span></div>
     </section>
 
-    <section class="ticker" aria-label="Hizmet alanları"><div class="ticker-track"><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>SOFTWARE DEVELOPMENT</span><i>✳</i><span>DIGITAL COMMERCE</span><i>✳</i><span>CREATIVE DESIGN</span><i>✳</i><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>SOFTWARE DEVELOPMENT</span><i>✳</i></div></section>
+    <section class="ticker" aria-label="Hizmet alanları" data-i18n-aria="aria.ticker"><div class="ticker-track"><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>SOFTWARE DEVELOPMENT</span><i>✳</i><span>DIGITAL COMMERCE</span><i>✳</i><span>CREATIVE DESIGN</span><i>✳</i><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>SOFTWARE DEVELOPMENT</span><i>✳</i></div></section>
 
     <section class="section section-wrap" id="cozumler">
-      <div class="section-heading"><div><div class="eyebrow">NE YAPIYORUZ?</div><h2>Teknolojiyle mümkün<br>olanı <span class="gradient-text">genişletiyoruz.</span></h2></div><p>İşletmenizin ihtiyaçlarını anlıyor, doğru teknolojiyi doğru fikirle buluşturuyoruz.</p></div>
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="services.eyebrow">NE YAPIYORUZ?</div><h2 data-i18n="services.title">Teknolojiyle mümkün<br>olanı <span class="gradient-text">genişletiyoruz.</span></h2></div><p data-i18n="services.lead">İşletmenizin ihtiyaçlarını anlıyor, doğru teknolojiyi doğru fikirle buluşturuyoruz.</p></div>
       <div class="services-grid">
-        <article class="service-card service-featured"><div class="service-top"><span class="service-number">01</span><span class="service-icon">✳</span></div><h3>Yapay zekâ<br>çözümleri</h3><p>İş süreçlerinizi hızlandıran, müşterilerinizle daha akıllı etkileşim kuran AI destekli sistemler.</p><a href="#iletisim" class="service-link">Keşfedelim <span>↗</span></a><div class="card-orb"></div></article>
-        <article class="service-card"><div class="service-top"><span class="service-number">02</span><span class="service-icon">⌘</span></div><h3>Yazılım &<br>otomasyon</h3><p>İhtiyacınıza özel web uygulamaları, iş akışları ve verimlilik odaklı yazılım çözümleri.</p><a href="#iletisim" class="service-link">Keşfedelim <span>↗</span></a></article>
-        <article class="service-card"><div class="service-top"><span class="service-number">03</span><span class="service-icon">◈</span></div><h3>Web tasarım<br>& deneyim</h3><p>Markanızı güçlü gösteren, hızlı, erişilebilir ve dönüşüm odaklı web siteleri.</p><a href="#iletisim" class="service-link">Keşfedelim <span>↗</span></a></article>
-        <article class="service-card"><div class="service-top"><span class="service-number">04</span><span class="service-icon">▧</span></div><h3>E-ticaret<br>altyapıları</h3><p>Ürünlerinizi dijitalde buluşturan, satışa hazır mağaza ve entegrasyon altyapıları.</p><a href="#iletisim" class="service-link">Keşfedelim <span>↗</span></a></article>
-        <article class="service-card"><div class="service-top"><span class="service-number">05</span><span class="service-icon">↗</span></div><h3>Reklam &<br>dijital büyüme</h3><p>Doğru hedef kitleye ulaşan kampanyalar, içerik stratejileri ve performans takibi.</p><a href="#iletisim" class="service-link">Keşfedelim <span>↗</span></a></article>
-        <article class="service-card service-note"><div class="note-mark">“</div><h3>İhtiyacınız<br>kadar <span class="gradient-text">özgün.</span></h3><p>Hazır kalıplar yerine hedefinize göre şekillenen çözümler tasarlıyoruz.</p><a href="#iletisim" class="service-link">Fikrinizi anlatın <span>↗</span></a></article>
+        <article class="service-card service-featured"><div class="service-top"><span class="service-number">01</span><span class="service-icon">✳</span></div><h3 data-i18n="s1.title">Yapay zekâ<br>çözümleri</h3><p data-i18n="s1.text">İş süreçlerinizi hızlandıran, müşterilerinizle daha akıllı etkileşim kuran AI destekli sistemler.</p><a href="#iletisim" class="service-link" data-i18n="service.link">Keşfedelim <span>↗</span></a><div class="card-orb"></div></article>
+        <article class="service-card"><div class="service-top"><span class="service-number">02</span><span class="service-icon">⌘</span></div><h3 data-i18n="s2.title">Yazılım &<br>otomasyon</h3><p data-i18n="s2.text">İhtiyacınıza özel web uygulamaları, iş akışları ve verimlilik odaklı yazılım çözümleri.</p><a href="#iletisim" class="service-link" data-i18n="service.link">Keşfedelim <span>↗</span></a></article>
+        <article class="service-card"><div class="service-top"><span class="service-number">03</span><span class="service-icon">◈</span></div><h3 data-i18n="s3.title">Web tasarım<br>& deneyim</h3><p data-i18n="s3.text">Markanızı güçlü gösteren, hızlı, erişilebilir ve dönüşüm odaklı web siteleri.</p><a href="#iletisim" class="service-link" data-i18n="service.link">Keşfedelim <span>↗</span></a></article>
+        <article class="service-card"><div class="service-top"><span class="service-number">04</span><span class="service-icon">▧</span></div><h3 data-i18n="s4.title">E-ticaret<br>altyapıları</h3><p data-i18n="s4.text">Ürünlerinizi dijitalde buluşturan, satışa hazır mağaza ve entegrasyon altyapıları.</p><a href="#iletisim" class="service-link" data-i18n="service.link">Keşfedelim <span>↗</span></a></article>
+        <article class="service-card"><div class="service-top"><span class="service-number">05</span><span class="service-icon">↗</span></div><h3 data-i18n="s5.title">Reklam &<br>dijital büyüme</h3><p data-i18n="s5.text">Doğru hedef kitleye ulaşan kampanyalar, içerik stratejileri ve performans takibi.</p><a href="#iletisim" class="service-link" data-i18n="service.link">Keşfedelim <span>↗</span></a></article>
+        <article class="service-card service-note"><div class="note-mark">“</div><h3 data-i18n="s6.title">İhtiyacınız<br>kadar <span class="gradient-text">özgün.</span></h3><p data-i18n="s6.text">Hazır kalıplar yerine hedefinize göre şekillenen çözümler tasarlıyoruz.</p><a href="#iletisim" class="service-link" data-i18n="s6.link">Fikrinizi anlatın <span>↗</span></a></article>
       </div>
     </section>
 
     <section class="approach-section" id="yaklasim">
       <div class="section-wrap approach-layout">
         <div class="approach-art"><div class="grid-glow"></div><div class="big-orbit"></div><div class="approach-core">ori<span>.</span></div><div class="art-label label-top">THINK DIFFERENT</div><div class="art-label label-bottom">MAKE IT REAL</div><div class="art-cross">✳</div></div>
-        <div class="approach-copy"><div class="eyebrow">ORI YAKLAŞIMI</div><h2>Teknoloji sadece<br>bir araç değil.<br><span class="gradient-text">Avantajınız.</span></h2><p>Her projenin arkasında çözülmeyi bekleyen gerçek bir ihtiyaç olduğuna inanıyoruz. Önce dinliyor, sonra strateji kuruyor ve işe yarayan dijital ürünler geliştiriyoruz.</p><div class="principles"><div><b>01</b><span><strong>İnsan odaklı</strong><small>Gerçek ihtiyaçlardan yola çıkarız.</small></span></div><div><b>02</b><span><strong>Akıllı teknoloji</strong><small>Doğru yerde, doğru teknoloji.</small></span></div><div><b>03</b><span><strong>Sürekli gelişim</strong><small>Ölçer, öğrenir ve iyileştiririz.</small></span></div></div></div>
+        <div class="approach-copy"><div class="eyebrow" data-i18n="approach.eyebrow">ORI YAKLAŞIMI</div><h2 data-i18n="approach.title">Teknoloji sadece<br>bir araç değil.<br><span class="gradient-text">Avantajınız.</span></h2><p data-i18n="approach.text">Her projenin arkasında çözülmeyi bekleyen gerçek bir ihtiyaç olduğuna inanıyoruz. Önce dinliyor, sonra strateji kuruyor ve işe yarayan dijital ürünler geliştiriyoruz.</p><div class="principles"><div><b>01</b><span><strong data-i18n="p1.title">İnsan odaklı</strong><small data-i18n="p1.text">Gerçek ihtiyaçlardan yola çıkarız.</small></span></div><div><b>02</b><span><strong data-i18n="p2.title">Akıllı teknoloji</strong><small data-i18n="p2.text">Doğru yerde, doğru teknoloji.</small></span></div><div><b>03</b><span><strong data-i18n="p3.title">Sürekli gelişim</strong><small data-i18n="p3.text">Ölçer, öğrenir ve iyileştiririz.</small></span></div></div></div>
       </div>
     </section>
 
     <section class="section section-wrap process-section" id="surec">
-      <div class="section-heading"><div><div class="eyebrow">NASIL ÇALIŞIYORUZ?</div><h2>Net bir fikir.<br><span class="gradient-text">Sağlam bir süreç.</span></h2></div><p>Şeffaf iletişim ve planlı adımlarla fikrinizi çalışan bir dijital çözüme dönüştürüyoruz.</p></div>
-      <div class="process-grid"><div class="process-step"><span>01</span><div class="step-line"></div><h3>Keşif</h3><p>Hedeflerinizi, ihtiyaçlarınızı ve önceliklerinizi birlikte belirliyoruz.</p></div><div class="process-step"><span>02</span><div class="step-line"></div><h3>Strateji</h3><p>Size uygun yol haritasını, kapsamı ve teknolojileri planlıyoruz.</p></div><div class="process-step"><span>03</span><div class="step-line"></div><h3>Üretim</h3><p>Tasarım ve geliştirme sürecini geri bildirimlerinizle ilerletiyoruz.</p></div><div class="process-step"><span>04</span><div class="step-line"></div><h3>Yayına alma</h3><p>Çözümünüzü hayata geçiriyor, gelişimi birlikte takip ediyoruz.</p></div></div>
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="process.eyebrow">NASIL ÇALIŞIYORUZ?</div><h2 data-i18n="process.title">Net bir fikir.<br><span class="gradient-text">Sağlam bir süreç.</span></h2></div><p data-i18n="process.lead">Şeffaf iletişim ve planlı adımlarla fikrinizi çalışan bir dijital çözüme dönüştürüyoruz.</p></div>
+      <div class="process-grid"><div class="process-step"><span>01</span><div class="step-line"></div><h3 data-i18n="step1.title">Keşif</h3><p data-i18n="step1.text">Hedeflerinizi, ihtiyaçlarınızı ve önceliklerinizi birlikte belirliyoruz.</p></div><div class="process-step"><span>02</span><div class="step-line"></div><h3 data-i18n="step2.title">Strateji</h3><p data-i18n="step2.text">Size uygun yol haritasını, kapsamı ve teknolojileri planlıyoruz.</p></div><div class="process-step"><span>03</span><div class="step-line"></div><h3 data-i18n="step3.title">Üretim</h3><p data-i18n="step3.text">Tasarım ve geliştirme sürecini geri bildirimlerinizle ilerletiyoruz.</p></div><div class="process-step"><span>04</span><div class="step-line"></div><h3 data-i18n="step4.title">Yayına alma</h3><p data-i18n="step4.text">Çözümünüzü hayata geçiriyor, gelişimi birlikte takip ediyoruz.</p></div></div>
     </section>
 
     <section class="contact-section" id="iletisim">
       <div class="section-wrap contact-layout">
-        <div><div class="eyebrow">BİR SONRAKİ ADIM</div><h2>Bir fikriniz mi var?<br><span class="gradient-text">Konuşalım.</span></h2><p>Projenizi birkaç cümleyle anlatın. Birlikte neler yapabileceğimizi değerlendirelim.</p><div class="contact-email"><span>PROJE & İŞ BİRLİĞİ</span><a href="mailto:orwinyath@gmail.com">orwinyath@gmail.com ↗</a></div></div>
+        <div><div class="eyebrow" data-i18n="contact.eyebrow">BİR SONRAKİ ADIM</div><h2 data-i18n="contact.title">Bir fikriniz mi var?<br><span class="gradient-text">Konuşalım.</span></h2><p data-i18n="contact.lead">Projenizi birkaç cümleyle anlatın. Birlikte neler yapabileceğimizi değerlendirelim.</p><div class="contact-email"><span data-i18n="contact.label">PROJE & İŞ BİRLİĞİ</span><a href="mailto:orwinyath@gmail.com">orwinyath@gmail.com ↗</a></div></div>
         <form class="contact-form" id="contactForm">
-          <label for="name">Adınız</label><input id="name" name="name" type="text" placeholder="Adınızı yazın" required>
-          <label for="email">E-posta adresiniz</label><input id="email" name="email" type="email" placeholder="ornek@email.com" required>
-          <label for="service">Hangi konuda destek istiyorsunuz?</label><select id="service" name="service"><option>Yapay zekâ çözümleri</option><option>Yazılım & otomasyon</option><option>Web tasarım</option><option>E-ticaret altyapısı</option><option>Reklam & dijital büyüme</option><option>Diğer / Henüz emin değilim</option></select>
-          <label for="message">Projenizden bahsedin</label><textarea id="message" name="message" rows="4" placeholder="Aklınızdaki fikri bizimle paylaşın..." required></textarea>
-          <button class="button button-primary submit-button" type="submit">Mesajı hazırla <span>↗</span></button>
-          <p class="form-note">Gönder butonu e-posta uygulamanızı açar; sunucu veya form servisi gerekmez.</p>
+          <label for="name" data-i18n="form.name">Adınız</label><input id="name" name="name" type="text" placeholder="Adınızı yazın" data-i18n-ph="form.namePh" required>
+          <label for="email" data-i18n="form.email">E-posta adresiniz</label><input id="email" name="email" type="email" placeholder="ornek@email.com" data-i18n-ph="form.emailPh" required>
+          <label for="service" data-i18n="form.service">Hangi konuda destek istiyorsunuz?</label><select id="service" name="service"><option data-i18n="opt.ai">Yapay zekâ çözümleri</option><option data-i18n="opt.software">Yazılım & otomasyon</option><option data-i18n="opt.web">Web tasarım</option><option data-i18n="opt.ecom">E-ticaret altyapısı</option><option data-i18n="opt.ads">Reklam & dijital büyüme</option><option data-i18n="opt.other">Diğer / Henüz emin değilim</option></select>
+          <label for="message" data-i18n="form.message">Projenizden bahsedin</label><textarea id="message" name="message" rows="4" placeholder="Aklınızdaki fikri bizimle paylaşın..." data-i18n-ph="form.messagePh" required></textarea>
+          <button class="button button-primary submit-button" type="submit" data-i18n="form.submit">Mesajı hazırla <span>↗</span></button>
+          <p class="form-note" data-i18n="form.note">Gönder butonu e-posta uygulamanızı açar; sunucu veya form servisi gerekmez.</p>
           <p class="form-status" id="formStatus" role="status"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="footer section-wrap"><a class="brand" href="#top"><span class="brand-mark">o</span><span>ori<span class="brand-dot">.</span></span></a><span>© <span id="year"></span> Ori Studio. Tüm hakları saklıdır.</span><div class="footer-links"><a href="#cozumler">Çözümler</a><a href="#iletisim">İletişim</a><a href="#top">Yukarı çık ↑</a></div></footer>
+  <footer class="footer section-wrap"><a class="brand" href="#top"><span class="brand-mark">o</span><span>ori<span class="brand-dot">.</span></span></a><span>© <span id="year"></span> Ori Studio. <span data-i18n="footer.rights">Tüm hakları saklıdır.</span></span><div class="footer-links"><a href="#cozumler" data-i18n="nav.solutions">Çözümler</a><a href="#iletisim" data-i18n="footer.contact">İletişim</a><a href="#top" data-i18n="footer.top">Yukarı çık ↑</a></div></footer>
   <script src="script.js"></script>
 </body>
 </html>
