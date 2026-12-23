@@ -57,8 +57,8 @@ const EN = {
   'p3.text': 'We measure, learn and improve.',
 
   'demos.title': 'Try it for your industry',
-  'demos.text': 'See the sample software, websites and ads we made for each industry in the demo panel.',
-  'demos.link': 'Open the demo panel <span>↗</span>',
+  'demos.text': 'Browse the websites, use the control panels and watch the ad films we made for six industries.',
+  'demos.link': 'Explore the demos <span>↗</span>',
 
   'process.eyebrow': 'HOW WE WORK',
   'process.title': 'A clear idea.<br><span class="gradient-text">A solid process.</span>',
@@ -238,7 +238,7 @@ document.getElementById('copyMessage').addEventListener('click', async () => {
   }
 });
 
-// Demo panelinden gelen ziyaretçi için formu hazırla (?demo=restoran-yazilim)
+// Demolardan gelen ziyaretçi için formu hazırla (?demo=restoran-yazilim)
 const DEMO_SECTORS = {
   restoran: ['Restoran & fast-food', 'Restaurants & fast food'],
   guzellik: ['Güzellik & bakım', 'Beauty & care'],
