@@ -45,7 +45,7 @@ ORI.basla({
       <ul>${HIZMET.map(h => `<li data-gel><button type="button" data-act="randevu" data-arg="${h.id}"><strong>${hAd(h)}</strong><span>${L(h.trD, h.enD)}</span><small>${sure(h)}</small><b>${money(h.p)}</b><figure aria-hidden="true">${img(h.foto)}</figure></button></li>`).join('')}</ul></div></section>
 
     <section class="ay-galeri" aria-label="${L('Son işler', 'Recent work')}"><div class="ay-g1"><div data-gel="perde">${img('guzellik/kizil', L('Kızıl saçlı bir kadın saçını tarıyor', 'A woman with red hair combing it'))}</div></div><div class="ay-g2"><div data-kay=".08">${img('guzellik/bukle', L('Dalgalı kahverengi saç', 'Wavy brown hair'))}</div></div><div class="ay-g3"><div data-gel="perde">${loop('guzellik/kesim')}</div></div><div class="ay-g4"><div data-kay="-.06">${img('guzellik/dalga', L('Uzun, doğal dalgalı saç', 'Long, natural waves'))}</div></div>
-      <p data-gel>${L('Bu ay salondan <em>çıkan saçlar.</em>', 'Hair we did <em>this month.</em>')}</p></section>
+      <p data-gel>${L('Bu ay <em>yaptığımız saçlar.</em>', 'Hair we did <em>this month.</em>')}</p></section>
 
     <section class="kap ay-ekip" id="ay-ekip"><h2 data-gel>${L('Ekibimiz', 'Our team')}</h2><ul>${UZMAN.map((u, i) => `<li data-gel style="--i:${i}"><figure>${img(u.foto, u.ad)}</figure><h3>${u.ad}</h3><p>${L(u.trD, u.enD)}</p>${btn('uzmanla', u.id, L(`${u.ad} ile randevu al`, `Book with ${u.ad}`), 'ay-alti')}</li>`).join('')}</ul></section>
 
