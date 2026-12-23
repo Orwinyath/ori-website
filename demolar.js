@@ -15,7 +15,15 @@ const SEKTORLER = [
   { id: 'kimya', marka: 'Pervane Kimya', ad: ['Kimya ve hammadde', 'Chemicals and raw materials'],
     metin: ['Fabrikanın satın almacısı ürünü seçip fiyat ister, siz aynı gün teklif gönderirsiniz. Lot, son kullanma tarihi ve sevkiyat aynı ekranda.', 'A factory buyer picks products and asks for a price, and you quote the same day. Lots, expiry dates and deliveries sit on one screen.'] },
   { id: 'uretim', marka: 'Tellak', ad: ['Üretici firma', 'Manufacturers'],
-    metin: ['Evine alan tek tek, dükkânında satan koliyle sipariş verir. İmalathanede hangi partinin kuruduğunu, hangisinin satışa hazır olduğunu görürsünüz.', 'Households buy single bars, shops order by the case. In the workshop you see which batch is curing and which is ready to sell.'] }
+    metin: ['Evine alan tek tek, dükkânında satan koliyle sipariş verir. İmalathanede hangi partinin kuruduğunu, hangisinin satışa hazır olduğunu görürsünüz.', 'Households buy single bars, shops order by the case. In the workshop you see which batch is curing and which is ready to sell.'] },
+  { id: 'oto', marka: 'Rölanti', ad: ['Oto servis', 'Car service'],
+    metin: ['Araç sahibi fiyatı görüp randevu alır. Ek iş çıkarsa fotoğrafını gönderirsiniz, telefondan onaylar, usta işe başlar.', 'Drivers see the price and book. If more work is needed you send a photo, they approve it on their phone, and the mechanic starts.'] },
+  { id: 'spor', marka: 'Esne', ad: ['Spor ve pilates stüdyosu', 'Fitness and Pilates studios'],
+    metin: ['Üye dersini ve salondaki yerini seçer. Siz kimin geldiğini, kimin dersinin azaldığını tek ekranda görürsünüz.', 'Members choose a class and their spot in the room. You see who turned up and whose pack is running low.'] },
+  { id: 'kurs', marka: 'Köprü Dil', ad: ['Kurs merkezi', 'Course centres'],
+    metin: ['Ziyaretçi seviyesini ölçer, ücretsiz deneme dersine yazılır. Siz kimi arayacağınızı, kimin gelmediğini ve hangi taksitin geciktiğini görürsünüz.', 'Visitors check their level and sign up for a free trial. You see who to call, who was absent and which instalment is late.'] },
+  { id: 'dugun', marka: 'Narlıbağ', ad: ['Düğün ve davet mekânı', 'Wedding and event venues'],
+    metin: ['Çift boş tarihi bulur, kişi sayısına göre fiyatını görür, gezi randevusu alır. Tarih sizin takviminizde ayrılır.', 'Couples find a free date, see the price for their guest count and book a visit. The date is held in your calendar.'] }
 ];
 
 // Eski demo bağlantıları (#restoran-yazilim, #restoran-site) yeni sayfalara gitsin
@@ -42,15 +50,20 @@ const L = (tr, en) => (dil === 'en' ? en : tr);
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
 let durgun = Boolean(azHareket);
 
+// Kartlar ve demolar hangi ekranda gösterilsin? Başta ziyaretçinin kendi cihazı seçilidir.
+const cihaz = () => (innerWidth > 900 ? 'bilgisayar' : 'telefon');
+let ekran = ['bilgisayar', 'telefon'].find(x => x === new URLSearchParams(location.search).get('gorunum')) || cihaz();
+
 const kart = (x, i) => {
-  const sayfa = `demo/${x.id}.html`;
+  const tel = ekran === 'telefon';
+  const sayfa = `demo/${x.id}.html${ekran === cihaz() ? '' : `?gorunum=${ekran}`}`;
   const yol = `gorseller/${x.id}/`;
   const film = x.id === 'klinik' ? L('Tanıtım videosu', 'Info video') : L('Reklam videosu', 'Video ad');
   return `
-  <article class="vt vt-${x.id}${i % 2 ? ' ters' : ''}" id="${x.id}" aria-labelledby="ad-${x.id}">
+  <article class="vt vt-${x.id}${i % 2 ? ' ters' : ''}${tel ? ' tel' : ''}" id="${x.id}" aria-labelledby="ad-${x.id}">
     <div class="vt-sahne">
-      <a class="vt-site" href="${sayfa}#site"><img src="${yol}vitrin-site-${dil}.webp" width="1120" height="700" alt="${x.marka}: ${L('web sitesi', 'website')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Web sitesi', 'Website')}</span></a>
-      <a class="vt-panel" href="${sayfa}#panel"><img src="${yol}vitrin-panel-${dil}.webp" width="1120" height="700" alt="${x.marka}: ${L('yönetim paneli', 'control panel')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Yönetim paneli', 'Control panel')}</span></a>
+      <a class="vt-site" href="${sayfa}#site"><img src="${yol}vitrin-${tel ? 'telefon-' : ''}site-${dil}.webp" ${tel ? 'width="585" height="1266"' : 'width="1120" height="700"'} alt="${x.marka}: ${L('web sitesi', 'website')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Web sitesi', 'Website')}</span></a>
+      <a class="vt-panel" href="${sayfa}#panel"><img src="${yol}vitrin-${tel ? 'telefon-' : ''}panel-${dil}.webp" ${tel ? 'width="585" height="1266"' : 'width="1120" height="700"'} alt="${x.marka}: ${L('yönetim paneli', 'control panel')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Yönetim paneli', 'Control panel')}</span></a>
       <a class="vt-film" href="${sayfa}#film" aria-label="${x.marka}: ${film}"><video src="${yol}film-kucuk.mp4" poster="${yol}film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span>${film}</span></a>
     </div>
     <div class="vt-yazi">
@@ -98,9 +111,16 @@ function ciz() {
   $('vitrin').innerHTML = SEKTORLER.map(kart).join('');
   document.querySelectorAll('.vt').forEach(n => { if (gelenler.has(n.id)) n.classList.add('geldi'); else kartGoz.observe(n); });
   document.querySelectorAll('.vt video').forEach(v => filmGoz.observe(v));
+  document.querySelectorAll('[data-ekran]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ekran === ekran)));
   durDugmesi();
 }
 
+$('ekran').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) { ekran = b.dataset.ekran; ciz(); }
+});
+// Geri tuşuyla dönüldüğünde ya da pencere daraldığında bağlantılar doğru görünüme gitsin
+matchMedia('(max-width:900px)').addEventListener('change', () => ciz());
 document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => {
   dil = b.dataset.lang;
   yaz('ori-lang', dil);

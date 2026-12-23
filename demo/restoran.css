@@ -52,3 +52,6 @@
   .kb-detay{grid-template-columns:1fr}.kb-detay figure{height:250px}.kb-detay figure img{min-height:0}.kb-detay>div{padding:22px}.kb-detay h2{font-size:42px}
   .kb-tahta{grid-template-columns:1fr}.kb-tahta section{min-height:0}
 }
+
+/* Telefon çerçevesinde alttaki görünüm sekmesi yok */
+.ic .kb-altsepet{bottom:14px}

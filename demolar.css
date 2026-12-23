@@ -89,3 +89,23 @@
 
 /* Sabit video düğmesi alt bilgiyi örtmesin */
 .vt-sayfa~.footer{padding-bottom:88px}
+
+.vt-oto{--zemin:linear-gradient(120deg,#5f7bff,#1330c4)}
+.vt-spor{--zemin:linear-gradient(120deg,#ff8f77,#dd3b22)}
+.vt-kurs{--zemin:linear-gradient(120deg,#ffc9d4,#ff94ab)}
+.vt-dugun{--zemin:linear-gradient(120deg,#a11f41,#3f0817)}
+
+/* Telefon görünümü: üç telefon yan yana */
+.vt-giris .gor-dugme{margin:34px 0 0}.vt-giris .gor-dugme+.vt-liste{margin-top:26px}
+.vt.tel .vt-sahne a{width:22.4%;right:auto;bottom:auto}
+.vt.tel .vt-sahne .vt-site{left:12%;top:4.5%}.vt.tel .vt-sahne .vt-panel{left:39%;top:9.5%}.vt.tel .vt-sahne .vt-film{left:66%;top:4.5%}
+.vt.tel :is(img,video){aspect-ratio:390/760;object-fit:cover;object-position:top;border-radius:30px;box-shadow:0 0 0 7px #05060a,0 30px 70px #0007}
+.vt.tel .vt-sahne.vt-sahne a>span{left:14px;right:auto;top:auto;bottom:14px}
+@media(max-width:850px){
+  .vt.tel .vt-sahne{aspect-ratio:100/122}
+  .vt.tel .vt-sahne .vt-site{left:6%;top:5%;width:49%}.vt.tel .vt-sahne .vt-panel{left:60%;top:5%;width:34%}.vt.tel .vt-sahne .vt-film{left:60%;top:51%;width:34%}
+  .vt.tel :is(img,video){border-radius:20px;box-shadow:0 0 0 4px #05060a,0 14px 34px #0005}.vt.tel .vt-sahne .vt-panel img,.vt.tel .vt-sahne .vt-film video{aspect-ratio:34/49;border-radius:16px}
+  .vt.tel .vt-sahne .vt-site img{aspect-ratio:49/109}
+  .vt.tel .vt-sahne.vt-sahne a>span{left:8px!important;bottom:8px}.vt-giris .gor-dugme button{padding:0 15px}
+}
+@media(max-width:850px){.vt.tel .vt-sahne.vt-sahne a>span{white-space:nowrap;font-size:12px;padding:7px 10px}}

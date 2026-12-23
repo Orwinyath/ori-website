@@ -139,6 +139,49 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `uretim/el.mp4`, `uretim/el-ilk.webp` | [Video 5420470](https://www.pexels.com/video/5420470/) | sayfasında |
 | `kimya/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 30282132](https://www.pexels.com/video/30282132/), [Video 31751344](https://www.pexels.com/video/31751344/), [Video 10598760](https://www.pexels.com/video/10598760/), [Video 8490213](https://www.pexels.com/video/8490213/), [Video 16971219](https://www.pexels.com/video/16971219/), `kimya/varil.webp` | sayfalarında |
 | `uretim/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 25745549](https://www.pexels.com/video/25745549/), [Video 5420470](https://www.pexels.com/video/5420470/), [Video 7815793](https://www.pexels.com/video/7815793/), [Video 7250832](https://www.pexels.com/video/7250832/), [Video 7815843](https://www.pexels.com/video/7815843/), `uretim/set.webp` | sayfalarında |
+| `oto/usta.webp` | [Fotoğraf 6870324](https://www.pexels.com/photo/6870324/) | sayfasında |
+| `oto/yag.webp` | [Fotoğraf 13065693](https://www.pexels.com/photo/13065693/) | sayfasında |
+| `oto/motor.webp` | [Fotoğraf 8478228](https://www.pexels.com/photo/8478228/) | sayfasında |
+| `oto/fren.webp` | [Fotoğraf 40300577](https://www.pexels.com/photo/40300577/) | sayfasında |
+| `oto/lift.webp` | [Fotoğraf 8985701](https://www.pexels.com/photo/8985701/) | sayfasında |
+| `oto/lastik.webp` | [Fotoğraf 8986130](https://www.pexels.com/photo/8986130/) | sayfasında |
+| `oto/gece.webp` | [Fotoğraf 28984510](https://www.pexels.com/photo/28984510/) | sayfasında |
+| `oto/detay.webp` | [Fotoğraf 8478259](https://www.pexels.com/photo/8478259/) | sayfasında |
+| `oto/filtre.webp` | [Fotoğraf 36044141](https://www.pexels.com/photo/36044141/) | sayfasında |
+| `spor/reformer.webp` | [Fotoğraf 8769163](https://www.pexels.com/photo/8769163/) | sayfasında |
+| `spor/salon1.webp` | [Fotoğraf 25596679](https://www.pexels.com/photo/25596679/) | sayfasında |
+| `spor/salon2.webp` | [Fotoğraf 25596683](https://www.pexels.com/photo/25596683/) | sayfasında |
+| `spor/salon5.webp` | [Fotoğraf 25599839](https://www.pexels.com/photo/25599839/) | sayfasında |
+| `spor/karanlik.webp` | [Fotoğraf 11036673](https://www.pexels.com/photo/11036673/) | sayfasında |
+| `spor/yoga.webp` | [Fotoğraf 8436464](https://www.pexels.com/photo/8436464/) | sayfasında |
+| `spor/egitmen2.webp` | [Fotoğraf 6339344](https://www.pexels.com/photo/6339344/) | sayfasında |
+| `kurs/konusma.webp` | [Fotoğraf 6503100](https://www.pexels.com/photo/6503100/) | sayfasında |
+| `kurs/ders.webp` | [Fotoğraf 6503155](https://www.pexels.com/photo/6503155/) | sayfasında |
+| `kurs/ogretmen1.webp` | [Fotoğraf 4920887](https://www.pexels.com/photo/4920887/) | sayfasında |
+| `dugun/bahce.webp` | [Fotoğraf 28976221](https://www.pexels.com/photo/28976221/) | sayfasında |
+| `dugun/uzun2.webp` | [Fotoğraf 19986477](https://www.pexels.com/photo/19986477/) | sayfasında |
+| `dugun/salon.webp` | [Fotoğraf 26975888](https://www.pexels.com/photo/26975888/) | sayfasında |
+| `dugun/tabak.webp` | [Fotoğraf 12876507](https://www.pexels.com/photo/12876507/) | sayfasında |
+| `dugun/masa2.webp` | [Fotoğraf 12876404](https://www.pexels.com/photo/12876404/) | sayfasında |
+| `dugun/sandalye.webp` | [Fotoğraf 10633534](https://www.pexels.com/photo/10633534/) | sayfasında |
+| `dugun/pasta.webp` | [Fotoğraf 15964967](https://www.pexels.com/photo/15964967/) | sayfasında |
+| `dugun/cift.webp` | [Fotoğraf 14148087](https://www.pexels.com/photo/14148087/) | sayfasında |
+| `oto/acilis.mp4`, `oto/acilis-ilk.webp` | [Video 8987066](https://www.pexels.com/video/8987066/) | sayfasında |
+| `oto/fren-v.mp4`, `oto/fren-v-ilk.webp` | [Video 6870344](https://www.pexels.com/video/6870344/) | sayfasında |
+| `oto/el.mp4`, `oto/el-ilk.webp` | [Video 8469674](https://www.pexels.com/video/8469674/) | sayfasında |
+| `spor/acilis.mp4`, `spor/acilis-ilk.webp` | [Video 8480553](https://www.pexels.com/video/8480553/) | sayfasında |
+| `spor/salon-v.mp4`, `spor/salon-v-ilk.webp` | [Video 35576710](https://www.pexels.com/video/35576710/) | sayfasında |
+| `spor/ders.mp4`, `spor/ders-ilk.webp` | [Video 6023223](https://www.pexels.com/video/6023223/) | sayfasında |
+| `spor/nefes.mp4`, `spor/nefes-ilk.webp` | [Video 6111088](https://www.pexels.com/video/6111088/) | sayfasında |
+| `kurs/acilis.mp4`, `kurs/acilis-ilk.webp` | [Video 6672618](https://www.pexels.com/video/6672618/) | sayfasında |
+| `kurs/sohbet.mp4`, `kurs/sohbet-ilk.webp` | [Video 8199379](https://www.pexels.com/video/8199379/) | sayfasında |
+| `dugun/acilis.mp4`, `dugun/acilis-ilk.webp` | [Video 32009248](https://www.pexels.com/video/32009248/) | sayfasında |
+| `dugun/dans-v.mp4`, `dugun/dans-v-ilk.webp` | [Video 31252870](https://www.pexels.com/video/31252870/) | sayfasında |
+| `dugun/masa-v.mp4`, `dugun/masa-v-ilk.webp` | [Video 35256140](https://www.pexels.com/video/35256140/) | sayfasında |
+| `oto/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 37451902](https://www.pexels.com/video/37451902/), [Fotoğraf 6870324](https://www.pexels.com/photo/6870324/), [Video 8469674](https://www.pexels.com/video/8469674/), [Video 6870344](https://www.pexels.com/video/6870344/), [Video 6870347](https://www.pexels.com/video/6870347/), [Fotoğraf 28984510](https://www.pexels.com/photo/28984510/) | sayfalarında |
+| `spor/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 35576710](https://www.pexels.com/video/35576710/), [Video 8480553](https://www.pexels.com/video/8480553/), [Video 6023223](https://www.pexels.com/video/6023223/), [Video 6111088](https://www.pexels.com/video/6111088/), [Fotoğraf 25596683](https://www.pexels.com/photo/25596683/), [Fotoğraf 8769163](https://www.pexels.com/photo/8769163/) | sayfalarında |
+| `kurs/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 8199379](https://www.pexels.com/video/8199379/), [Fotoğraf 5527539](https://www.pexels.com/photo/5527539/), [Fotoğraf 6503133](https://www.pexels.com/photo/6503133/), [Video 6672618](https://www.pexels.com/video/6672618/), [Fotoğraf 4920853](https://www.pexels.com/photo/4920853/), [Video 5531143](https://www.pexels.com/video/5531143/) | sayfalarında |
+| `dugun/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Fotoğraf 19986468](https://www.pexels.com/photo/19986468/), [Video 35256140](https://www.pexels.com/video/35256140/), [Video 34519848](https://www.pexels.com/video/34519848/), [Fotoğraf 15964967](https://www.pexels.com/photo/15964967/), [Video 31252870](https://www.pexels.com/video/31252870/), [Video 32009248](https://www.pexels.com/video/32009248/) | sayfalarında |
 
 `vitrin-*.webp` ve `paylasim.jpg` sitenin kendi ekran görüntüleridir.
 
@@ -160,3 +203,7 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | turizm | "BossaBossa" Kevin MacLeod (incompetech.com), CC BY 4.0 |
 | kimya | "Newer Wave" Kevin MacLeod (incompetech.com), CC BY 4.0 |
 | uretim | "Glitter Blast" Kevin MacLeod (incompetech.com), CC BY 4.0 |
+| oto | "Funkorama" Kevin MacLeod (incompetech.com), CC BY 4.0 |
+| spor | "Inspired" Kevin MacLeod (incompetech.com), CC BY 4.0 |
+| kurs | "Life of Riley" Kevin MacLeod (incompetech.com), CC BY 4.0 |
+| dugun | "There is Romance" Kevin MacLeod (incompetech.com), CC BY 4.0 |

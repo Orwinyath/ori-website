@@ -2,8 +2,8 @@
 // Türkçe metinler doğrudan index.html içinde durur; İngilizce karşılıklar burada.
 const EN = {
   'meta.title': 'ori | Websites, business software and video ads',
-  'meta.description': 'We build websites, control panels, online shops and video ads for businesses. Try working demos for eight industries.',
-  'meta.ogDescription': 'We build websites, control panels, online shops and video ads for businesses. Try working demos for eight industries.',
+  'meta.description': 'We build websites, control panels, online shops and video ads for businesses. Try working demos for twelve industries.',
+  'meta.ogDescription': 'We build websites, control panels, online shops and video ads for businesses. Try working demos for twelve industries.',
 
   'aria.brand': 'ori home',
   'aria.nav': 'Main menu',
@@ -47,14 +47,17 @@ const EN = {
   'p1.title': 'Easy for your team',
   'p1.text': 'The screens use the words you use at work, not technical terms.',
 
-  'p2.title': 'Works well on a phone',
-  'p2.text': 'You and your customers can do everything from a phone.',
+  'p2.title': 'Fits the phone and the computer',
+  'p2.text': 'You and your customers can do everything from a phone too. Use the switch to compare.',
+  'view.pc': 'On a computer',
+  'view.phone': 'On a phone',
+  'aria.view': 'Screen size',
 
   'p3.title': 'Only what you need',
   'p3.text': 'No features you’ll never use cluttering the screen.',
 
   'demos.title': 'Try before you buy',
-  'demos.text': 'We built a working example for eight industries. Place an order, book a visit, then see what the business sees.',
+  'demos.text': 'We built a working example for twelve industries. Place an order, book a visit, then see what the business sees.',
   'demos.link': 'Explore the demos <span>↗</span>',
 
   'process.title': 'How we work',
@@ -222,7 +225,11 @@ const DEMO_SECTORS = {
   emlak: ['Emlak', 'Real estate'],
   turizm: ['Otel & turizm', 'Hotels & tourism'],
   kimya: ['Kimya & hammadde', 'Chemicals & raw materials'],
-  uretim: ['Üretici firma', 'Manufacturing']
+  uretim: ['Üretici firma', 'Manufacturing'],
+  oto: ['Oto servis', 'Car service'],
+  spor: ['Spor & pilates stüdyosu', 'Fitness & Pilates studio'],
+  kurs: ['Kurs merkezi', 'Course centre'],
+  dugun: ['Düğün & davet mekânı', 'Wedding venue']
 };
 const [demoSector, demoKind] = (new URLSearchParams(location.search).get('demo') || '').split('-');
 if (Object.hasOwn(DEMO_SECTORS, demoSector)) {
@@ -239,3 +246,12 @@ const heroFilm = document.querySelector('.hv-film');
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
   new IntersectionObserver(([k]) => (k.isIntersecting ? heroFilm.play().catch(() => {}) : heroFilm.pause())).observe(heroFilm);
 }
+
+// Aynı ekranın bilgisayarda ve telefonda nasıl göründüğü
+const viewSwitch = document.querySelector('.gor-dugme');
+viewSwitch.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  viewSwitch.querySelectorAll('button').forEach(n => n.setAttribute('aria-pressed', String(n === b)));
+  document.querySelector('.approach-art').dataset.gor = b.dataset.gor;
+});

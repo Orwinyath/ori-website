@@ -10,7 +10,11 @@ const oriMenu = (() => {
     ['emlak', 'Eşik', 'Emlak', 'Real estate'],
     ['turizm', 'Koyak', 'Otel', 'Hotels'],
     ['kimya', 'Pervane Kimya', 'Kimya ve hammadde', 'Chemicals and raw materials'],
-    ['uretim', 'Tellak', 'Üretici firma', 'Manufacturers']
+    ['uretim', 'Tellak', 'Üretici firma', 'Manufacturers'],
+    ['oto', 'Rölanti', 'Oto servis', 'Car service'],
+    ['spor', 'Esne', 'Spor ve pilates', 'Fitness and Pilates'],
+    ['kurs', 'Köprü Dil', 'Kurs merkezi', 'Courses'],
+    ['dugun', 'Narlıbağ', 'Düğün mekânı', 'Wedding venues']
   ];
   const anaSayfa = !!document.getElementById('cozumler');
   const ev = id => `${anaSayfa ? '' : 'index.html'}#${id}`;
@@ -44,7 +48,7 @@ const oriMenu = (() => {
     nav.innerHTML = `
       <a href="${ev('cozumler')}" data-bolum="cozumler">${L('Hizmetler', 'Services')}</a>
       <div class="nav-demo"><a href="demolar.html"${anaSayfa ? '' : ' aria-current="page"'}>${L('Demolar', 'Demos')}</a><button type="button" class="nav-ok" aria-expanded="false" aria-controls="navDemolar" aria-label="${L('Sektörleri göster', 'Show industries')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="nav-liste" id="navDemolar"><ul>${demolar}</ul><a class="nav-hepsi" href="demolar.html">${L('Sekiz demoyu yan yana görün', 'See all eight side by side')}</a></div></div>
+        <div class="nav-liste" id="navDemolar"><ul>${demolar}</ul><a class="nav-hepsi" href="demolar.html">${L('On iki demoyu yan yana görün', 'See all twelve side by side')}</a></div></div>
       <a href="${ev('surec')}" data-bolum="surec">${L('Nasıl çalışıyoruz', 'How we work')}</a>
       <a href="${ev('iletisim')}" class="nav-cta">${L('Projenizi konuşalım', 'Talk to us')}</a>
       <a href="mailto:${POSTA}" class="nav-posta">${POSTA}</a>`;
