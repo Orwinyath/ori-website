@@ -139,7 +139,9 @@ button:disabled{cursor:not-allowed;opacity:.42}
 .f-seritler{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.f-seritler button{width:100%;text-align:left;position:relative}.f-seritler img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:9px;opacity:.62;transition:.3s}.f-seritler button:hover img,.f-seritler [aria-current] img{opacity:1}.f-seritler [aria-current] img{box-shadow:0 0 0 2px var(--o-vurgu)}
 .f-seritler span{position:absolute;top:7px;left:7px;font-size:12px;background:#000a;padding:1px 6px;border-radius:5px}.f-seritler b{display:block;font-weight:500;font-size:13.5px;line-height:1.35;color:var(--o-soluk);margin-top:7px}
 .f-metin{padding:18px;border:1px solid var(--o-cizgi);border-radius:13px;background:var(--o-yuzey)}.f-metin button{margin-top:13px;font-weight:600;font-size:14.5px;color:#c5b0ff}
-.f-not{margin-top:20px;color:var(--o-soluk);font-size:14px;max-width:60ch}
+.f-sesac{position:absolute;z-index:2;top:62px;left:50%;translate:-50%;display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:99px;background:#fff;color:#0b0c11;font:700 15px 'DM Sans',sans-serif;white-space:nowrap;box-shadow:0 8px 30px #0007}.f-sesac[hidden]{display:none}
+.f-ses{display:flex;align-items:center;gap:7px;color:#f4f5f7;font-weight:600}.f-ses .ik{color:var(--o-vurgu)}
+.f-soz{max-width:60ch;font-size:16.5px;line-height:1.6}
 @media(max-width:900px){.film{display:block;padding:calc(var(--cubuk) + 18px) 18px 110px}.f-sahne{height:auto;width:min(100%,370px);min-height:0}.f-sahne[data-oran]{height:auto}.f-sag{margin-top:38px}.f-seritler{grid-template-columns:repeat(3,1fr)}}
 /* Telefonda katmanın kendi düğmesini örtmesin */
 @media(max-width:900px){#katman .bildirim{top:14px;bottom:auto;left:14px;width:calc(100vw - 92px);transform:translateY(-24px)}#katman .bildirim.acik{transform:none}}

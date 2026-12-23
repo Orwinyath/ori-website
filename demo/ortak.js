@@ -54,7 +54,7 @@ const ORI = (() => {
 
   const ICONS = {
     sepet: 'M5 8h14l-1.2 12H6.2zM9 8V6a3 3 0 0 1 6 0v2', kapat: 'M6 6l12 12M18 6L6 18', ok: 'M5 12h14M13 6l6 6-6 6', geri: 'M19 12H5M11 6l-6 6 6 6',
-    onay: 'M5 12.5l4.5 4.5L19 7.5', saat: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18', konum: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5',
+    sesli: 'M5 9.5v5h3.5L13 18V6L8.5 9.5zM16 9.2a4 4 0 0 1 0 5.6M18.5 6.8a7.5 7.5 0 0 1 0 10.4', onay: 'M5 12.5l4.5 4.5L19 7.5', saat: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18', konum: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5',
     oynat: 'M8 5.5v13l10.5-6.5z', dur: 'M8.5 6v12M15.5 6v12', kisi: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6',
     kalp: 'M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20z', tel: 'M6 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3c0 1-.8 2-2 2C10.8 20 4 13.2 4 5.5c0-1.2 1-2 2-2z',
     ara: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5', yildiz: 'M12 4l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 16.3 7 19.2l1.2-5.6L4 9.8l5.6-.6z', ses: 'M5 9.5v5h3.5L13 18V6L8.5 9.5zM16 9l5 6M21 9l-5 6'
@@ -79,7 +79,7 @@ const ORI = (() => {
     <header class="ori-cubuk">
       <a class="ori-geri" href="../demolar.html" aria-label="${L('Tüm demolara dön', 'Back to all demos')}"><span class="ori-isaret">o</span><span class="ori-ad">ori<i>.</i></span><span class="ori-yol">${icon('geri')}${L('Tüm demolar', 'All demos')}</span></a>
       <nav class="ori-gorunum" aria-label="${L('Demo görünümü', 'Demo view')}">
-        ${[['site', L('Web sitesi', 'Website')], ['panel', L('Yönetim paneli', 'Back office')], ['film', cfg.filmAdi ? L(...cfg.filmAdi) : L('Reklam filmi', 'Ad film')]].map(([id, name]) => `<a href="#${id}" data-view="${id}">${name}${id === 'panel' ? '<i class="ori-yeni" hidden></i>' : ''}</a>`).join('')}
+        ${[['site', L('Web sitesi', 'Website')], ['panel', L('Yönetim paneli', 'Back office')], ['film', cfg.filmAdi ? L(...cfg.filmAdi) : L('Reklam videosu', 'Video ad')]].map(([id, name]) => `<a href="#${id}" data-view="${id}">${name}${id === 'panel' ? '<i class="ori-yeni" hidden></i>' : ''}</a>`).join('')}
       </nav>
       <div class="ori-sag">
         <button type="button" class="ori-dur" data-still aria-pressed="false"></button>
@@ -88,7 +88,7 @@ const ORI = (() => {
       </div>
     </header>
     <div class="marka gorunum" id="g-site">${cfg.site(s)}
-      <p class="kurgu">${L('Bu sayfa ori tarafından hazırlanmış bir demodur. Marka, kişiler, fiyatlar ve rakamlar kurgusaldır; fotoğraflardaki kişiler modeldir.', 'This page is a demo made by ori. The brand, people, prices and figures are fictional; the people in the photos are models.')}</p></div>
+      <p class="kurgu">${L(`${cfg.brand}, ori’nin hazırladığı örnek bir markadır. İsimler, fiyatlar, yorumlar ve rakamlar kurgusaldır; fotoğraflardaki kişiler modeldir.`, `${cfg.brand} is a sample brand made by ori. Names, prices, reviews and figures are fictional; the people in the photos are models.`)}</p></div>
     <main class="panel gorunum" id="g-panel" hidden>${panelFrame()}</main>
     <main class="film gorunum" id="g-film" hidden>${filmFrame()}</main>
     <dialog class="marka katman" id="katman"><div data-part="katman"></div></dialog>
@@ -254,27 +254,52 @@ const ORI = (() => {
         <div class="f-golge"></div><div class="f-ilerleme">${f.scenes.map(() => '<i><b></b></i>').join('')}</div>
         <p class="f-logo">${cfg.brand}</p>
         ${f.scenes.map((x, i) => `<div class="f-yazi" data-n="${i}" data-yer="${x.at || 'alt'}"><p>${words(L(...x.text))}</p>${x.small ? `<small>${L(...x.small)}</small>` : ''}${x.cta ? `<b>${L(...x.cta)}</b>` : ''}</div>`).join('')}
+        <button type="button" class="f-sesac" data-film="ses" hidden>${icon('sesli')}${L('Sesli izle', 'Watch with sound')}</button>
         <button type="button" class="f-buyuk" data-film="toggle"></button></div>
-      <div class="f-kontrol"><button type="button" class="f-oynat" data-film="toggle"></button><span class="f-sure">0:00 / 0:15</span>
-        <div class="f-oranlar" role="group" aria-label="${L('Format', 'Format')}">${[['916', '9:16'], ['45', '4:5'], ['11', '1:1']].map(([id, n]) => `<button type="button" data-oran="${id}" aria-pressed="${id === '916'}">${n}</button>`).join('')}</div></div></div>
+      <div class="f-kontrol"><button type="button" class="f-oynat" data-film="toggle"></button><button type="button" class="f-ses" data-film="ses"></button><span class="f-sure">0:00 / 0:15</span>
+        <div class="f-oranlar" role="group" aria-label="${L('Boyut', 'Size')}">${[['916', 'Reels'], ['45', L('Gönderi', 'Post')], ['11', L('Kare', 'Square')]].map(([id, n]) => `<button type="button" data-oran="${id}" aria-pressed="${id === '916'}">${n}</button>`).join('')}</div></div></div>
     <div class="f-sag"><h1>${L(...f.title)}</h1><p class="f-aciklama">${L(...f.text)}</p>
-      <h2>${L('Sahne sahne', 'Shot by shot')}</h2>
+      <h2>${L('Videoda söylenenler', 'What the voice says')}</h2><p class="f-soz">${L(...f.ses)}</p>
+      <h2>${L('Sahneler', 'Scenes')}</h2>
       <ol class="f-seritler">${f.scenes.map((x, i) => `<li><button type="button" data-film="seek" data-n="${i}">${img(`${cfg.id}/film-${i + 1}`, '')}<span>${mmss(i * SCENE)}</span><b>${L(...x.shot)}</b></button></li>`).join('')}</ol>
-      <h2>${L('Paylaşım metni', 'Post copy')}</h2>
+      <h2>${L('Instagram açıklaması', 'Instagram caption')}</h2>
       <div class="f-metin"><p id="fMetin">${L(...f.post)}</p><button type="button" data-film="copy">${L('Metni kopyala', 'Copy text')}</button></div>
-      <p class="f-not">${L('Film sessizdir; gerçek işte müzik ve seslendirme eklenir. Aynı kurgu dikey, 4:5 ve kare olarak teslim edilir.', 'This film is silent; music and voice-over are added on real projects. The same edit is delivered vertical, 4:5 and square.')}</p></div>`;
+      </div>`;
   }
   const film = {
-    raf: 0, video: null, scene: -1,
-    setup() { this.scene = -1; this.video = $('.f-video'); this.video.addEventListener('ended', () => this.stop()); this.paint(); },
-    enter() { this.video.preload = 'auto'; if (!noMotion() && !this.video.currentTime) this.play(); else this.paint(); },
+    raf: 0, video: null, audio: null, scene: -1, sound: true, blocked: false,
+    // Ses ayrı dosyadır (dile göre değişir) ve videonun saatini izler
+    setup() {
+      this.audio?.pause();
+      this.scene = -1; this.video = $('.f-video');
+      this.audio = new Audio(media(`${cfg.id}/ses-${lang}.m4a`)); this.audio.preload = 'none';
+      this.video.addEventListener('ended', () => this.stop());
+      this.video.addEventListener('waiting', () => this.audio.pause());
+      this.video.addEventListener('playing', () => this.listen());
+      this.paint();
+    },
+    enter() { this.video.preload = this.audio.preload = 'auto'; if (!noMotion() && !this.video.currentTime) this.play(); else this.paint(); },
     play() {
       if (this.video.ended) this.video.currentTime = 0;
       this.video.play().then(() => { cancelAnimationFrame(this.raf); this.tick(); }).catch(() => this.paint());
     },
-    stop() { if (!this.video) return; this.video.pause(); cancelAnimationFrame(this.raf); this.paint(); },
-    tick() { this.paint(); this.raf = requestAnimationFrame(() => this.tick()); },
-    seek(n) { this.video.currentTime = n * SCENE + .05; this.play(); },
+    // Tarayıcı dokunuş olmadan sese izin vermezse video sessiz akar, "Sesli izle" düğmesi görünür
+    listen() {
+      if (!this.sound || this.video.paused) return;
+      this.audio.currentTime = this.video.currentTime;
+      this.audio.play().then(() => { this.blocked = false; this.paint(); }, e => { this.blocked = e.name === 'NotAllowedError'; this.paint(); });
+    },
+    toggleSound() {
+      if (this.blocked || this.video.paused) { this.sound = true; this.blocked = false; this.video.currentTime = 0; this.play(); if (!this.video.paused) this.listen(); }
+      else { this.sound = !this.sound; if (this.sound) this.listen(); else this.audio.pause(); }
+      this.paint();
+    },
+    stop() { if (!this.video) return; this.video.pause(); this.audio.pause(); cancelAnimationFrame(this.raf); this.paint(); },
+    tick() {
+      if (!this.audio.paused && Math.abs(this.audio.currentTime - this.video.currentTime) > .25) this.audio.currentTime = this.video.currentTime;
+      this.paint(); this.raf = requestAnimationFrame(() => this.tick());
+    },
+    seek(n) { this.video.currentTime = n * SCENE + .05; if (this.video.paused) this.play(); else this.listen(); },
     // Yazıyı videonun kendi saati yönetir; yavaş bağlantıda görüntüden kopmaz
     paint() {
       const t = this.video.currentTime;
@@ -289,6 +314,13 @@ const ORI = (() => {
         $$('.f-seritler button').forEach(b => b.toggleAttribute('aria-current', +b.dataset.n === n));
       }
       const on = !this.video.paused;
+      const loud = this.sound && !this.blocked;
+      $('.f-sesac').hidden = !(on && this.blocked);
+      if (stage.dataset.sesli !== String(loud)) {
+        stage.dataset.sesli = loud;
+        $('.f-ses').innerHTML = `${icon(loud ? 'sesli' : 'ses')}<span>${loud ? L('Ses açık', 'Sound on') : L('Ses kapalı', 'Sound off')}</span>`;
+        $('.f-ses').setAttribute('aria-label', loud ? L('Sesi kapat', 'Mute') : L('Sesi aç', 'Turn sound on'));
+      }
       if (stage.dataset.oynuyor !== String(on)) {
         stage.dataset.oynuyor = on;
         const label = on ? L('Durdur', 'Pause') : this.video.ended ? L('Yeniden izle', 'Watch again') : L('Oynat', 'Play');
@@ -334,6 +366,7 @@ const ORI = (() => {
       else if (d.oran) { $('.f-sahne').dataset.oran = d.oran; $$('.f-oranlar button').forEach(b => b.setAttribute('aria-pressed', String(b === t))); }
       else if (d.film === 'toggle') { if (film.video.paused) film.play(); else film.stop(); }
       else if (d.film === 'seek') film.seek(+d.n);
+      else if (d.film === 'ses') film.toggleSound();
       else if (d.film === 'copy') navigator.clipboard.writeText($('#fMetin').innerText).then(() => toast(L('Metin kopyalandı', 'Text copied')), () => toast(L('Kopyalanamadı, metni elle seçin', 'Could not copy, please select the text')));
       else if (d.act) run(d.act, d.arg, t);
     });
