@@ -12,6 +12,7 @@ const EN = {
   'menu.close': 'Close menu',
 
   'nav.solutions': 'Solutions',
+  'nav.demos': 'Demos',
   'nav.approach': 'Our approach',
   'nav.process': 'Process',
   'nav.cta': 'Let’s talk about your project <span>↗</span>',
@@ -54,6 +55,10 @@ const EN = {
   'p2.text': 'The right technology in the right place.',
   'p3.title': 'Continuous improvement',
   'p3.text': 'We measure, learn and improve.',
+
+  'demos.title': 'Try it for your industry',
+  'demos.text': 'See the sample software, websites and ads we made for each industry in the demo panel.',
+  'demos.link': 'Open the demo panel <span>↗</span>',
 
   'process.eyebrow': 'HOW WE WORK',
   'process.title': 'A clear idea.<br><span class="gradient-text">A solid process.</span>',
@@ -232,3 +237,22 @@ document.getElementById('copyMessage').addEventListener('click', async () => {
     formStatus.textContent = t('form.copyFailed');
   }
 });
+
+// Demo panelinden gelen ziyaretçi için formu hazırla (?demo=restoran-yazilim)
+const DEMO_SECTORS = {
+  restoran: ['Restoran & fast-food', 'Restaurants & fast food'],
+  guzellik: ['Güzellik & bakım', 'Beauty & care'],
+  perakende: ['Mağaza & e-ticaret', 'Retail & e-commerce'],
+  klinik: ['Klinik & sağlık', 'Clinics & health'],
+  emlak: ['Emlak', 'Real estate'],
+  turizm: ['Otel & turizm', 'Hotels & tourism']
+};
+const [demoSector, demoKind] = (new URLSearchParams(location.search).get('demo') || '').split('-');
+if (Object.hasOwn(DEMO_SECTORS, demoSector)) {
+  const site = demoKind === 'site';
+  const [tr, en] = DEMO_SECTORS[demoSector];
+  document.getElementById('service').selectedIndex = site ? 2 : 1;
+  document.getElementById('message').value = currentLang === 'en'
+    ? `I saw your ${site ? 'website and ad' : 'software'} demo (${en}). I’d like something similar for my business.\n`
+    : `${site ? 'Web sitesi ve reklam' : 'Yazılım'} demonuzu gördüm (${tr}). İşletmem için benzer bir çözüm istiyorum.\n`;
+}
