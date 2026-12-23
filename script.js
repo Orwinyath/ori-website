@@ -1,12 +1,12 @@
 // ---------- Dil (TR / EN) ----------
 // Türkçe metinler doğrudan index.html içinde durur; İngilizce karşılıklar burada.
 const EN = {
-  'meta.title': 'Ori — Let’s build the digital future together',
-  'meta.description': 'Ori — AI, software, web design, e-commerce and digital growth solutions.',
+  'meta.title': 'ori — Let’s build the digital future together',
+  'meta.description': 'ori — AI, software, web design, e-commerce and digital growth solutions.',
   'meta.ogDescription': 'From AI to e-commerce, smart digital solutions for your brand.',
-  'aria.brand': 'Ori home',
+  'aria.brand': 'ori home',
   'aria.nav': 'Main menu',
-  'aria.visual': 'Ori digital technology illustration',
+  'aria.visual': 'ori digital technology illustration',
   'aria.ticker': 'Service areas',
   'menu.open': 'Open menu',
   'menu.close': 'Close menu',
@@ -45,7 +45,7 @@ const EN = {
   's6.link': 'Tell us your idea <span>↗</span>',
   'service.link': 'Let’s explore <span>↗</span>',
 
-  'approach.eyebrow': 'THE ORI APPROACH',
+  'approach.eyebrow': 'THE ori APPROACH',
   'approach.title': 'Technology isn’t<br>just a tool.<br><span class="gradient-text">It’s your edge.</span>',
   'approach.text': 'We believe every project has a real need behind it, waiting to be solved. We listen first, then build a strategy and develop digital products that actually work.',
   'p1.title': 'Human-centred',
@@ -79,8 +79,11 @@ const EN = {
   'form.message': 'Tell us about your project',
   'form.messagePh': 'Share the idea you have in mind...',
   'form.submit': 'Prepare message <span>↗</span>',
-  'form.note': 'The button opens your email app with your message ready to send.',
+  'form.note': 'The first button opens your email app. If you don’t have one, copy the message and send it to orwinyath@gmail.com.',
+  'form.copy': 'Copy message',
   'form.status': 'Opening your email app...',
+  'form.copied': 'Message copied. Send it to orwinyath@gmail.com.',
+  'form.copyFailed': 'Could not copy. Please write to orwinyath@gmail.com.',
   'opt.ai': 'AI solutions',
   'opt.software': 'Software & automation',
   'opt.web': 'Web design',
@@ -92,7 +95,7 @@ const EN = {
   'footer.contact': 'Contact',
   'footer.top': 'Back to top ↑',
 
-  'mail.subject': 'Ori website',
+  'mail.subject': 'ori website',
   'mail.name': 'Name',
   'mail.email': 'Email',
   'mail.topic': 'Topic',
@@ -103,7 +106,9 @@ const TR_EXTRA = {
   'menu.open': 'Menüyü aç',
   'menu.close': 'Menüyü kapat',
   'form.status': 'E-posta uygulamanız açılıyor...',
-  'mail.subject': 'Ori web sitesi',
+  'form.copied': 'Mesaj kopyalandı. orwinyath@gmail.com adresine gönderebilirsiniz.',
+  'form.copyFailed': 'Kopyalanamadı. Lütfen orwinyath@gmail.com adresine yazın.',
+  'mail.subject': 'ori web sitesi',
   'mail.name': 'Ad',
   'mail.email': 'E-posta',
   'mail.topic': 'Konu',
@@ -197,14 +202,33 @@ applyLanguage(detectLanguage());
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // ---------- İletişim formu ----------
-document.getElementById('contactForm').addEventListener('submit', event => {
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+const RECIPIENT = 'orwinyath@gmail.com';
+
+function buildMessage() {
+  const form = new FormData(contactForm);
+  return {
+    subject: `${t('mail.subject')} — ${form.get('service')}`,
+    body: `${t('mail.name')}: ${form.get('name')}\n${t('mail.email')}: ${form.get('email')}\n${t('mail.topic')}: ${form.get('service')}\n\n${t('mail.project')}:\n${form.get('message')}`
+  };
+}
+
+contactForm.addEventListener('submit', event => {
   event.preventDefault();
-  const form = new FormData(event.currentTarget);
-  const recipient = 'orwinyath@gmail.com';
-  const subject = encodeURIComponent(`${t('mail.subject')} — ${form.get('service')}`);
-  const body = encodeURIComponent(
-    `${t('mail.name')}: ${form.get('name')}\n${t('mail.email')}: ${form.get('email')}\n${t('mail.topic')}: ${form.get('service')}\n\n${t('mail.project')}:\n${form.get('message')}`
-  );
-  document.getElementById('formStatus').textContent = t('form.status');
-  window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+  const { subject, body } = buildMessage();
+  formStatus.textContent = t('form.status');
+  window.location.href = `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+
+// E-posta uygulaması olmayan ziyaretçiler için
+document.getElementById('copyMessage').addEventListener('click', async () => {
+  if (!contactForm.reportValidity()) return;
+  const { subject, body } = buildMessage();
+  try {
+    await navigator.clipboard.writeText(`${subject}\n\n${body}`);
+    formStatus.textContent = t('form.copied');
+  } catch (e) {
+    formStatus.textContent = t('form.copyFailed');
+  }
 });
