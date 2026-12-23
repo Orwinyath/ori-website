@@ -3,3 +3,16 @@
 .nav{margin-left:auto}.lang-switch{display:inline-flex;align-items:center;margin-left:22px;padding:3px;border:1px solid var(--line);border-radius:8px;background:#0e1017}.lang-switch button{background:none;border:0;color:#8f93a0;font:700 10px var(--font);letter-spacing:1px;padding:7px 9px;border-radius:5px;cursor:pointer;transition:background .2s,color .2s}.lang-switch button:hover{color:#fff}.lang-switch button[aria-pressed="true"]{background:linear-gradient(110deg,#c5b0ff,#80e2d8);color:#0b0c11}.lang-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:850px){.lang-switch{margin-left:auto;margin-right:8px}.menu-toggle{display:flex;flex-direction:column;gap:5px;padding:10px;cursor:pointer}.menu-toggle span{width:22px;height:1px;background:#fff}.nav{display:none;position:absolute;top:83px;left:-24px;right:-24px;background:#101219;padding:22px 24px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:22px}.nav.open{display:flex}.nav-cta{text-align:center}}
 @media(max-width:650px){.nav{top:71px;left:-18px;right:-18px}}
+
+/* Mesajı kopyala butonu */
+.copy-button{width:100%;margin-top:10px;padding:14px 20px;border:1px solid var(--line);border-radius:7px;background:none;color:#d8d8e0;font:600 13px var(--font);cursor:pointer}.copy-button:hover{border-color:#a58aff66;color:#fff}.copy-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Tüm ekranlarda okunabilir en küçük yazı boyutları */
+.eyebrow,.contact-email span{font-size:12px}.hero-lead{font-size:16px}.section-heading>p,.approach-copy>p,.contact-layout>div>p{font-size:15px}.service-card p,.process-step p{font-size:14px;line-height:1.7}.service-link,.hero-proof,.principles small,.contact-form label,.form-note,.form-status,.footer>span,.footer-links{font-size:13px}.principles strong{font-size:15px}.principles>div>b,.service-number,.float-card b,.lang-switch button{font-size:12px}.float-card small,.ticker span,.hero-bottom,.visual-caption,.art-label{font-size:11px}.core small{font-size:9px}.contact-form input,.contact-form select,.contact-form textarea{font-size:15px}.form-note,.hero-proof,.principles small,.footer>span,.contact-email span,.service-number,.hero-bottom,.visual-caption{color:#9a9eaa}
+
+/* Telefonda okunabilir yazı boyutları; 16px alanlar iOS'ta otomatik yakınlaşmayı önler */
+@media(max-width:650px){.hero-lead,.section-heading>p,.approach-copy>p,.contact-layout>div>p{font-size:15px}.service-card p,.process-step p{font-size:13px;line-height:1.65}.service-link,.hero-proof,.principles small,.contact-form label,.form-note,.form-status,.footer>span,.footer-links a{font-size:13px}.principles strong{font-size:15px}.float-card b{font-size:12px}.float-card small,.contact-email span{font-size:11px}.contact-form input,.contact-form select,.contact-form textarea{font-size:16px}.visual-caption,.hero-bottom{font-size:10px;letter-spacing:1.5px}.service-card:nth-child(5){grid-column:span 2;min-height:0}.core small{display:none}}
+@media(max-width:360px){.services-grid{grid-template-columns:1fr}.service-card,.service-card:nth-child(5),.service-note{grid-column:auto;min-height:0}}
+
+/* Arka plan ışığı telefonda sayfayı ekrandan geniş yapmasın */
+html{overflow-x:hidden}body{position:relative;overflow-x:clip}

@@ -1,6 +1,6 @@
-# Ori — Startup Website
+# ori — Startup Website
 
-Ori için hazırlanmış, Türkçe, responsive ve GitHub Pages uyumlu statik startup web sitesi.
+ori için hazırlanmış, Türkçe, responsive ve GitHub Pages uyumlu statik startup web sitesi.
 
 ## Dosyalar
 
@@ -19,9 +19,9 @@ Ori için hazırlanmış, Türkçe, responsive ve GitHub Pages uyumlu statik sta
 
 ## Yayına almadan önce düzenleyin
 
-`script.js` içinde `hello@ori.studio` adresini kendi e-posta adresinizle değiştirin. Aynı adresi `index.html` içindeki iletişim bölümünde de güncelleyin.
+İletişim adresi `orwinyath@gmail.com`. Değiştirmek için `script.js` ve `index.html` içinde bu adresi aratıp hepsini güncelleyin.
 
-İletişim formu bir backend kullanmaz; ziyaretçinin varsayılan e-posta uygulamasında doldurulmuş bir e-posta taslağı açar. Gerçek sunucu taraflı form gönderimi için Formspree, Netlify Forms veya kendi API'niz entegre edilebilir.
+İletişim formu bir backend kullanmaz; ziyaretçinin varsayılan e-posta uygulamasında doldurulmuş bir e-posta taslağı açar. E-posta uygulaması olmayanlar "Mesajı kopyala" butonunu kullanabilir. Gerçek sunucu taraflı form gönderimi için Formspree, Netlify Forms veya kendi API'niz entegre edilebilir.
 
 Google Fonts bağlantısı internet bağlantısı gerektirir; fontlar yüklenemezse sistem fontları kullanılır.
 
