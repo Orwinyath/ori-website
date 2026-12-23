@@ -2,8 +2,8 @@
 // Türkçe metinler doğrudan index.html içinde durur; İngilizce karşılıklar burada.
 const EN = {
   'meta.title': 'ori — Let’s build the digital future together',
-  'meta.description': 'ori — AI, software, web design, e-commerce and digital growth solutions.',
-  'meta.ogDescription': 'From AI to e-commerce, smart digital solutions for your brand.',
+  'meta.description': 'ori — technology that makes work easier in every industry, digital transformation, ads and promo videos.',
+  'meta.ogDescription': 'Technology that makes work easier in every industry, plus ads and promo videos.',
   'aria.brand': 'ori home',
   'aria.nav': 'Main menu',
   'aria.visual': 'ori digital technology illustration',
@@ -18,7 +18,7 @@ const EN = {
 
   'hero.eyebrow': 'TAKE YOUR IDEA INTO THE FUTURE',
   'hero.title': 'Digitally,<br>one step <span class="gradient-text">ahead.</span>',
-  'hero.lead': 'We bring together artificial intelligence, software and creative digital experiences. For your brand, we design not only for today but for tomorrow.',
+  'hero.lead': 'Whatever your industry, we build technology that makes your work easier and help you adapt to the digital world. We also create your ads and promo videos.',
   'hero.cta': 'Let’s build together <span>↗</span>',
   'hero.more': 'What do we do? <span>↓</span>',
   'hero.proof': 'From idea to launch, one digital partner.',
@@ -29,7 +29,7 @@ const EN = {
 
   'services.eyebrow': 'WHAT WE DO',
   'services.title': 'Expanding what’s<br>possible with <span class="gradient-text">technology.</span>',
-  'services.lead': 'We understand what your business needs and match the right technology with the right idea.',
+  'services.lead': 'We listen to what businesses in every industry need and build the technology that makes their work easier.',
   's1.title': 'AI<br>solutions',
   's1.text': 'AI-powered systems that speed up your workflows and help you engage with customers more intelligently.',
   's2.title': 'Software &<br>automation',
@@ -38,16 +38,16 @@ const EN = {
   's3.text': 'Fast, accessible, conversion-focused websites that make your brand look strong.',
   's4.title': 'E-commerce<br>platforms',
   's4.text': 'Sales-ready stores and integrations that bring your products to customers online.',
-  's5.title': 'Advertising &<br>digital growth',
-  's5.text': 'Campaigns that reach the right audience, content strategies and performance tracking.',
+  's5.title': 'Ads &<br>promo videos',
+  's5.text': 'Promo videos that present your brand and products, ads that reach the right audience, and performance tracking.',
   's6.title': 'As unique as<br>your <span class="gradient-text">needs.</span>',
-  's6.text': 'Instead of ready-made templates, we design solutions shaped around your goals.',
+  's6.text': 'Instead of ready-made templates, we design solutions shaped around your industry and goals.',
   's6.link': 'Tell us your idea <span>↗</span>',
   'service.link': 'Let’s explore <span>↗</span>',
 
   'approach.eyebrow': 'THE ori APPROACH',
   'approach.title': 'Technology isn’t<br>just a tool.<br><span class="gradient-text">It’s your edge.</span>',
-  'approach.text': 'We believe every project has a real need behind it, waiting to be solved. We listen first, then build a strategy and develop digital products that actually work.',
+  'approach.text': 'Every industry has its own needs waiting to be solved. We listen first, then develop the technology that makes your work easier and stay by your side as you move into the digital world.',
   'p1.title': 'Human-centred',
   'p1.text': 'We start from real needs.',
   'p2.title': 'Smart technology',
@@ -88,7 +88,7 @@ const EN = {
   'opt.software': 'Software & automation',
   'opt.web': 'Web design',
   'opt.ecom': 'E-commerce platform',
-  'opt.ads': 'Advertising & digital growth',
+  'opt.ads': 'Ads & promo videos',
   'opt.other': 'Other / Not sure yet',
 
   'footer.rights': 'All rights reserved.',
