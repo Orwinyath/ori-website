@@ -50,7 +50,7 @@ const SOFTWARE = {
       const status = s.mine && [L('Mutfağa ulaştı', 'Received by the kitchen'), L('Hazırlanıyor', 'Being prepared'), L('Hazır, geliyor', 'Ready, on its way')][mine ? mine.step : -1];
       return `<h4>${L('Menü', 'Menu')}</h4>
         ${s.mine ? `<p class="phone-status"><span>#${s.mine}</span> ${status || L('Teslim edildi, afiyet olsun', 'Served, enjoy your meal')}</p>` : ''}
-        <ul class="rows">${this.items.map(i => `<li><span><b>${L(i.tr, i.en)}</b><small>${money(i.price)}</small></span>
+        <ul class="rows">${this.items.map(i => `<li><img class="thumb" src="gorseller/restoran-${i.id}-kucuk.webp" width="52" height="52" alt=""><span><b>${L(i.tr, i.en)}</b><small>${money(i.price)}</small></span>
           <span class="stepper">${btn('sub', i.id, '−', '', `aria-label="${L(i.tr, i.en)}: ${L('azalt', 'remove one')}" ${s.cart[i.id] ? '' : 'disabled'}`)}<output>${s.cart[i.id] || 0}</output>${btn('add', i.id, '+', '', `aria-label="${L(i.tr, i.en)}: ${L('ekle', 'add one')}"`)}</span></li>`).join('')}</ul>
         ${btn('send', '', total ? `${L('Siparişi gönder', 'Send order')} · ${money(total)}` : L('Ürün seçin', 'Choose an item'), 'phone-cta', total ? '' : 'disabled')}`;
     },

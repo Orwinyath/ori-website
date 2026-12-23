@@ -8,6 +8,7 @@ ori için hazırlanmış, Türkçe, responsive ve GitHub Pages uyumlu statik sta
 - `styles.css` — koyu/premium tasarım ve responsive düzen
 - `script.js` — mobil menü, yıl bilgisi ve e-posta ile iletişim formu
 - `demolar.html`, `demolar.css`, `demolar.js` — sektör demoları paneli
+- `gorseller/` — demolardaki fotoğraf ve videolar; kaynaklar ve lisans `gorseller/KAYNAKLAR.md` içinde
 - `demolar-yazilim.js` — yazılım demoları; `demolar-siteler.js` — örnek siteler ve reklamlar
 
 ## GitHub Pages üzerinde yayınlama

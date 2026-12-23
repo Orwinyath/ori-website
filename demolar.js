@@ -53,6 +53,7 @@ function show(nextSector, nextKind) {
 
 function render() {
   stopAd();
+  viewWatcher?.disconnect();
   document.documentElement.lang = currentLang;
   document.title = L('ori — Sektör demoları', 'ori — Industry demos');
   document.querySelectorAll('[data-en]').forEach(n => {
@@ -116,7 +117,9 @@ stage.addEventListener('click', event => {
     if (view.scrollHeight > view.clientHeight) view.scrollTo({ top: target.offsetTop, behavior: calm.matches ? 'auto' : 'smooth' });
     else target.scrollIntoView({ block: 'center' });
   } else if ('play' in button.dataset) {
-    if (adTimer) stopAd(); else playAd(adScene >= 3 ? 0 : adScene);
+    const film = stage.querySelector('.ad-film');
+    const over = film ? film.ended : adScene >= 3;
+    if (adTimer) stopAd(); else playAd(over ? 0 : adScene);
   }
 });
 
@@ -125,15 +128,18 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let adTimer = null;
 let adScene = 0;
 let adWatcher = null;
+let viewWatcher = null;
+const SCENE = 2.25; // saniye
 
 function renderSite(demo) {
   const [hook, line, offer, cta] = demo.ad();
   stage.innerHTML = `
     <figure class="web-side"><figcaption>${L('Web sitesi', 'Website')}</figcaption><div class="web"><div class="web-bar"><i></i><i></i><i></i><span>${demo.url}</span></div>
       <div class="web-view site-${sector}" tabindex="0" role="region" aria-label="${demo.brand}">${demo.site()}</div></div></figure>
-    <figure class="ad-side"><figcaption>${sector === 'klinik' ? L('Bilgilendirme videosu, 9 saniye', 'Info video, 9 seconds') : L('Reklam videosu, 9 saniye', 'Video ad, 9 seconds')}</figcaption><div class="phone"><div class="ad site-${sector}" data-scene="0">
+    <figure class="ad-side"><figcaption>${sector === 'klinik' ? L('Bilgilendirme videosu, 9 saniye', 'Info video, 9 seconds') : L('Reklam videosu, 9 saniye', 'Video ad, 9 seconds')}</figcaption><div class="phone"><div class="ad site-${sector} ${demo.video ? 'has-film' : ''}" data-scene="0">
+      ${demo.video ? `<video class="ad-film" src="${demo.video}" poster="${demo.poster}" muted playsinline preload="none" aria-hidden="true"></video>` : ''}
       <div class="ad-progress"><i></i><i></i><i></i><i></i></div>
-      <p class="ad-hook">${hook}</p><div class="ad-art">${ART[sector]}</div><p class="ad-line">${line}</p><p class="ad-offer">${offer}</p>
+      <p class="ad-hook">${hook}</p>${demo.video ? '' : `<div class="ad-art">${ART[sector]}</div>`}<p class="ad-line">${line}</p><p class="ad-offer">${offer}</p>
       <div class="ad-end"><b>${demo.brand}</b><span>${cta}</span></div></div></div>
       <button type="button" class="play" data-play></button></figure>`;
   adScene = 0;
@@ -144,6 +150,14 @@ function renderSite(demo) {
     if (!calm.matches) playAd(0);
   }, { threshold: .6 });
   adWatcher.observe(stage.querySelector('.ad'));
+
+  // Görünen bölümler belirir; arka plan çekimi yalnızca ekrandayken oynar
+  viewWatcher = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+    if (target.matches('video')) {
+      if (isIntersecting && !calm.matches) target.play().catch(() => {}); else target.pause();
+    } else if (isIntersecting) target.classList.add('is-seen');
+  }), { threshold: .15 });
+  stage.querySelectorAll('.w-reveal, [data-loop]').forEach(n => viewWatcher.observe(n));
 }
 
 function showScene() {
@@ -152,16 +166,28 @@ function showScene() {
   ad.dataset.scene = adScene;
   ad.classList.toggle('is-playing', !!adTimer);
   ad.querySelectorAll('.ad-progress i').forEach((n, i) => { n.className = i < adScene ? 'done' : i === adScene ? 'now' : ''; });
-  stage.querySelector('.play').textContent = adTimer ? L('Durdur', 'Pause') : adScene >= 3 ? L('Yeniden izle', 'Watch again') : L('Oynat', 'Play');
+  stage.querySelector('.play').textContent = adTimer ? L('Durdur', 'Pause') : adScene >= 3 && (stage.querySelector('.ad-film')?.ended ?? true) ? L('Yeniden izle', 'Watch again') : L('Oynat', 'Play');
 }
 
 function playAd(from) {
   adScene = from;
-  adTimer = setInterval(() => {
-    if (adScene >= 3) return stopAd();
-    adScene++;
-    showScene();
-  }, 2250);
+  const film = stage.querySelector('.ad-film');
+  if (film) {
+    // Sahneyi videonun kendi saati belirler; yavaş bağlantıda yazı görüntüden kopmaz
+    if (film.ended) film.currentTime = 0;
+    film.play().catch(() => { if (film.isConnected) stopAd(); });
+    adTimer = setInterval(() => {
+      if (film.ended) return stopAd();
+      const scene = Math.min(3, Math.floor(film.currentTime / SCENE));
+      if (scene !== adScene) { adScene = scene; showScene(); }
+    }, 60);
+  } else {
+    adTimer = setInterval(() => {
+      if (adScene >= 3) return stopAd();
+      adScene++;
+      showScene();
+    }, SCENE * 1000);
+  }
   showScene();
 }
 
@@ -169,6 +195,7 @@ function stopAd() {
   adWatcher?.disconnect();
   clearInterval(adTimer);
   adTimer = null;
+  stage.querySelector('.ad-film')?.pause();
   showScene();
 }
 

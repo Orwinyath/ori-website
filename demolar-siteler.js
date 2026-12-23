@@ -8,12 +8,6 @@ const PRODUCTS = {
 };
 
 const ART = {
-  restoran: `<svg viewBox="0 0 300 260" aria-hidden="true">
-    <g class="layer"><path d="M38 108C38 48 88 20 150 20s112 28 112 88z" fill="#e79a3c"/><path d="M62 88c8-32 38-48 72-50" fill="none" stroke="#f6c47c" stroke-width="9" stroke-linecap="round"/><g fill="#fff0cf"><ellipse cx="150" cy="52" rx="7" ry="4"/><ellipse cx="186" cy="66" rx="7" ry="4"/><ellipse cx="212" cy="88" rx="7" ry="4"/><ellipse cx="122" cy="74" rx="7" ry="4"/><ellipse cx="164" cy="86" rx="7" ry="4"/></g></g>
-    <g class="layer"><path d="M28 124q15-16 30 0t30 0 30 0 30 0 30 0 30 0 30 0 34 0v10H28z" fill="#7fb344"/></g>
-    <g class="layer"><rect x="44" y="134" width="212" height="13" rx="6" fill="#d8402b"/></g>
-    <g class="layer"><path d="M34 148h232l-34 9-26 26-26-26H34z" fill="#ffc83d"/><rect x="34" y="158" width="232" height="36" rx="17" fill="#5a2a1b"/><path d="M58 172h40M120 180h52M196 170h38" stroke="#7d412b" stroke-width="6" stroke-linecap="round"/><path d="M168 157h50l-25 24z" fill="#ffc83d"/></g>
-    <g class="layer"><path d="M38 201h224v12c0 18-13 29-31 29H69c-18 0-31-11-31-29z" fill="#e79a3c"/></g></svg>`,
   guzellik: `<svg viewBox="0 0 260 300" aria-hidden="true">
     <g class="layer"><path d="M30 290V130a100 100 0 0 1 200 0v160z" fill="#c98f7c"/><path d="M44 290V132a86 86 0 0 1 172 0v158z" fill="#f3dcd0"/></g>
     <g class="layer"><path d="M86 290c-30-60-34-170 44-176 82-4 82 110 58 176z" fill="#4a2620"/></g>
@@ -44,11 +38,15 @@ const jump = (to, label, cls = '') => `<button type="button" class="${cls}" data
 const WEBSITE = {
   restoran: {
     brand: 'Kor Burger', url: 'korburger.ornek',
+    // Gerçek çekim: kaynaklar gorseller/KAYNAKLAR.md içinde
+    video: 'gorseller/restoran-reklam.mp4', poster: 'gorseller/restoran-reklam.webp',
     title: () => L('Menüyü öne çıkaran site ve ürün reklamı', 'A menu-first site and a product ad'),
     text: () => L('Ziyaretçi menüyü ve fiyatı hemen görür. Reklam aynı ürünü telefonda öne çıkarır.', 'Visitors see the menu and prices right away. The ad puts the same product on their phone.'),
     site: () => `<header><b>KOR</b>${jump('menu', L('Menü', 'Menu'))}</header>
-      <section class="w-hero"><h3>${L('Ateşten<br>tabağa.', 'Fire<br>to plate.')}</h3><div class="w-art">${ART.restoran}</div><div class="w-side"><p>${L('Günlük çekilen et, közde pişen ekmek.', 'Beef ground daily, buns toasted on embers.')}</p>${jump('menu', L('Menüye bak', 'See the menu'), 'w-cta')}</div></section>
-      <section class="w-list" data-section="menu">${[[L('Kor Burger', 'Kor Burger'), L('Köz biber, eski kaşar', 'Charred pepper, aged cheese'), 350], [L('Çıtır tavuk', 'Crispy chicken'), L('Acılı bal, turşu', 'Hot honey, pickles'), 300], [L('Baharatlı patates', 'Spiced fries'), L('Ev yapımı sos', 'House sauce'), 150]].map(([a, b, c]) => `<div><b>${a}</b><span>${b}</span><strong>${money(c)}</strong></div>`).join('')}</section>`,
+      <section class="w-hero"><img class="w-photo" src="gorseller/restoran-burger-genis.webp" width="1600" height="1067" alt="${L('Eriyen peynirli burger', 'Burger with melting cheese')}">
+        <div class="w-copy"><h3>${L('Ateşten<br>tabağa.', 'Fire<br>to plate.')}</h3><p>${L('Günlük çekilen et, közde pişen köfte.', 'Beef ground daily, cooked over embers.')}</p>${jump('menu', L('Menüye bak', 'See the menu'), 'w-cta')}</div></section>
+      <section class="w-list" data-section="menu">${[['burger', 'Kor Burger', L('Dana köfte, eriyen kaşar', 'Beef patty, melted cheese'), 350], ['tavuk', L('Çıtır tavuk', 'Crispy chicken'), L('Acılı bal, turşu', 'Hot honey, pickles'), 300], ['patates', L('Baharatlı patates', 'Spiced fries'), L('Ev yapımı sos', 'House sauce'), 150]].map(([photo, a, b, c]) => `<div class="w-reveal"><span class="w-crop"><img src="gorseller/restoran-${photo}.webp" width="600" height="600" loading="lazy" alt=""></span><b>${a}</b><span>${b}</span><strong>${money(c)}</strong></div>`).join('')}</section>
+      <section class="w-film"><video src="gorseller/restoran-izgara.mp4" poster="gorseller/restoran-izgara.webp" muted loop playsinline preload="none" data-loop aria-hidden="true"></video><p>${L('Her köfte sipariş gelince ızgaraya girer.', 'Every patty hits the grill when you order.')}</p></section>`,
     ad: () => [L('Acıktın mı?', 'Hungry?'), L('Közde pişti.', 'Cooked on embers.'), L(`Burger ve patates ${money(450)}`, `Burger and fries ${money(450)}`), L('Hemen sipariş ver', 'Order now')]
   },
   guzellik: {
