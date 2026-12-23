@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -83,7 +83,8 @@
           <label for="service" data-i18n="form.service">Hangi konuda destek istiyorsunuz?</label><select id="service" name="service"><option data-i18n="opt.ai">Yapay zekâ çözümleri</option><option data-i18n="opt.software">Yazılım & otomasyon</option><option data-i18n="opt.web">Web tasarım</option><option data-i18n="opt.ecom">E-ticaret altyapısı</option><option data-i18n="opt.ads">Reklam & dijital büyüme</option><option data-i18n="opt.other">Diğer / Henüz emin değilim</option></select>
           <label for="message" data-i18n="form.message">Projenizden bahsedin</label><textarea id="message" name="message" rows="4" placeholder="Aklınızdaki fikri bizimle paylaşın..." data-i18n-ph="form.messagePh" required></textarea>
           <button class="button button-primary submit-button" type="submit" data-i18n="form.submit">Mesajı hazırla <span>↗</span></button>
-          <p class="form-note" data-i18n="form.note">Gönder butonu e-posta uygulamanızı açar; sunucu veya form servisi gerekmez.</p>
+          <button class="copy-button" id="copyMessage" type="button" data-i18n="form.copy">Mesajı kopyala</button>
+          <p class="form-note" data-i18n="form.note">İlk buton e-posta uygulamanızı açar. Uygulamanız yoksa mesajı kopyalayıp orwinyath@gmail.com adresine gönderebilirsiniz.</p>
           <p class="form-status" id="formStatus" role="status"></p>
         </form>
       </div>
@@ -91,6 +92,6 @@
   </main>
 
   <footer class="footer section-wrap"><a class="brand" href="#top"><span class="brand-mark">o</span><span>ori<span class="brand-dot">.</span></span></a><span>© <span id="year"></span> Ori Studio. <span data-i18n="footer.rights">Tüm hakları saklıdır.</span></span><div class="footer-links"><a href="#cozumler" data-i18n="nav.solutions">Çözümler</a><a href="#iletisim" data-i18n="footer.contact">İletişim</a><a href="#top" data-i18n="footer.top">Yukarı çık ↑</a></div></footer>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
