@@ -37,7 +37,7 @@ ORI.basla({
 
   site: () => `
     <p class="rf-duyuru">${L(`${money(ESIK)} üzeri siparişlerde kargo ücretsiz. Kargoda kırılan ürünü ücretsiz yeniliyoruz.`, `Free delivery over ${money(ESIK)}. If anything breaks in transit, we replace it free.`)}</p>
-    <header class="rf-ust"><a href="#rf-giris" data-go="rf-giris" class="rf-logo">raf</a><nav>${TUR.map(([id, tr, en]) => btn('turGit', id, L(tr, en))).join('')}${go('rf-atolye', L('Atölyemiz', 'Our workshop'))}</nav>${part('sepetDugme')}</header>
+    <header class="rf-ust"><a href="#rf-giris" data-go="rf-giris" class="rf-logo">raf</a>${menu([...TUR.map(([id, tr, en]) => btn('turGit', id, L(tr, en))), go('rf-atolye', L('Atölyemiz', 'Our workshop'))], go('rf-urunler', L('Tüm ürünleri gör', 'Shop all products'), 'rf-dugme'), L('2 iş gününde kargoda', 'Ships within 2 working days'))}${part('sepetDugme')}${menuBtn()}</header>
     <main>
     <section class="rf-giris" id="rf-giris"><h1>${words(L('El yapımı seramikler', 'Handmade ceramics'))}</h1><div class="rf-kapak"><div data-kay=".07">${img('perakende/sofra', L('Pembe ve yeşil seramik sofra takımı', 'Pink and green ceramic tableware'), 'dolu', true)}</div></div>
       <div class="rf-baslik"><p>${L('Tabak, kase, fincan ve vazolar. Kütahya’daki atölyemizde üretiyor, 2 iş gününde kargoya veriyoruz.', 'Plates, bowls, cups and vases. Made in our Kütahya workshop and shipped within 2 working days.')}</p>${go('rf-urunler', L('Tüm ürünleri gör', 'Shop all products'), 'rf-dugme')}</div>

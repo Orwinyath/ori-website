@@ -30,7 +30,7 @@ ORI.basla({
   }),
 
   site: () => `
-    <header class="es-ust"><a href="#es-giris" data-go="es-giris" class="es-logo"><i></i>eşik</a><nav>${go('es-ilan', L('İlanlar', 'Listings'))}${go('es-gez', L('Ev videoları', 'Home videos'))}${go('es-sat', L('Evinizi satın', 'Sell your home'))}</nav>${part('fav')}</header>
+    <header class="es-ust"><a href="#es-giris" data-go="es-giris" class="es-logo"><i></i>eşik</a>${menu([go('es-ilan', L('İlanlar', 'Listings')), go('es-gez', L('Ev videoları', 'Home videos')), go('es-sat', L('Evinizi satın', 'Sell your home'))], go('es-ilan', L('İlanlara bakın', 'See the listings'), 'es-dugme'), '0850 000 00 00')}${part('fav')}${menuBtn()}</header>
     <main>
     <section class="es-giris" id="es-giris">${loop('emlak/salon', 'dolu', true)}<div class="es-tabela"><h1>${words(L('Yeni evinizi bulun.', 'Find your new home.'))}</h1>${part('arama')}</div></section>
 

@@ -1,0 +1,92 @@
+// Ana sayfa ile demo sayfasının ortak menüsü ve alt bilgisi. HTML'deki kısa menü JavaScript kapalıyken kullanılır.
+// Sayfanın dil kodu, dil her değiştiğinde oriMenu('tr' | 'en') çağırır.
+const oriMenu = (() => {
+  const POSTA = 'orwinyath@gmail.com';
+  const SEKTOR = [
+    ['restoran', 'Kor Burger', 'Restoran', 'Restaurants'],
+    ['guzellik', 'Ayna', 'Güzellik', 'Beauty'],
+    ['perakende', 'Raf', 'Mağaza', 'Retail'],
+    ['klinik', 'Duru Diş', 'Klinik', 'Clinics'],
+    ['emlak', 'Eşik', 'Emlak', 'Real estate'],
+    ['turizm', 'Koyak', 'Otel', 'Hotels'],
+    ['kimya', 'Pervane Kimya', 'Kimya ve hammadde', 'Chemicals and raw materials'],
+    ['uretim', 'Tellak', 'Üretici firma', 'Manufacturers']
+  ];
+  const anaSayfa = !!document.getElementById('cozumler');
+  const ev = id => `${anaSayfa ? '' : 'index.html'}#${id}`;
+  const ust = document.querySelector('.site-header');
+  const nav = ust.querySelector('.nav');
+  const dugme = ust.querySelector('.menu-toggle');
+  const alt = document.querySelector('.footer');
+  const gerisi = [...document.querySelectorAll('main,footer')];
+  const dar = matchMedia('(max-width:850px)');
+  let L = tr => tr;
+  let fareyleAcik = false;
+
+  function ac(durum) {
+    const acik = durum && dar.matches;
+    nav.classList.toggle('open', acik);
+    dugme.setAttribute('aria-expanded', String(acik));
+    dugme.setAttribute('aria-label', acik ? L('Menüyü kapat', 'Close menu') : L('Menüyü aç', 'Open menu'));
+    document.documentElement.classList.toggle('menu-acik', acik);
+    gerisi.forEach(n => { n.inert = acik; });
+  }
+  const demoDugme = () => nav.querySelector('.nav-ok');
+  function demolariAc(durum) {
+    nav.querySelector('.nav-demo').classList.toggle('acik', durum);
+    demoDugme().setAttribute('aria-expanded', String(durum));
+    if (!durum) fareyleAcik = false;
+  }
+
+  function ciz(dil) {
+    L = (tr, en) => (dil === 'en' ? en : tr);
+    const demolar = SEKTOR.map(([id, marka, tr, en]) => `<li><a href="demo/${id}.html"><img src="gorseller/${id}/vitrin-site-${dil}.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"><span>${L(tr, en)}<small>${marka}</small></span></a></li>`).join('');
+    nav.innerHTML = `
+      <a href="${ev('cozumler')}" data-bolum="cozumler">${L('Hizmetler', 'Services')}</a>
+      <div class="nav-demo"><a href="demolar.html"${anaSayfa ? '' : ' aria-current="page"'}>${L('Demolar', 'Demos')}</a><button type="button" class="nav-ok" aria-expanded="false" aria-controls="navDemolar" aria-label="${L('Sektörleri göster', 'Show industries')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-liste" id="navDemolar"><ul>${demolar}</ul><a class="nav-hepsi" href="demolar.html">${L('Sekiz demoyu yan yana görün', 'See all eight side by side')}</a></div></div>
+      <a href="${ev('surec')}" data-bolum="surec">${L('Nasıl çalışıyoruz', 'How we work')}</a>
+      <a href="${ev('iletisim')}" class="nav-cta">${L('Projenizi konuşalım', 'Talk to us')}</a>
+      <a href="mailto:${POSTA}" class="nav-posta">${POSTA}</a>`;
+    alt.innerHTML = `
+      <div class="alt-marka"><a class="brand" href="${anaSayfa ? '#top' : 'index.html'}" aria-label="${L('ori ana sayfa', 'ori home')}"><span class="brand-mark">o</span><span>ori<span class="brand-dot">.</span></span></a>
+        <p>${L('İşletmeler için web sitesi, yazılım ve reklam videosu.', 'Websites, software and video ads for businesses.')}</p><a class="alt-posta" href="mailto:${POSTA}">${POSTA}</a></div>
+      <nav aria-label="${L('Alt menü', 'Footer menu')}"><ul><li><a href="${ev('cozumler')}">${L('Hizmetler', 'Services')}</a></li><li><a href="demolar.html">${L('Demolar', 'Demos')}</a></li><li><a href="${ev('surec')}">${L('Nasıl çalışıyoruz', 'How we work')}</a></li><li><a href="${ev('iletisim')}">${L('İletişim', 'Contact')}</a></li></ul>
+        <ul class="alt-demolar">${SEKTOR.map(([id, , tr, en]) => `<li><a href="demo/${id}.html">${L(tr, en)}</a></li>`).join('')}</ul></nav>
+      <p class="alt-son"><span>© ${new Date().getFullYear()} ori. ${L('Tüm hakları saklıdır.', 'All rights reserved.')}</span><a href="#top">${L('Yukarı çık', 'Back to top')}</a></p>`;
+    ac(false);
+    isaretle();
+
+    const kutu = nav.querySelector('.nav-demo');
+    kutu.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !dar.matches) { demolariAc(true); fareyleAcik = true; } });
+    kutu.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') demolariAc(false); });
+    kutu.addEventListener('focusout', e => { if (!kutu.contains(e.relatedTarget) && !fareyleAcik) demolariAc(false); });
+    demoDugme().addEventListener('click', () => { if (!fareyleAcik) demolariAc(!kutu.classList.contains('acik')); });
+  }
+
+  // Ana sayfada okunan bölümü menüde işaretle
+  let bolum = '';
+  function isaretle() {
+    nav.querySelectorAll('[data-bolum]').forEach(a => { if (a.dataset.bolum === bolum) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  if (anaSayfa) {
+    const goz = new IntersectionObserver(liste => {
+      liste.forEach(k => { if (k.isIntersecting) bolum = k.target.id; else if (bolum === k.target.id) bolum = ''; });
+      isaretle();
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    ['cozumler', 'surec', 'iletisim'].forEach(id => goz.observe(document.getElementById(id)));
+  }
+
+  dugme.addEventListener('click', () => ac(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) { ac(false); demolariAc(false); } });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (nav.classList.contains('open')) { ac(false); dugme.focus(); }
+    else if (nav.querySelector('.nav-demo.acik')) { if (nav.contains(document.activeElement)) demoDugme().focus(); demolariAc(false); }
+  });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.nav-demo')) demolariAc(false); });
+  dar.addEventListener('change', () => ac(false));
+  // Geri tuşuyla dönüldüğünde menü açık kalmasın
+  addEventListener('pageshow', () => ac(false));
+  return ciz;
+})();

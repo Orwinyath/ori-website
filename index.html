@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08090d">
   <meta name="description" content="İşletmenizin web sitesini, yönetim panelini, internet mağazasını ve reklam videolarını hazırlıyoruz. Sekiz sektör için çalışan demoları gezin.">
+  <link rel="canonical" href="https://orwinyath.github.io/ori-website/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:url" content="https://orwinyath.github.io/ori-website/">
   <meta property="og:title" content="ori | Web sitesi, işletme yazılımı ve reklam videosu">
   <meta property="og:description" content="İşletmenizin web sitesini, yönetim panelini, internet mağazasını ve reklam videolarını hazırlıyoruz. Sekiz sektör için çalışan demoları gezin.">
   <meta property="og:type" content="website">
@@ -14,19 +19,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="ori ana sayfa" data-i18n-aria="aria.brand"><span class="brand-mark">o</span><span>ori<span class="brand-dot">.</span></span></a>
-    <nav class="nav" aria-label="Ana menü" data-i18n-aria="aria.nav">
-      <a href="#cozumler" data-i18n="nav.solutions">Hizmetler</a><a href="demolar.html" data-i18n="nav.demos">Demolar</a><a href="#surec" data-i18n="nav.process">Nasıl çalışıyoruz</a><a href="#iletisim" class="nav-cta" data-i18n="nav.cta">Projenizi konuşalım <span>↗</span></a>
+    <nav class="nav" id="menu" aria-label="Ana menü" data-i18n-aria="aria.nav">
+      <a href="#cozumler">Hizmetler</a><a href="demolar.html">Demolar</a><a href="#surec">Nasıl çalışıyoruz</a><a href="#iletisim" class="nav-cta">Projenizi konuşalım</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Dil / Language">
       <button type="button" data-lang="tr" aria-pressed="true" title="Türkçe">TR</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
     </div>
-    <button class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+    <button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
   <main id="top">
@@ -90,7 +95,8 @@
     </section>
   </main>
 
-  <footer class="footer section-wrap"><a class="brand" href="#top"><span class="brand-mark">o</span><span>ori<span class="brand-dot">.</span></span></a><span>© <span id="year"></span> ori. <span data-i18n="footer.rights">Tüm hakları saklıdır.</span></span><div class="footer-links"><a href="#cozumler" data-i18n="nav.solutions">Hizmetler</a><a href="#iletisim" data-i18n="footer.contact">İletişim</a><a href="#top" data-i18n="footer.top">Yukarı çık ↑</a></div></footer>
-  <script src="script.js?v=6"></script>
+  <footer class="footer section-wrap"><a href="index.html">ori</a><nav><a href="#cozumler">Hizmetler</a> <a href="demolar.html">Demolar</a> <a href="#iletisim">İletişim</a></nav></footer>
+  <script src="menu.js?v=1"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

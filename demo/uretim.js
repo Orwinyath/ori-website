@@ -38,7 +38,7 @@ ORI.basla({
 
   site: () => `
     ${part('tip', 'div', 'te-tip')}
-    <header class="te-ust"><a href="#te-giris" data-go="te-giris" class="te-logo">tellak</a><nav>${go('te-urun', L('Ürünler', 'Shop'))}${go('te-nasil', L('Nasıl yapıyoruz?', 'How it’s made'))}${go('te-nerede', L('Satış noktaları', 'Where to buy'))}${go('te-fason', L('Kendi markanıza üretim', 'Private label'))}</nav>${part('sepetDugme')}</header>
+    <header class="te-ust"><a href="#te-giris" data-go="te-giris" class="te-logo">tellak</a>${menu([go('te-urun', L('Ürünler', 'Shop')), go('te-nasil', L('Nasıl yapıyoruz?', 'How it’s made')), go('te-nerede', L('Satış noktaları', 'Where to buy')), go('te-fason', L('Kendi markanıza üretim', 'Private label'))], go('te-urun', L('Ürünlere bakın', 'Shop the soaps'), 'te-dugme'), '0850 000 00 00')}${part('sepetDugme')}${menuBtn()}</header>
     <main>
     <section class="te-giris" id="te-giris"><div class="te-yazi"><h1>${words(L('Ayvalık’tan zeytinyağlı sabun', 'Olive oil soap from Ayvalık'))}</h1><p>${L('Kendi imalathanemizde üretiyoruz, 40 gün kurutup öyle satıyoruz. 750 TL üzeri siparişlerde kargo ücretsiz.', 'Made in our own workshop and cured for 40 days before it goes on sale. Free delivery over €15.')}</p><div>${go('te-urun', L('Ürünleri gör', 'Shop soaps'), 'te-dugme')}${btn('toptanGit', '', L('Toptan fiyatları gör', 'See wholesale prices'), 'te-bag')}</div></div><figure>${loop('uretim/kalip', 'dolu', true)}</figure></section>
 

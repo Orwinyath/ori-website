@@ -34,7 +34,7 @@ ORI.basla({
   }),
 
   site: () => `
-    <header class="ay-ust"><nav>${go('ay-hizmet', L('Hizmetler', 'Services'))}${go('ay-ekip', L('Ekip', 'Team'))}</nav><a href="#ay-giris" data-go="ay-giris" class="ay-logo">Ayna</a>${btn('randevu', '', L('Randevu al', 'Book'), 'ay-cizgili')}</header>
+    <header class="ay-ust">${menu([go('ay-hizmet', L('Hizmetler', 'Services')), go('ay-ekip', L('Ekip', 'Team'))], btn('randevu', '', L('Randevu al', 'Book an appointment'), 'ay-dugme'), L('Salı–Pazar 10.00–19.00', 'Tue–Sun 10:00–19:00'))}<a href="#ay-giris" data-go="ay-giris" class="ay-logo">Ayna</a>${btn('randevu', '', L('Randevu al', 'Book'), 'ay-cizgili')}${menuBtn()}</header>
     <main>
     <section class="ay-giris" id="ay-giris">${loop('guzellik/savurma', 'dolu', true)}<h1 aria-label="${L('Kesim ve renk.', 'Cut and colour.')}"><span>${words(L('Kesim', 'Cut'))}</span><span><i>${words(L('ve renk', '& colour'))}</i></span></h1>
       <div class="ay-girisalt"><p>${L('Nişantaşı, Moda ve Urla’da kuaför salonu. Randevunuzu buradan alın, sıra beklemeyin.', 'Hair salons in Nişantaşı, Moda and Urla. Book here and skip the wait.')}</p>${btn('randevu', '', L('Randevu al', 'Book an appointment'), 'ay-dugme')}</div></section>

@@ -80,6 +80,7 @@ function durDugmesi() {
 
 function ciz() {
   document.documentElement.lang = dil;
+  oriMenu(dil);
   document.title = L('ori | Sektör demoları', 'ori | Industry demos');
   document.querySelectorAll('[data-en]').forEach(n => {
     n.dataset.tr ??= n.innerHTML;
@@ -111,10 +112,6 @@ $('dur').addEventListener('click', () => {
   document.querySelectorAll('.vt video').forEach(oynat);
 });
 
-const menu = document.querySelector('.menu-toggle');
-menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String($('nav').classList.toggle('open'))));
-
-$('year').textContent = new Date().getFullYear();
 ciz();
 // Kartlar sonradan çizildiği için #emlak gibi bağlantılara burada gidilir
 if (SEKTORLER.some(x => x.id === location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();

@@ -48,12 +48,18 @@ const ORI = (() => {
   const btn = (act, arg, label, cls = '', attrs = '') =>
     `<button type="button" class="${cls}" data-act="${act}" data-arg="${arg}" ${attrs}>${label}</button>`;
   const go = (id, label, cls = '') => `<a href="#${id}" class="${cls}" data-go="${id}">${label}</a>`;
+  // Marka sitesinin üst menüsü. Dar ekranda aynı bağlantılar ☰ düğmesiyle açılan katmanda durur.
+  // links: go()/btn() çıktıları, main: menünün altındaki asıl düğme, note: telefon ve çalışma saati gibi kısa bilgi
+  let siteMenu;
+  const menu = (links, main, note) => { siteMenu = { links, main, note }; return `<nav class="m-nav" aria-label="${esc(cfg.brand)}">${links.join('')}</nav>`; };
+  const menuBtn = () => btn('menu', '', icon('menu'), 'm-dugme', `aria-label="${L('Menü', 'Menu')}" aria-haspopup="dialog"`);
+  const menuLayer = () => ({ type: 'cekmece m-katman', label: L('Menü', 'Menu'), html: `<p class="m-ad">${cfg.brand}</p><nav>${siteMenu.links.join('')}</nav>${siteMenu.main}<p class="m-not">${siteMenu.note}</p>` });
   const part = (name, tag = 'div', cls = '', attrs = '') => `<${tag} class="${cls}" data-part="${name}" ${attrs}></${tag}>`;
   const icon = (name, cls = '') => `<svg class="ik ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
   const words = text => text.split(' ').map((w, i) => `<span class="kel"><span style="--i:${i}">${w}</span></span>`).join(' ');
 
   const ICONS = {
-    sepet: 'M5 8h14l-1.2 12H6.2zM9 8V6a3 3 0 0 1 6 0v2', kapat: 'M6 6l12 12M18 6L6 18', ok: 'M5 12h14M13 6l6 6-6 6', geri: 'M19 12H5M11 6l-6 6 6 6',
+    menu: 'M4 7h16M4 12h16M4 17h16', liste: 'M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h4', sepet: 'M5 8h14l-1.2 12H6.2zM9 8V6a3 3 0 0 1 6 0v2', kapat: 'M6 6l12 12M18 6L6 18', ok: 'M5 12h14M13 6l6 6-6 6', geri: 'M19 12H5M11 6l-6 6 6 6',
     sesli: 'M5 9.5v5h3.5L13 18V6L8.5 9.5zM16 9.2a4 4 0 0 1 0 5.6M18.5 6.8a7.5 7.5 0 0 1 0 10.4', onay: 'M5 12.5l4.5 4.5L19 7.5', saat: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18', konum: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5',
     oynat: 'M8 5.5v13l10.5-6.5z', dur: 'M8.5 6v12M15.5 6v12', kisi: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6',
     kalp: 'M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20z', tel: 'M6 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3c0 1-.8 2-2 2C10.8 20 4 13.2 4 5.5c0-1.2 1-2 2-2z',
@@ -74,6 +80,8 @@ const ORI = (() => {
     return `<figure class="grafik"><figcaption>${title}</figcaption><ul class="siralama">${rows.map(([k, v]) => `<li><span>${k}</span><b>${format(v)}</b><i style="width:${v / max * 100}%"></i></li>`).join('')}</ul></figure>`;
   };
 
+  const SECTORS = [['restoran', 'Restoran', 'Restaurants'], ['guzellik', 'Güzellik', 'Beauty'], ['perakende', 'Mağaza', 'Retail'], ['klinik', 'Klinik', 'Clinics'], ['emlak', 'Emlak', 'Real estate'], ['turizm', 'Otel', 'Hotels'], ['kimya', 'Kimya ve hammadde', 'Chemicals and raw materials'], ['uretim', 'Üretici firma', 'Manufacturers']];
+
   // ---------- Çizim ----------
   const frame = () => `
     <header class="ori-cubuk">
@@ -91,6 +99,7 @@ const ORI = (() => {
       <p class="kurgu">${L(`${cfg.brand}, ori’nin hazırladığı örnek bir markadır. İsimler, fiyatlar, yorumlar ve rakamlar kurgusaldır; fotoğraflardaki kişiler modeldir.`, `${cfg.brand} is a sample brand made by ori. Names, prices, reviews and figures are fictional; the people in the photos are models.`)}</p></div>
     <main class="panel gorunum" id="g-panel" hidden>${panelFrame()}</main>
     <main class="film gorunum" id="g-film" hidden>${filmFrame()}</main>
+    <footer class="ori-alt"><h2>${L('Başka bir işletmeniz mi var?', 'A different kind of business?')}</h2><nav aria-label="${L('Diğer sektörler', 'Other industries')}">${SECTORS.filter(([id]) => id !== cfg.id).map(([id, tr, en]) => `<a href="${id}.html">${L(tr, en)}</a>`).join('')}</nav></footer>
     <dialog class="marka katman" id="katman"><div data-part="katman"></div></dialog>
     <div class="bildirim" role="status" id="bildirim"></div>`;
 
@@ -107,6 +116,8 @@ const ORI = (() => {
     refresh();
     $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     watch(document);
+    sections.disconnect();
+    $$('.m-nav [data-go]').forEach(a => sections.observe(document.getElementById(a.dataset.go)));
     film.setup();
     showView(false);
   }
@@ -138,7 +149,7 @@ const ORI = (() => {
   }
 
   function refresh() {
-    const layer = s.layer && cfg.layers[s.layer.name](s, s.layer);
+    const layer = s.layer && (s.layer.name === 'menu' ? menuLayer() : cfg.layers[s.layer.name](s, s.layer));
     const dialog = $('#katman');
     if (layer) dialog.className = `marka katman ${layer.type}`;
     $$('[data-part]').forEach(node => {
@@ -216,6 +227,8 @@ const ORI = (() => {
     $$('[data-gel]', root).forEach(n => { if (instant) n.classList.add('gorundu'); else seen.observe(n); });
     $$('video[data-loop]', root).forEach(n => seen.observe(n));
   }
+  // Okunan bölüm üst menüde işaretlenir
+  const sections = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => $(`.m-nav [data-go="${target.id}"]`)?.toggleAttribute('aria-current', isIntersecting)), { rootMargin: '-40% 0px -59% 0px' });
   let ticking = false;
   function moving() {
     if (ticking) return;
@@ -334,7 +347,9 @@ const ORI = (() => {
 
   // ---------- Olaylar ----------
   function run(name, arg, node) {
+    if (s.layer?.name === 'menu') s.layer = null;
     if (name === 'close') s.layer = null;
+    else if (name === 'menu') s.layer = { name: 'menu' };
     else if (name === 'panelTab') s.tab = arg;
     else {
       const result = cfg.act[name](s, arg, node);
@@ -388,6 +403,6 @@ const ORI = (() => {
     setStill(false);
     if (anchor) document.getElementById(anchor)?.scrollIntoView();
   }
-  return { basla, L, money, num, day, month, esc, isim, img, loop, btn, go, part, icon, words, kpi, tag, bars, ranks, refresh: () => refresh() };
+  return { basla, L, money, num, day, month, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, refresh: () => refresh() };
 })();
-const { L, money, num, day, month, esc, isim, img, loop, btn, go, part, icon, words, kpi, tag, bars, ranks } = ORI;
+const { L, money, num, day, month, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks } = ORI;

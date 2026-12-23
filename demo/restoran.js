@@ -44,8 +44,8 @@ ORI.basla({
 
   site: () => `
     <header class="kb-ust"><a href="#kb-giris" data-go="kb-giris" class="kb-logo">KOR<i></i>BURGER</a>
-      <nav>${go('kb-menu', L('Menü', 'Menu'))}${go('kb-ates', L('Nasıl pişiriyoruz?', 'How we cook'))}${go('kb-subeler', L('Şubeler', 'Locations'))}</nav>
-      ${part('sepetDugme', 'div', 'kb-sag')}</header>
+      ${menu([go('kb-menu', L('Menü', 'Menu')), go('kb-ates', L('Nasıl pişiriyoruz?', 'How we cook')), go('kb-subeler', L('Şubeler', 'Locations'))], go('kb-menu', L('Sipariş ver', 'Order now'), 'kb-dugme'), L('Her gün 11.00–02.00', 'Every day 11:00–02:00'))}
+      ${part('sepetDugme', 'div', 'kb-sag')}${menuBtn()}</header>
     <main>
     <section class="kb-giris" id="kb-giris">
       <div class="kb-alev">${loop('restoran/ates', '', true)}</div>

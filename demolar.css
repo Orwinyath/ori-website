@@ -8,7 +8,7 @@
 .vt-liste a{padding:12px 20px;border-radius:99px;background:#171a23;color:#e6e7ec;font-size:15px;font-weight:600;transition:background .2s,color .2s}
 .vt-liste a:hover{background:#f4f5f7;color:#0b0c11}
 
-.vt{margin-bottom:112px;scroll-margin-top:24px}
+.vt{margin-bottom:112px;scroll-margin-top:0}
 .vt-sahne{position:relative;aspect-ratio:1400/760;border-radius:28px;background:var(--zemin);overflow:hidden}
 .vt-restoran{--zemin:radial-gradient(90% 120% at 80% 100%,#ff7a2b,#c33a10 62%)}
 .vt-guzellik{--zemin:linear-gradient(120deg,#e9cfcc,#c98f90)}
@@ -86,3 +86,6 @@
 
 /* Bu iki sitenin başlığı ekranın altında; panel onu örtmesin */
 @media(min-width:851px){.vt-uretim .vt-sahne .vt-panel{bottom:-13%}.vt-uretim .vt-sahne.vt-sahne .vt-panel>span{bottom:39%}.vt-guzellik .vt-sahne .vt-panel{bottom:-13%}.vt-guzellik .vt-sahne.vt-sahne .vt-panel>span{bottom:39%}}
+
+/* Sabit video düğmesi alt bilgiyi örtmesin */
+.vt-sayfa~.footer{padding-bottom:88px}

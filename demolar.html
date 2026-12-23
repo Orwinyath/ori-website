@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08090d">
   <meta name="description" content="Sekiz sektör için gezebileceğiniz web siteleri, kullanabileceğiniz yönetim panelleri ve sesli reklam videoları.">
+  <link rel="canonical" href="https://orwinyath.github.io/ori-website/demolar.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:url" content="https://orwinyath.github.io/ori-website/demolar.html">
   <meta property="og:title" content="ori — Sektör demoları">
   <meta property="og:description" content="Sekiz sektör için gezebileceğiniz web siteleri, kullanabileceğiniz yönetim panelleri ve sesli reklam videoları.">
   <meta property="og:type" content="website">
@@ -13,23 +18,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="demolar.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="demolar.css?v=5">
 </head>
 <body>
   <div class="ambient ambient-one"></div>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="ori ana sayfa" data-en-aria="ori home"><span class="brand-mark">o</span><span>ori<span class="brand-dot">.</span></span></a>
-    <nav class="nav" id="nav" aria-label="Ana menü" data-en-aria="Main menu">
-      <a href="index.html#cozumler" data-en="Services">Hizmetler</a><a href="demolar.html" aria-current="page" data-en="Demos">Demolar</a><a href="index.html#surec" data-en="How we work">Nasıl çalışıyoruz</a><a href="index.html#iletisim" class="nav-cta" data-en="Let’s talk about your project">Projenizi konuşalım</a>
+    <nav class="nav" id="menu" aria-label="Ana menü" data-en-aria="Main menu">
+      <a href="index.html#cozumler">Hizmetler</a><a href="demolar.html">Demolar</a><a href="index.html#surec">Nasıl çalışıyoruz</a><a href="index.html#iletisim" class="nav-cta">Projenizi konuşalım</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Dil / Language">
       <button type="button" data-lang="tr" aria-pressed="true" title="Türkçe">TR</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
     </div>
-    <button class="menu-toggle" type="button" aria-label="Menü" data-en-aria="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+    <button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
-  <main class="vt-sayfa">
+  <main class="vt-sayfa" id="top">
     <section class="vt-giris">
       <h1 data-en="Which one is <span class='gradient-text'>closest to you?</span>">Hangisi <span class="gradient-text">sizin işinize benziyor?</span></h1>
       <p data-en="Pick the one closest to your business. Browse the site as a customer, then open the panel as the owner. The order you place shows up there.">İşinize en yakın olanı seçin. Siteyi müşteri gibi gezin, sonra paneli işletme sahibi gibi açın. Verdiğiniz siparişi orada görürsünüz.</p>
@@ -46,7 +51,8 @@
     <noscript>Demoları görmek için tarayıcınızda JavaScript açık olmalı. / Please enable JavaScript to see the demos.</noscript>
   </main>
 
-  <footer class="footer section-wrap"><a class="brand" href="index.html"><span class="brand-mark">o</span><span>ori<span class="brand-dot">.</span></span></a><span>© <span id="year"></span> ori. <span data-en="All rights reserved.">Tüm hakları saklıdır.</span></span><div class="footer-links"><a href="index.html" data-en="Home">Ana sayfa</a><a href="index.html#iletisim" data-en="Contact">İletişim</a></div></footer>
-  <script src="demolar.js?v=4"></script>
+  <footer class="footer section-wrap"><a href="index.html">ori</a><nav><a href="index.html#cozumler">Hizmetler</a> <a href="demolar.html">Demolar</a> <a href="index.html#iletisim">İletişim</a></nav></footer>
+  <script src="menu.js?v=1"></script>
+  <script src="demolar.js?v=5"></script>
 </body>
 </html>

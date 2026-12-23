@@ -9,14 +9,6 @@ const EN = {
   'aria.nav': 'Main menu',
   'aria.visual': 'Screens from the demos: website, control panel and video ad',
 
-  'menu.open': 'Open menu',
-  'menu.close': 'Close menu',
-
-  'nav.solutions': 'Services',
-  'nav.demos': 'Demos',
-  'nav.process': 'How we work',
-  'nav.cta': 'Let’s talk about your project <span>↗</span>',
-
   'hero.title': 'Websites and software that <span class="gradient-text">make work easier.</span>',
   'hero.lead': 'We make the website your customers visit, the control panel you run things from, and your video ads. Whatever your industry.',
   'hero.cta': 'Explore the demos <span>↗</span>',
@@ -105,10 +97,6 @@ const EN = {
   'opt.ads': 'Video ad',
   'opt.other': 'Other / Not sure yet',
 
-  'footer.rights': 'All rights reserved.',
-  'footer.contact': 'Contact',
-  'footer.top': 'Back to top ↑',
-
   'mail.subject': 'ori website',
   'mail.name': 'Name',
   'mail.email': 'Email',
@@ -117,8 +105,6 @@ const EN = {
 };
 
 const TR_EXTRA = {
-  'menu.open': 'Menüyü aç',
-  'menu.close': 'Menüyü kapat',
   'form.status': 'E-posta uygulamanız açılıyor...',
   'form.copied': 'Mesaj kopyalandı. orwinyath@gmail.com adresine gönderebilirsiniz.',
   'form.copyFailed': 'Kopyalanamadı. Lütfen orwinyath@gmail.com adresine yazın.',
@@ -178,32 +164,13 @@ function applyLanguage(lang) {
   ogTitle.content = en ? EN['meta.title'] : TR_META.ogTitle;
   ogDesc.content = en ? EN['meta.ogDescription'] : TR_META.ogDescription;
 
-  const isOpen = nav.classList.contains('open');
-  menuButton.setAttribute('aria-label', t(isOpen ? 'menu.close' : 'menu.open'));
+  oriMenu(currentLang);
 
   document.querySelectorAll('.lang-switch button').forEach(b => {
     b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang));
   });
   document.getElementById('formStatus').textContent = '';
 }
-
-// ---------- Menü ----------
-const menuButton = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
-
-menuButton.addEventListener('click', () => {
-  const isOpen = nav.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(isOpen));
-  menuButton.setAttribute('aria-label', t(isOpen ? 'menu.close' : 'menu.open'));
-});
-
-nav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', t('menu.open'));
-  });
-});
 
 document.querySelectorAll('.lang-switch button').forEach(button => {
   button.addEventListener('click', () => {
@@ -213,8 +180,6 @@ document.querySelectorAll('.lang-switch button').forEach(button => {
 });
 
 applyLanguage(detectLanguage());
-
-document.getElementById('year').textContent = new Date().getFullYear();
 
 // ---------- İletişim formu ----------
 const contactForm = document.getElementById('contactForm');

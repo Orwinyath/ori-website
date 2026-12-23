@@ -19,7 +19,7 @@
 .te-pu{display:flex;align-items:center;gap:12px;font-weight:600;white-space:nowrap}.te-pu img{width:42px;height:42px;object-fit:cover;border-radius:8px}
 @media(max-width:1200px){.te-tahta{grid-template-columns:1fr 1fr}.te-ust nav{gap:20px;font-size:15px}}
 @media(max-width:900px){
-  .te-kap{width:calc(100% - 32px)}.te-tip button{padding:7px 12px;font-size:14px}.te-ust{padding:10px 16px}.te-ust nav{display:none}.te-logo{font-size:31px}
+  .te-kap{width:calc(100% - 32px)}.te-ust{gap:12px}.te-tip button{padding:7px 12px;font-size:14px}.te-ust{padding:10px 16px}.te-logo{margin-right:auto}.te-logo{font-size:31px}
   .te-giris{display:flex;flex-direction:column-reverse;height:auto;min-height:0;padding:0 9px 9px}.te-giris figure{height:min(44svh,380px)}.te-yazi{padding:14px 8px 20px}.te-yazi h1{font-size:12.6vw}.te-yazi p{font-size:17px;margin:14px 0 20px}.te-yazi>div{gap:16px 20px}
   .te-liste{grid-template-columns:1fr 1fr;gap:9px}.te-liste li{border-radius:20px;padding:7px 7px 9px}.te-liste strong{font-size:17px}.te-liste li>button>b{font-size:18px}.te-liste figure{border-radius:15px;margin-bottom:10px}
   .te-nasil ol{grid-template-columns:1fr 1fr;gap:26px 10px;margin-top:28px}.te-nasil h3{font-size:19px}.te-nasil p{font-size:15.5px;padding:0}.te-nasil figure{margin-bottom:11px;border-radius:17px}

@@ -27,7 +27,7 @@ ORI.basla({
   }),
 
   site: () => `
-    <header class="ko-ust"><nav>${go('ko-oda', L('Odalar', 'Rooms'))}${go('ko-sofra', L('Kahvaltı', 'Breakfast'))}${go('ko-koy', L('Konum', 'Location'))}${go('ko-yorum', L('Yorumlar', 'Reviews'))}${go('ko-kosul', L('Koşullar', 'House rules'))}</nav><a href="#ko-giris" data-go="ko-giris" class="ko-logo">Koyak</a>${btn('rezAc', '', L('Rezervasyon yap', 'Book now'), 'ko-ayirt')}</header>
+    <header class="ko-ust">${menu([go('ko-oda', L('Odalar', 'Rooms')), go('ko-sofra', L('Kahvaltı', 'Breakfast')), go('ko-koy', L('Konum', 'Location')), go('ko-yorum', L('Yorumlar', 'Reviews')), go('ko-kosul', L('Koşullar', 'House rules'))], btn('rezAc', '', L('Rezervasyon yap', 'Book now'), 'ko-dugme'), '0850 000 00 00')}<a href="#ko-giris" data-go="ko-giris" class="ko-logo">Koyak</a>${btn('rezAc', '', L('Rezervasyon yap', 'Book now'), 'ko-ayirt')}${menuBtn()}</header>
     <main>
     <section class="ko-giris" id="ko-giris">${loop('turizm/kiyi', 'dolu', true)}<div><h1>${words(L('Bodrum’da butik taş otel', 'Boutique stone hotel in Bodrum'))}</h1><p>${L('6 oda, kahvaltı dahil. Denize yürüyerek 3 dakika.', '6 rooms, breakfast included. 3 minutes’ walk to the sea.')}</p><p class="ko-puan"><b>${L('9,2', '9.2')}</b>${L('Mükemmel · 148 değerlendirme', 'Excellent · 148 reviews')}</p></div></section>
     <div class="ko-cubuk">${part('cubuk')}</div>

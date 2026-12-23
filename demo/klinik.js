@@ -35,7 +35,7 @@ ORI.basla({
   }),
 
   site: () => `
-    <header class="du-ust"><a href="#du-giris" data-go="du-giris" class="du-logo"><i></i>duru</a><nav>${go('du-tedavi', L('Tedaviler', 'Treatments'))}${go('du-hekim', L('Hekimler', 'Dentists'))}${go('du-ilk', L('İlk randevu', 'First visit'))}${go('du-soru', L('Sorular', 'Questions'))}</nav><span class="du-tel">${icon('tel')}0850 000 00 00</span>${go('du-randevu', L('Randevu al', 'Book now'), 'du-dugme ufak')}</header>
+    <header class="du-ust"><a href="#du-giris" data-go="du-giris" class="du-logo"><i></i>duru</a>${menu([go('du-tedavi', L('Tedaviler', 'Treatments')), go('du-hekim', L('Hekimler', 'Dentists')), go('du-ilk', L('İlk randevu', 'First visit')), go('du-soru', L('Sorular', 'Questions'))], go('du-randevu', L('Randevu al', 'Book now'), 'du-dugme'), '0850 000 00 00')}<span class="du-tel">${icon('tel')}0850 000 00 00</span>${go('du-randevu', L('Randevu al', 'Book now'), 'du-dugme ufak')}${menuBtn()}</header>
     <main>
     <section class="du-giris" id="du-giris"><div class="du-foto">${loop('klinik/oda', 'dolu', true)}</div><div class="kap"><h1>${words(L('Diş randevunuzu online alın.', 'Book your dentist online.'))}</h1><p>${L('Bursa, İzmir ve Ankara’daki kliniklerimizde size uygun günü ve hekimi seçin.', 'Choose the day and dentist that suit you at our clinics in Bursa, İzmir and Ankara.')}</p></div></section>
     <section class="du-randevu kap" id="du-randevu" aria-label="${L('Online randevu', 'Online booking')}">${part('randevu')}</section>
