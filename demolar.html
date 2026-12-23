@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Sektörünüze göre denenebilir ori demoları: yazılım ve altyapı çözümleri, web siteleri ve reklam videoları.">
+  <meta property="og:title" content="ori — Sektör demoları">
+  <meta property="og:description" content="Sektörünüzü seçin; yazılım, web sitesi ve reklam örneklerini deneyin.">
+  <meta property="og:type" content="website">
+  <title>ori — Sektör demoları</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Bricolage+Grotesque:wght@500;800&family=Instrument+Serif&family=Figtree:wght@400;600;800&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="demolar.css?v=1">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="ori ana sayfa" data-en-aria="ori home"><span class="brand-mark">o</span><span>ori<span class="brand-dot">.</span></span></a>
+    <nav class="nav" id="nav" aria-label="Ana menü" data-en-aria="Main menu">
+      <a href="index.html#cozumler" data-en="Solutions">Çözümler</a><a href="demolar.html" aria-current="page" data-en="Demos">Demolar</a><a href="index.html#surec" data-en="Process">Süreç</a><a href="index.html#iletisim" class="nav-cta" data-en="Let’s talk about your project">Projenizi konuşalım</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" aria-pressed="true" title="Türkçe">TR</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+    </div>
+    <button class="menu-toggle" type="button" aria-label="Menü" data-en-aria="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main class="demo-page section-wrap">
+    <div class="demo-intro">
+      <h1 data-en="Try it for <span class='gradient-text'>your industry.</span>">Kendi sektörünüzde <span class="gradient-text">deneyin.</span></h1>
+      <p data-en="Pick an industry. Use the software yourself, then see the website and ad we could make for it.">Sektörünüzü seçin. Yazılımı kendiniz kullanın, ardından web sitesi ve reklam örneğine bakın.</p>
+    </div>
+
+    <div class="demo-panel">
+      <div class="sector-list" id="sectors" role="tablist" aria-label="Sektörler" data-en-aria="Industries"></div>
+      <div class="demo-main" id="demoMain" role="tabpanel" tabindex="-1">
+        <div class="demo-kinds" id="kinds" role="group" aria-label="Demo türü" data-en-aria="Demo type"></div>
+        <div class="demo-head">
+          <div><h2 id="demoTitle"></h2><p id="demoText"></p></div>
+          <button class="reset-button" id="reset" type="button" data-en="Start over">Baştan başlat</button>
+        </div>
+        <div class="stage" id="stage"></div>
+        <p class="sr-only" id="live" role="status"></p>
+        <div class="demo-foot">
+          <p data-en="This is a demo. The brands, people, prices and figures are fictional.">Bu bir demodur. Markalar, kişiler, fiyatlar ve rakamlar kurgusaldır.</p>
+          <a class="button button-primary" id="demoCta" href="index.html#iletisim" data-en="I want this for my business">İşletmem için istiyorum</a>
+        </div>
+      </div>
+    </div>
+    <noscript>Demoları denemek için tarayıcınızda JavaScript açık olmalı. / Please enable JavaScript to try the demos.</noscript>
+  </main>
+
+  <footer class="footer section-wrap"><a class="brand" href="index.html"><span class="brand-mark">o</span><span>ori<span class="brand-dot">.</span></span></a><span>© <span id="year"></span> ori. <span data-en="All rights reserved.">Tüm hakları saklıdır.</span></span><div class="footer-links"><a href="index.html" data-en="Home">Ana sayfa</a><a href="index.html#iletisim" data-en="Contact">İletişim</a></div></footer>
+  <script src="demolar-siteler.js?v=1"></script>
+  <script src="demolar-yazilim.js?v=1"></script>
+  <script src="demolar.js?v=1"></script>
+</body>
+</html>
