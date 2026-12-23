@@ -141,3 +141,5 @@ button:disabled{cursor:not-allowed;opacity:.42}
 .f-metin{padding:18px;border:1px solid var(--o-cizgi);border-radius:13px;background:var(--o-yuzey)}.f-metin button{margin-top:13px;font-weight:600;font-size:14.5px;color:#c5b0ff}
 .f-not{margin-top:20px;color:var(--o-soluk);font-size:14px;max-width:60ch}
 @media(max-width:900px){.film{display:block;padding:calc(var(--cubuk) + 18px) 18px 110px}.f-sahne{height:auto;width:min(100%,370px);min-height:0}.f-sahne[data-oran]{height:auto}.f-sag{margin-top:38px}.f-seritler{grid-template-columns:repeat(3,1fr)}}
+/* Telefonda katmanın kendi düğmesini örtmesin */
+@media(max-width:900px){#katman .bildirim{top:14px;bottom:auto;left:14px;width:calc(100vw - 92px);transform:translateY(-24px)}#katman .bildirim.acik{transform:none}}

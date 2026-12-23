@@ -36,7 +36,7 @@ ORI.basla({
   site: () => `
     <header class="ay-ust"><nav>${go('ay-hizmet', L('Hizmetler', 'Services'))}${go('ay-ekip', L('Ekip', 'Team'))}</nav><a href="#ay-giris" data-go="ay-giris" class="ay-logo">Ayna</a>${btn('randevu', '', L('Randevu al', 'Book'), 'ay-cizgili')}</header>
     <main>
-    <section class="ay-giris" id="ay-giris">${loop('guzellik/savurma', 'dolu', true)}<h1 aria-label="${L('Aynadaki sen.', 'You, in the mirror.')}"><span>${words(L('Aynadaki', 'You, in the'))}</span><span><i>${words(L('sen.', 'mirror.'))}</i></span></h1>
+    <section class="ay-giris" id="ay-giris">${loop('guzellik/savurma', 'dolu', true)}<h1 aria-label="${L('Aynadaki sen.', 'Simply you.')}"><span>${words(L('Aynadaki', 'Simply'))}</span><span><i>${words(L('sen.', 'you.'))}</i></span></h1>
       <div class="ay-girisalt"><p>${L('Kesim, renk ve bakım. Nişantaşı, Moda ve Urla’da, acele etmeden.', 'Cut, colour and care. In Nişantaşı, Moda and Urla, without the rush.')}</p>${btn('randevu', '', L('Randevu al', 'Book an appointment'), 'ay-dugme')}</div></section>
 
     <section class="kap ay-soz"><p data-gel>${L('Önce konuşuruz. Saçını nasıl kuruttuğunu, sabah kaç dakikan olduğunu, neyi bir daha asla istemediğini. <em>Makas sonra gelir.</em>', 'We talk first. How you dry your hair, how many minutes you have in the morning, what you never want again. <em>The scissors come later.</em>')}</p></section>

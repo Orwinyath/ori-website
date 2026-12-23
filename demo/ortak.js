@@ -183,6 +183,7 @@ const ORI = (() => {
   function readHash() {
     const id = location.hash.slice(1);
     if (id === 'site' || id === 'panel' || id === 'film') { view = id; return null; }
+    view = 'site';
     return id;
   }
   function showView(scroll = true) {
