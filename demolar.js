@@ -1,60 +1,87 @@
-// ---------- Dil ----------
-// Türkçe metinler demolar.html içinde, İngilizce karşılıklar aynı öğenin data-en özelliğinde durur.
-// Seçim ana sayfayla aynı anahtarda saklanır.
-const STORAGE_KEY = 'ori-lang';
-let currentLang = detectLanguage();
-
-const L = (tr, en) => (currentLang === 'en' ? en : tr);
-// Demo fiyatları TL yazılır; İngilizcede örnek avro tutarı gösterilir (gerçek kur değildir).
-const money = tl => (currentLang === 'en' ? `€${(tl / 50).toLocaleString('en-GB')}` : `₺${tl.toLocaleString('tr-TR')}`);
-const percent = x => L(`%${Math.round(x * 100)}`, `${Math.round(x * 100)}%`);
-
-function detectLanguage() {
-  const fromUrl = new URLSearchParams(location.search).get('lang');
-  if (fromUrl === 'tr' || fromUrl === 'en') return fromUrl;
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'tr' || saved === 'en') return saved;
-  } catch (e) { /* depolama kapalı olabilir */ }
-  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-  if (tz === 'Europe/Istanbul' || tz === 'Asia/Istanbul') return 'tr';
-  return (navigator.languages || [navigator.language || '']).some(l => /^tr\b/i.test(l)) ? 'tr' : 'en';
-}
-
-// ---------- Panel ----------
-const SECTORS = [
-  ['restoran', 'Restoran & fast-food', 'Restaurants & fast food'],
-  ['guzellik', 'Güzellik & bakım', 'Beauty & care'],
-  ['perakende', 'Mağaza & e-ticaret', 'Retail & e-commerce'],
-  ['klinik', 'Klinik & sağlık', 'Clinics & health'],
-  ['emlak', 'Emlak', 'Real estate'],
-  ['turizm', 'Otel & turizm', 'Hotels & tourism']
+// Demo vitrini: her kart, sektörün kendi sayfasındaki siteye, panele ve filme açılır.
+const SEKTORLER = [
+  { id: 'restoran', marka: 'Kor Burger', ad: ['Restoran', 'Restaurants'],
+    metin: ['Müşteriniz telefondan siparişini verir, fiş mutfak ekranına düşer. Biten ürünü kapatırsınız, siteden de kalkar.', 'Customers order by phone and the ticket lands on the kitchen screen. Mark an item sold out and it leaves the site.'] },
+  { id: 'guzellik', marka: 'Ayna', ad: ['Güzellik', 'Beauty'],
+    metin: ['Müşteri uzmanını ve saatini seçer, randevu salonun takvimine işlenir. Bir gün önce hatırlatma mesajı gider.', 'Clients choose a stylist and a time, and the booking goes on the salon calendar. A reminder goes out the day before.'] },
+  { id: 'perakende', marka: 'Raf', ad: ['Mağaza', 'Retail'],
+    metin: ['Dükkân ve internet mağazası aynı stoktan satar. Son vazo dükkânda satıldıysa sitede de tükendi yazar.', 'The shop and the website sell from the same stock. If the last vase goes in store, the site says sold out.'] },
+  { id: 'klinik', marka: 'Duru Diş', ad: ['Klinik', 'Clinics'],
+    metin: ['Hasta internetten randevu alır, hatırlatmayı yanıtlar. Biri gelemeyecekse saati bekleyen hastaya önerirsiniz.', 'Patients book online and answer the reminder. If someone can’t come, you offer the slot to a patient who is waiting.'] },
+  { id: 'emlak', marka: 'Eşik', ad: ['Emlak', 'Real estate'],
+    metin: ['Alıcı evi gezer gibi inceler, kredi taksitini hesaplar, görme talebi bırakır. Siz kimi arayacağınızı tek listede görürsünüz.', 'Buyers look around the home, work out the mortgage and ask for a viewing. You see who to call in one list.'] },
+  { id: 'turizm', marka: 'Koyak', ad: ['Otel', 'Hotels'],
+    metin: ['Misafir tarihini seçip odasını doğrudan sizden ayırtır, komisyon ödemezsiniz. Hangi odanın hazır olduğunu kat görevlisi işaretler.', 'Guests pick dates and book directly with you, commission free. Housekeeping marks which rooms are ready.'] },
+  { id: 'kimya', marka: 'Pervane Kimya', ad: ['Kimya ve hammadde', 'Chemicals and raw materials'],
+    metin: ['Fabrikanın satın almacısı ürünü seçip fiyat ister, siz aynı gün teklif gönderirsiniz. Lot, son kullanma tarihi ve sevkiyat aynı ekranda.', 'A factory buyer picks products and asks for a price, and you quote the same day. Lots, expiry dates and deliveries sit on one screen.'] },
+  { id: 'uretim', marka: 'Tellak', ad: ['Üretici firma', 'Manufacturers'],
+    metin: ['Evine alan tek tek, dükkânında satan koliyle sipariş verir. İmalathanede hangi partinin kuruduğunu, hangisinin satışa hazır olduğunu görürsünüz.', 'Households buy single bars, shops order by the case. In the workshop you see which batch is curing and which is ready to sell.'] }
 ];
+
+// Eski demo bağlantıları (#restoran-yazilim, #restoran-site) yeni sayfalara gitsin
+const [eskiSektor, eskiTur] = location.hash.slice(1).split('-');
+if (eskiTur && SEKTORLER.some(x => x.id === eskiSektor)) {
+  location.replace(`demo/${eskiSektor}.html#${eskiTur === 'site' ? 'site' : 'panel'}`);
+}
+
 const $ = id => document.getElementById(id);
-const stage = $('stage');
-const states = {};
-let sector = 'restoran';
-let kind = 'yazilim';
-let notice = '';
+const oku = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const yaz = (k, v) => { try { localStorage.setItem(k, v); } catch { /* depolama kapalı olabilir */ } };
 
-function readHash() {
-  const [s, k] = location.hash.slice(1).split('-');
-  if (SECTORS.some(([id]) => id === s)) sector = s;
-  kind = k === 'site' ? 'site' : 'yazilim';
+function ilkDil() {
+  const istek = new URLSearchParams(location.search).get('lang');
+  if (istek === 'tr' || istek === 'en') return istek;
+  const kayitli = oku('ori-lang');
+  if (kayitli === 'tr' || kayitli === 'en') return kayitli;
+  if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/Istanbul') return 'tr';
+  return (navigator.languages || [navigator.language]).some(l => l?.toLowerCase().startsWith('tr')) ? 'tr' : 'en';
+}
+let dil = ilkDil();
+const L = (tr, en) => (dil === 'en' ? en : tr);
+
+const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+let durgun = Boolean(azHareket);
+
+const kart = (x, i) => {
+  const sayfa = `demo/${x.id}.html`;
+  const yol = `gorseller/${x.id}/`;
+  const film = x.id === 'klinik' ? L('Tanıtım videosu', 'Info video') : L('Reklam videosu', 'Video ad');
+  return `
+  <article class="vt vt-${x.id}${i % 2 ? ' ters' : ''}" id="${x.id}" aria-labelledby="ad-${x.id}">
+    <div class="vt-sahne">
+      <a class="vt-site" href="${sayfa}#site"><img src="${yol}vitrin-site-${dil}.webp" width="1120" height="700" alt="${x.marka}: ${L('web sitesi', 'website')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Web sitesi', 'Website')}</span></a>
+      <a class="vt-panel" href="${sayfa}#panel"><img src="${yol}vitrin-panel-${dil}.webp" width="1120" height="700" alt="${x.marka}: ${L('yönetim paneli', 'control panel')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Yönetim paneli', 'Control panel')}</span></a>
+      <a class="vt-film" href="${sayfa}#film" aria-label="${x.marka}: ${film}"><video src="${yol}film-kucuk.mp4" poster="${yol}film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span>${film}</span></a>
+    </div>
+    <div class="vt-yazi">
+      <h2 id="ad-${x.id}">${x.marka} <span>${L(...x.ad)}</span></h2>
+      <p>${L(...x.metin)}</p>
+      <a class="vt-ac" href="${sayfa}">${L('Demoyu aç', 'Open the demo')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>`;
+};
+
+const filmGoz = new IntersectionObserver(kayitlar => kayitlar.forEach(k => {
+  k.target.dataset.gorunur = k.isIntersecting ? '1' : '';
+  oynat(k.target);
+}), { threshold: .35 });
+const kartGoz = new IntersectionObserver(kayitlar => kayitlar.forEach(k => {
+  if (k.isIntersecting) { k.target.classList.add('geldi'); kartGoz.unobserve(k.target); }
+}), { threshold: .12 });
+
+function oynat(video) {
+  if (video.dataset.gorunur && !durgun) video.play().catch(() => {});
+  else video.pause();
 }
 
-function show(nextSector, nextKind) {
-  sector = nextSector;
-  kind = nextKind;
-  notice = '';
-  history.replaceState(null, '', `#${sector}-${kind}`);
-  render();
+function durDugmesi() {
+  $('dur').textContent = durgun ? L('Videoları oynat', 'Play videos') : L('Videoları durdur', 'Pause videos');
 }
 
-function render() {
-  stopAd();
-  document.documentElement.lang = currentLang;
-  document.title = L('ori — Sektör demoları', 'ori — Industry demos');
+function ciz() {
+  document.documentElement.lang = dil;
+  oriMenu(dil);
+  document.title = L('ori | Sektör demoları', 'ori | Industry demos');
   document.querySelectorAll('[data-en]').forEach(n => {
     n.dataset.tr ??= n.innerHTML;
     n.innerHTML = L(n.dataset.tr, n.dataset.en);
@@ -63,145 +90,28 @@ function render() {
     n.dataset.trAria ??= n.getAttribute('aria-label');
     n.setAttribute('aria-label', L(n.dataset.trAria, n.dataset.enAria));
   });
-  document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang)));
-
-  $('sectors').innerHTML = SECTORS.map(([id, tr, en]) => `<button type="button" role="tab" id="tab-${id}" aria-controls="demoMain" aria-selected="${id === sector}" tabindex="${id === sector ? 0 : -1}" data-sector="${id}">${L(tr, en)}</button>`).join('');
-  $('kinds').innerHTML = [['yazilim', L('Yazılım ve altyapı', 'Software')], ['site', L('Web sitesi ve reklam', 'Website and ad')]].map(([id, name]) => `<button type="button" aria-pressed="${id === kind}" data-kind="${id}">${name}</button>`).join('');
-  $('demoMain').setAttribute('aria-labelledby', `tab-${sector}`);
-
-  const demo = (kind === 'site' ? WEBSITE : SOFTWARE)[sector];
-  $('demoTitle').textContent = demo.title();
-  $('demoText').textContent = demo.text();
-  $('reset').hidden = kind === 'site';
-  $('demoCta').href = `index.html?demo=${sector}-${kind}#iletisim`;
-  stage.dataset.sector = sector;
-  stage.dataset.kind = kind;
-  if (kind === 'site') renderSite(demo); else renderSoftware();
-
-  // Telefonda sektör şeridi yatay kayar; seçili olan görünür kalsın
-  const list = $('sectors');
-  const tab = $(`tab-${sector}`);
-  list.scrollLeft = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+  document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === dil)));
+  filmGoz.disconnect();
+  kartGoz.disconnect();
+  const gelenler = new Set([...document.querySelectorAll('.vt.geldi')].map(n => n.id));
+  $('liste').innerHTML = SEKTORLER.map(x => `<a href="#${x.id}">${L(...x.ad)}</a>`).join('');
+  $('vitrin').innerHTML = SEKTORLER.map(kart).join('');
+  document.querySelectorAll('.vt').forEach(n => { if (gelenler.has(n.id)) n.classList.add('geldi'); else kartGoz.observe(n); });
+  document.querySelectorAll('.vt video').forEach(v => filmGoz.observe(v));
+  durDugmesi();
 }
 
-function renderSoftware() {
-  const demo = SOFTWARE[sector];
-  const state = (states[sector] ??= demo.init());
-  // Yeniden çizimden sonra klavye odağı aynı düğmede kalsın
-  const focused = stage.contains(document.activeElement) ? document.activeElement.dataset : null;
-  stage.innerHTML = `
-    <figure class="phone-side"><figcaption>${demo.phoneName()}</figcaption><div class="phone"><div class="phone-screen">${demo.phone(state)}
-      ${notice ? `<p class="phone-notice">${notice} <button type="button" data-goto>${L('İşletme ekranını gör', 'See the business screen')}</button></p>` : ''}</div></div></figure>
-    <figure class="biz-side" tabindex="-1"><figcaption>${demo.bizName()}</figcaption><div class="biz">${demo.biz(state)}</div></figure>`;
-  if (focused?.act) {
-    const same = [...stage.querySelectorAll('[data-act]')].find(b => b.dataset.act === focused.act && b.dataset.arg === focused.arg && !b.disabled);
-    (same || $('demoMain')).focus({ preventScroll: true });
-  }
-  $('live').textContent = notice;
-}
-
-stage.addEventListener('click', event => {
-  const button = event.target.closest('button');
-  if (!button) return;
-  if (button.dataset.act) {
-    notice = SOFTWARE[sector].act(states[sector], button.dataset.act, button.dataset.arg) || '';
-    renderSoftware();
-  } else if ('goto' in button.dataset) {
-    const biz = stage.querySelector('.biz-side');
-    biz.focus({ preventScroll: true });
-    biz.scrollIntoView();
-  } else if (button.dataset.jump) {
-    const target = stage.querySelector(`[data-section="${button.dataset.jump}"]`);
-    const view = stage.querySelector('.web-view');
-    if (view.scrollHeight > view.clientHeight) view.scrollTo({ top: target.offsetTop, behavior: calm.matches ? 'auto' : 'smooth' });
-    else target.scrollIntoView({ block: 'center' });
-  } else if ('play' in button.dataset) {
-    if (adTimer) stopAd(); else playAd(adScene >= 3 ? 0 : adScene);
-  }
-});
-
-// ---------- Web sitesi & reklam ----------
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-let adTimer = null;
-let adScene = 0;
-let adWatcher = null;
-
-function renderSite(demo) {
-  const [hook, line, offer, cta] = demo.ad();
-  stage.innerHTML = `
-    <figure class="web-side"><figcaption>${L('Web sitesi', 'Website')}</figcaption><div class="web"><div class="web-bar"><i></i><i></i><i></i><span>${demo.url}</span></div>
-      <div class="web-view site-${sector}" tabindex="0" role="region" aria-label="${demo.brand}">${demo.site()}</div></div></figure>
-    <figure class="ad-side"><figcaption>${sector === 'klinik' ? L('Bilgilendirme videosu, 9 saniye', 'Info video, 9 seconds') : L('Reklam videosu, 9 saniye', 'Video ad, 9 seconds')}</figcaption><div class="phone"><div class="ad site-${sector}" data-scene="0">
-      <div class="ad-progress"><i></i><i></i><i></i><i></i></div>
-      <p class="ad-hook">${hook}</p><div class="ad-art">${ART[sector]}</div><p class="ad-line">${line}</p><p class="ad-offer">${offer}</p>
-      <div class="ad-end"><b>${demo.brand}</b><span>${cta}</span></div></div></div>
-      <button type="button" class="play" data-play></button></figure>`;
-  adScene = 0;
-  showScene();
-  adWatcher = new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting) return;
-    adWatcher.disconnect();
-    if (!calm.matches) playAd(0);
-  }, { threshold: .6 });
-  adWatcher.observe(stage.querySelector('.ad'));
-}
-
-function showScene() {
-  const ad = stage.querySelector('.ad');
-  if (!ad) return;
-  ad.dataset.scene = adScene;
-  ad.classList.toggle('is-playing', !!adTimer);
-  ad.querySelectorAll('.ad-progress i').forEach((n, i) => { n.className = i < adScene ? 'done' : i === adScene ? 'now' : ''; });
-  stage.querySelector('.play').textContent = adTimer ? L('Durdur', 'Pause') : adScene >= 3 ? L('Yeniden izle', 'Watch again') : L('Oynat', 'Play');
-}
-
-function playAd(from) {
-  adScene = from;
-  adTimer = setInterval(() => {
-    if (adScene >= 3) return stopAd();
-    adScene++;
-    showScene();
-  }, 2250);
-  showScene();
-}
-
-function stopAd() {
-  adWatcher?.disconnect();
-  clearInterval(adTimer);
-  adTimer = null;
-  showScene();
-}
-
-// ---------- Kontroller ----------
-$('sectors').addEventListener('click', event => {
-  const tab = event.target.closest('[data-sector]');
-  if (tab) { show(tab.dataset.sector, kind); $(`tab-${sector}`).focus({ preventScroll: true }); }
-});
-$('sectors').addEventListener('keydown', event => {
-  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
-  if (!step) return;
-  event.preventDefault();
-  const i = SECTORS.findIndex(([id]) => id === sector);
-  show(SECTORS[(i + step + SECTORS.length) % SECTORS.length][0], kind);
-  $(`tab-${sector}`).focus({ preventScroll: true });
-});
-$('kinds').addEventListener('click', event => {
-  const button = event.target.closest('[data-kind]');
-  if (!button) return;
-  show(sector, button.dataset.kind);
-  $('kinds').querySelector(`[data-kind="${kind}"]`).focus({ preventScroll: true });
-});
-$('reset').addEventListener('click', () => { delete states[sector]; notice = ''; renderSoftware(); });
 document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => {
-  currentLang = b.dataset.lang;
-  notice = '';
-  try { localStorage.setItem(STORAGE_KEY, currentLang); } catch (e) { /* yoksay */ }
-  render();
+  dil = b.dataset.lang;
+  yaz('ori-lang', dil);
+  ciz();
 }));
-const menuButton = document.querySelector('.menu-toggle');
-menuButton.addEventListener('click', () => menuButton.setAttribute('aria-expanded', String($('nav').classList.toggle('open'))));
-window.addEventListener('hashchange', () => { readHash(); notice = ''; render(); });
+$('dur').addEventListener('click', () => {
+  durgun = !durgun;
+  durDugmesi();
+  document.querySelectorAll('.vt video').forEach(oynat);
+});
 
-$('year').textContent = new Date().getFullYear();
-readHash();
-render();
+ciz();
+// Kartlar sonradan çizildiği için #emlak gibi bağlantılara burada gidilir
+if (SEKTORLER.some(x => x.id === location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();

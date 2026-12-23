@@ -6,9 +6,10 @@ ori için hazırlanmış, Türkçe, responsive ve GitHub Pages uyumlu statik sta
 
 - `index.html` — sayfa yapısı ve içerik
 - `styles.css` — koyu/premium tasarım ve responsive düzen
-- `script.js` — mobil menü, yıl bilgisi ve e-posta ile iletişim formu
-- `demolar.html`, `demolar.css`, `demolar.js` — sektör demoları paneli
-- `demolar-yazilim.js` — yazılım demoları; `demolar-siteler.js` — örnek siteler ve reklamlar
+- `script.js` — mobil menü, dil seçimi ve e-posta ile iletişim formu
+- `demolar.html`, `demolar.css`, `demolar.js`: sekiz sektör demosunun vitrini
+- `demo/`: her sektörün kendi sayfası (`restoran`, `guzellik`, `perakende`, `klinik`, `emlak`, `turizm`, `kimya`, `uretim`); ortak altyapı `ortak.js` ve `ortak.css` içinde. Bu dosyalar değişince HTML içindeki `?v=` numarasını artırın
+- `gorseller/` — demolardaki fotoğraf, video ve sesler; kaynaklar ve lisans `gorseller/KAYNAKLAR.md` içinde
 
 ## GitHub Pages üzerinde yayınlama
 
