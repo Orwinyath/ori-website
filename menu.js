@@ -13,8 +13,8 @@ const oriMenu = (() => {
     ['uretim', 'Tellak', 'Üretici firma', 'Manufacturers'],
     ['oto', 'Rölanti', 'Oto servis', 'Car service'],
     ['spor', 'Esne', 'Spor ve pilates', 'Fitness and Pilates'],
-    ['kurs', 'Köprü Dil', 'Kurs merkezi', 'Courses'],
-    ['dugun', 'Narlıbağ', 'Düğün mekânı', 'Wedding venues']
+    ['dugun', 'Narlıbağ', 'Düğün mekânı', 'Wedding venues'],
+    ['kurs', 'Köprü Dil', 'Kurs merkezi', 'Courses']
   ];
   const anaSayfa = !!document.getElementById('cozumler');
   const ev = id => `${anaSayfa ? '' : 'index.html'}#${id}`;

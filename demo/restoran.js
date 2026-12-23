@@ -49,11 +49,11 @@ ORI.basla({
     <main>
     <section class="kb-giris" id="kb-giris">
       <div class="kb-alev">${loop('restoran/ates', '', true)}</div>
-      <div class="kap"><h1>${words(L('Közde burger, sıcak sıcak kapında.', 'Flame-grilled burgers, delivered hot.'))}</h1>
-        <p>${L('%100 dana köfte, her gün taze ekmek. Alsancak’a ortalama 14 dakikada teslim.', '100% beef, fresh buns every day. Delivered in Alsancak in about 14 minutes.')}</p>
+      <div class="kap"><h1>${words(L('Kömür ateşinde burger', 'Charcoal-grilled burgers'))}</h1>
+        <p>${L('Köfte %100 dana, ekmek günlük. Alsancak’a ortalama 14 dakikada getiriyoruz.', 'All-beef patties and buns baked that morning. About 14 minutes to your door in Alsancak.')}</p>
         <div class="kb-eylem">${go('kb-menu', L('Sipariş ver', 'Order now'), 'kb-dugme')}${go('kb-subeler', `${icon('konum')}${L('Şubeni seç', 'Choose your branch')}`, 'kb-ikinci')}</div></div>
     </section>
-    <div class="kb-bant" aria-hidden="true"><p>${Array(2).fill([L('%100 dana köfte', '100% beef'), L('Her gün 11.00–02.00', 'Open 11:00–02:00'), L('Her gün taze ekmek', 'Fresh buns daily'), L('Kapıda kartla ödeme', 'Pay by card at the door')].map(x => `<span>${x}</span><i></i>`).join('').repeat(2)).join('')}</p></div>
+    <div class="kb-bant" aria-hidden="true"><p>${Array(2).fill([L('%100 dana köfte', '100% beef'), L('Her gün 11.00–02.00', 'Open 11:00–02:00'), L('Günlük ekmek', 'Fresh buns daily'), L('Kapıda kart geçer', 'Pay by card at the door')].map(x => `<span>${x}</span><i></i>`).join('').repeat(2)).join('')}</p></div>
 
     <section class="kap kb-menu" id="kb-menu"><div class="kb-menubas"><h2 data-gel>${L('Menü', 'Menu')}</h2>
         <nav class="kb-kat serit" aria-label="${L('Menü kategorileri', 'Menu categories')}">${KATEGORILER.map(([id, tr, en]) => go(`kat-${id}`, L(tr, en))).join('')}</nav></div>
@@ -61,18 +61,18 @@ ORI.basla({
 
     <section class="kb-ates" id="kb-ates"><div class="kb-tamvideo"><div data-kay="-.08">${loop('restoran/izgara', 'dolu')}</div></div>
       <div class="kap"><h2 data-gel>${L('Burgerlerimizi nasıl yapıyoruz?', 'How we make our burgers')}</h2>
-        <ol>${[[L('%100', '100%'), L('Dana eti', 'Beef'), L('Köfteyi her sabah kendi mutfağımızda çekiyoruz, dondurulmuş et kullanmıyoruz.', 'We grind our beef every morning in our own kitchen and never use frozen meat.')], ['150 g', L('Köfte', 'Patty'), L('Siparişiniz gelince közde pişiriyoruz. Ortalama 7 dakikada hazır.', 'Grilled over charcoal once you order. Ready in about 7 minutes.')], [L('Her gün', 'Daily'), L('Taze ekmek', 'Fresh buns'), L('Brioche ekmeklerimiz sabah fırından geliyor.', 'Our brioche buns arrive from the bakery each morning.')]].map(([b, t, d], i) => `<li data-gel style="--i:${i}"><b>${b}</b><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol></div></section>
+        <ol>${[[L('%100', '100%'), L('Dana eti', 'Beef'), L('Kıymayı her sabah kendimiz çekiyoruz, donmuş köfte kullanmıyoruz.', 'We mince the beef ourselves every morning. No frozen patties.')], ['150 g', L('Köfte', 'Patty'), L('Sipariş gelmeden ızgaraya koymuyoruz. O yüzden 7 dakika kadar bekletiyoruz.', 'It goes on the grill when you order, not before. That’s why it takes about 7 minutes.')], [L('Her gün', 'Daily'), L('Taze ekmek', 'Fresh buns'), L('Brioche ekmekler sabah Bornova’daki fırından geliyor, akşama kalanı satmıyoruz.', 'Brioche buns come from a bakery in Bornova each morning. We don’t sell yesterday’s.')]].map(([b, t, d], i) => `<li data-gel style="--i:${i}"><b>${b}</b><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol></div></section>
 
     <section class="kap kb-kutu"><figure data-gel="perde">${img('restoran/ikili', L('İkiye bölünmüş cheddarlı burger', 'Cheddar burger cut in half'))}</figure>
-      <div data-gel><h2>${L('İki kişilik Kor Kutu', 'Kor Box for two')}</h2><p>${L('2 Kor Klasik, 2 patates ve 2 limonata.', '2 Kor Classics, 2 fries and 2 lemonades.')}</p>
+      <div data-gel><h2>${L('İki kişilik Kor Kutu', 'Kor Box for two')}</h2><p>${L('2 Kor Klasik, 2 patates, 2 limonata.', '2 Kor Classics, 2 fries, 2 lemonades.')}</p>
       <p class="kb-fiyat"><b>${money(KUTU)}</b><s>${money(1200)}</s></p>${btn('kutu', '', L('Sepete ekle', 'Add to basket'), 'kb-dugme')}</div></section>
 
     <section class="kb-sos"><div class="kap"><figure data-gel="perde"><div data-kay=".05">${loop('restoran/sos')}</div></figure>
-      <div><h2 data-gel>${L('Müşterilerimiz ne diyor?', 'What our customers say')}</h2>
-      <p data-gel>${L('4,7 puan · 1.260 değerlendirme. En çok sorulan şey Kor sosu: köz kapya biber, sarımsak ve mayonezle kendimiz yapıyoruz. Her siparişe ücretsiz ekleyebilirsiniz.', 'Rated 4.7 by 1,260 customers. Everyone asks about Kor sauce: we make it ourselves with roasted peppers, garlic and mayo. You can add it free to any order.')}</p>
-      <ul class="kb-yorum">${[['Selin K.', L('Burgerler sıcacık geldi, patates de çıtırdı. Kor sosundan fazladan isteyin.', 'The burgers arrived hot and the fries were crisp. Ask for extra Kor sauce.')], ['Onur B.', L('Üç Kat tek başına doyuruyor. Öğle arasında söyledim, 11 dakikada geldi.', 'The Triple Stack is a full meal. I ordered on my lunch break and it came in 11 minutes.')]].map(([k, t], i) => `<li data-gel style="--i:${i}"><p>${t}</p><b>${k}</b></li>`).join('')}</ul></div></div></section>
+      <div><h2 data-gel>${L('Yorumlar', 'Reviews')}</h2>
+      <p data-gel>${L('1.260 yorumda 4,7 puan. En çok Kor sosunun tarifini soruyorlar: hardal, közlenmiş sarımsak, mayonez. Kendimiz yapıyoruz, istersen siparişine ücretsiz ekliyoruz.', 'Rated 4.7 in 1,260 reviews. Most people ask what’s in Kor sauce: mustard, roasted garlic and mayo. We make it here and add it for free if you want it.')}</p>
+      <ul class="kb-yorum">${[['Selin K.', L('Sıcak geldi, patatesler de yumuşamamıştı. Sostan bir tane daha isteyin, yetmiyor.', 'Arrived hot and the fries hadn’t gone soft. Get an extra sauce, one isn’t enough.')], ['Onur B.', L('Üç Kat’ı bitiremedim :) Öğle arası söyledim, 11 dakikada geldi. Kurye arkadaşa da teşekkürler.', 'Couldn’t finish the Triple Stack :) Ordered on my lunch break and it came in 11 minutes. Thanks to the rider too.')]].map(([k, t], i) => `<li data-gel style="--i:${i}"><p>${t}</p><b>${k}</b></li>`).join('')}</ul></div></div></section>
 
-    <section class="kap kb-subeler" id="kb-subeler"><h2 data-gel>${L('Şubelerimiz', 'Our branches')}</h2>${part('subeler', 'ul')}</section>
+    <section class="kap kb-subeler" id="kb-subeler"><h2 data-gel>${L('Şubeler', 'Branches')}</h2>${part('subeler', 'ul')}</section>
     </main>
     <footer class="kb-alt"><div class="kap"><p class="kb-dev" data-gel>KOR BURGER</p><div><span>${L('Her gün 11.00–02.00', 'Every day 11:00–02:00')}</span><span>0850 000 00 00</span><span>@korburger</span></div></div></footer>
     ${part('altSepet')}`,
@@ -87,7 +87,7 @@ ORI.basla({
         <strong>${ad(u)}</strong><small>${L(u.trD, u.enD)}</small><b>${money(u.p)}</b></button>
         ${btn('hizli', u.id, '+', 'kb-arti', `aria-label="${ad(u)}: ${L('sepete ekle', 'add to basket')}" ${yok ? 'disabled' : ''}`)}</li>`;
     }).join('')}</ul></div>`).join(''),
-    subeler: s => SUBELER.map(([id, n, adr, dk], i) => `<li data-gel style="--i:${i}">${btn('sube', id, `<strong>${n}</strong><span>${adr}</span><small>${L(`Ortalama teslimat ${dk} dk`, `Delivery about ${dk} min`)}</small><em>${s.sube === id ? L('Bu şubeden sipariş veriyorsunuz', 'You’re ordering from here') : L('Bu şubeden sipariş ver', 'Order from here')}</em>`, '', `aria-pressed="${s.sube === id}"`)}</li>`).join('')
+    subeler: s => SUBELER.map(([id, n, adr, dk], i) => `<li data-gel style="--i:${i}">${btn('sube', id, `<strong>${n}</strong><span>${adr}</span><small>${L(`Ortalama teslimat ${dk} dk`, `Delivery about ${dk} min`)}</small><em>${s.sube === id ? L('Bu şubeden sipariş veriyorsun', 'You’re ordering from here') : L('Bu şubeden sipariş ver', 'Order from here')}</em>`, '', `aria-pressed="${s.sube === id}"`)}</li>`).join('')
   },
 
   layers: {
@@ -100,17 +100,17 @@ ORI.basla({
     },
     sepet: s => ({ type: 'cekmece', label: L('Sepet', 'Basket'), html: `<h2>${L('Sepetim', 'My basket')}</h2>${s.sepet.length ? `
       <ul class="kb-satirlar">${s.sepet.map((r, i) => { const u = urun(r.id); return `<li>${foto(u)}<div><b>${ad(u)}${r.menu ? L(' menü', ' meal') : ''}</b><small>${r.ek.map(e => { const x = EKLER.find(y => y[0] === e); return L(x[1], x[2]); }).join(', ')}</small><span class="adet">${btn('satir', `${i},-1`, '−', '', `aria-label="${ad(u)}: ${L('azalt', 'fewer')}"`)}<output>${r.n}</output>${btn('satir', `${i},1`, '+', '', `aria-label="${ad(u)}: ${L('artır', 'more')}"`)}</span></div><strong>${money(satirTutar(r))}</strong></li>`; }).join('')}</ul>
-      ${s.sepet.some(r => r.id === 'sogan') || s.kapali.sogan ? '' : `<div class="kb-oneri">${foto(urun('sogan'))}<span>${L('Yanına soğan halkası ister misiniz?', 'Would you like onion rings?')}</span>${btn('hizli', 'sogan', `+${money(150)}`)}</div>`}
+      ${s.sepet.some(r => r.id === 'sogan') || s.kapali.sogan ? '' : `<div class="kb-oneri">${foto(urun('sogan'))}<span>${L('Yanına soğan halkası ister misin?', 'Onion rings with that?')}</span>${btn('hizli', 'sogan', `+${money(150)}`)}</div>`}
       <div class="kb-ikili uc">${[['paket', L('Adrese teslim', 'Delivery')], ['gel', L('Gel al', 'Pick up')], ['masa', L('Restoranda', 'Eat in')]].map(([id, n]) => btn('tip', id, n, '', `aria-pressed="${s.tip === id}"`)).join('')}</div>
       <p class="kb-bilgi">${icon('saat')}${sube(s)[1]} · ${s.tip === 'paket' ? L(`Tahmini teslimat ${sube(s)[3]} dk`, `Estimated delivery ${sube(s)[3]} min`) : L(`${sube(s)[3] - 6} dk içinde hazır`, `ready in ${sube(s)[3] - 6} min`)}</p>
       <dl class="kb-toplam"><div><dt>${L('Toplam', 'Total')}</dt><dd>${money(toplam(s))}</dd></div></dl>${btn('gonder', '', L('Siparişi onayla', 'Place order'), 'kb-dugme genis')}`
-      : `<p class="bos">${L('Sepetinizde henüz ürün yok.', 'Your basket is empty.')}</p>${go('kb-menu', L('Menüye git', 'Go to the menu'), 'kb-dugme genis')}`}` }),
+      : `<p class="bos">${L('Sepetin boş.', 'Your basket is empty.')}</p>${go('kb-menu', L('Menüye git', 'Go to the menu'), 'kb-dugme genis')}`}` }),
     takip: s => {
       const o = s.siparisler.find(x => x.no === s.benim), adim = o ? o.adim : 3;
       return { type: 'cekmece', label: L('Sipariş takibi', 'Order tracking'), html: `<h2>${L('Sipariş', 'Order')} #${s.benim}</h2>
-        <div class="kb-takipfoto">${loop(adim < 2 ? 'restoran/izgara' : 'restoran/ates', 'dolu')}<p>${adim > 2 ? L('Afiyet olsun', 'Enjoy') : adim > 1 ? L('Kuryeniz yolda', 'Your rider is on the way') : L(`Tahmini ${sube(s)[3] - adim * 5} dk`, `About ${sube(s)[3] - adim * 5} min`)}</p></div>
+        <div class="kb-takipfoto">${loop(adim < 2 ? 'restoran/izgara' : 'restoran/ates', 'dolu')}<p>${adim > 2 ? L('Afiyet olsun', 'Enjoy') : adim > 1 ? L('Kurye yolda', 'Your rider is on the way') : L(`Tahmini ${sube(s)[3] - adim * 5} dk`, `About ${sube(s)[3] - adim * 5} min`)}</p></div>
         <ol class="kb-takip">${ADIMLAR().map((x, i) => `<li class="${i < adim || adim === 3 ? 'bitti' : i === adim ? 'simdi' : ''}">${x}</li>`).join('')}</ol>
-        <p class="kb-bilgi">${L('Siparişinizin durumu bu ekranda güncellenir. Sorunuz olursa şubemizi arayın: 0850 000 00 00', 'We update your order here as it moves. Any questions? Call the branch: 0850 000 00 00')}</p>
+        <p class="kb-bilgi">${L('Siparişin nerede, buradan bakabilirsin. Bir sorun olursa şubeyi ara: 0850 000 00 00', 'You can check on your order here. If something’s wrong, call the branch: 0850 000 00 00')}</p>
         ${btn('close', '', L('Menüye dön', 'Back to the menu'), 'kb-dugme genis')}` };
     }
   },
@@ -135,42 +135,42 @@ ORI.basla({
       s.siparisler.push({ no: s.no, ad: ['Zeynep A.', 'Emma W.'], tip: s.tip, dk: 0, adim: 0, satir: s.sepet.map(r => [r.id, r.n, r.menu, r.ek]), tutar, yeni: true });
       s.sepet.forEach(r => { s.satilan[r.id] = (s.satilan[r.id] || 0) + r.n; });
       s.ciro += tutar; s.siparisSayi++; s.benim = s.no++; s.sepet = []; s.layer = { name: 'takip' };
-      return { toast: L('Siparişiniz alındı', 'We’ve got your order'), panel: true };
+      return { toast: L('Siparişin alındı', 'We’ve got your order'), panel: true };
     },
     ilerlet(s, no) { const o = s.siparisler.find(x => x.no === +no); o.adim++; o.yeni = false; if (o.adim > 2) s.siparisler = s.siparisler.filter(x => x !== o); },
     kapat(s, id) { s.kapali[id] = !s.kapali[id]; return { toast: s.kapali[id] ? L(`${ad(urun(id))} satışa kapatıldı`, `${ad(urun(id))} is now off sale`) : L(`${ad(urun(id))} yeniden satışa açıldı`, `${ad(urun(id))} is back on sale`) }; }
   },
 
   panel: {
-    name: ['Şube yönetimi', 'Store management'],
-    hint: ['Şube açık. Bugün kapanış 02.00.', 'Branch open. Closes at 02:00 today.'],
+    name: ['Şube ekranı', 'Branch screen'],
+    hint: ['Şube açık, gece 02.00’de kapanıyor.', 'The branch is open until 02:00.'],
     tabs: [['mutfak', ['Siparişler', 'Orders'], s => s.siparisler.length], ['satis', ['Satış', 'Sales']], ['menu', ['Menü', 'Menu']]],
     view: {
       mutfak: s => `<div class="p-bas"><div><h1>${L('Siparişler', 'Orders')}</h1><p>${sube(s)[1]} · ${L(`${s.siparisler.length} açık sipariş, ortalama hazırlama 7 dk`, `${s.siparisler.length} open orders, 7 min average prep`)}</p></div></div>
-        <div class="kb-tahta">${[[L('Yeni', 'New'), L('Hazırlamaya başla', 'Start')], [L('Hazırlanıyor', 'Preparing'), L('Hazır', 'Ready')], [L('Teslime hazır', 'Ready to go'), L('Teslim edildi', 'Delivered')]].map(([b, d], a) => { const l = s.siparisler.filter(o => o.adim === a); return `<section><h2>${b}<span>${l.length}</span></h2>${l.map(o => `<article class="${o.yeni ? 'yeni-kart' : ''}"><header><b>#${o.no}</b><span>${o.dk ? L(`${o.dk} dk`, `${o.dk} min`) : L('şimdi', 'now')}</span></header><p>${isim(o.ad)} · ${{ paket: L('Paket', 'Delivery'), gel: L('Gel al', 'Pick up'), masa: L('Masa', 'Table') }[o.tip]}</p>
+        <div class="kb-tahta">${[[L('Yeni', 'New'), L('Hazırlamaya başla', 'Start')], [L('Hazırlanıyor', 'Preparing'), L('Hazır', 'Ready')], [L('Hazır, bekliyor', 'Ready to go'), L('Teslim edildi', 'Delivered')]].map(([b, d], a) => { const l = s.siparisler.filter(o => o.adim === a); return `<section><h2>${b}<span>${l.length}</span></h2>${l.map(o => `<article class="${o.yeni ? 'yeni-kart' : ''}"><header><b>#${o.no}</b><span>${o.dk ? L(`${o.dk} dk`, `${o.dk} min`) : L('şimdi', 'now')}</span></header><p>${isim(o.ad)} · ${{ paket: L('Paket', 'Delivery'), gel: L('Gel al', 'Pick up'), masa: L('Masa', 'Table') }[o.tip]}</p>
           <ul>${o.satir.map(([id, n, m, ek]) => `<li><b>${n}</b> ${ad(urun(id))}${m ? L(' menü', ' meal') : ''}${ek?.length ? `<small>+ ${ek.map(e => { const x = EKLER.find(y => y[0] === e); return L(x[1], x[2]); }).join(', ')}</small>` : ''}</li>`).join('')}</ul>${btn('ilerlet', o.no, d, `p-dugme ${a === 0 ? 'ana' : ''}`)}</article>`).join('') || `<p class="bos">${L('Sipariş yok', 'No orders')}</p>`}</section>`; }).join('')}</div>`,
       satis: s => `<div class="p-bas"><div><h1>${L('Bugünkü satışlar', 'Sales today')}</h1><p>${day(0, { weekday: 'long', day: 'numeric', month: 'long' })}</p></div></div>
         ${kpi([[L('Ciro', 'Revenue'), money(s.ciro), L('dünden %12 fazla', '12% above yesterday')], [L('Sipariş', 'Orders'), num(s.siparisSayi)], [L('Ortalama sepet', 'Average basket'), money(s.ciro / s.siparisSayi)], [L('Hazırlama süresi', 'Prep time'), L('7 dk', '7 min')]])}
         <div class="p-izgara"><div class="s7">${bars(L('Saatlik sipariş', 'Orders per hour'), [['11', 6], ['12', 14], ['13', 22], ['14', 12], ['15', 7], ['16', 6], ['17', 9], ['18', s.siparisSayi - 76]])}</div>
         <div class="s5">${ranks(L('En çok satanlar', 'Best sellers'), Object.entries(s.satilan).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id, n]) => [ad(urun(id)), n]))}</div></div>`,
-      menu: s => `<div class="p-bas"><div><h1>${L('Menü', 'Menu')}</h1><p>${L('Kapatılan ürün sipariş sitesinde “Bugün tükendi” olarak görünür.', 'Items you switch off show as “Sold out today” on the ordering site.')}</p></div></div>
-        <div class="kutu tablo"><table><thead><tr><th>${L('Ürün', 'Item')}</th><th>${L('Fiyat', 'Price')}</th><th>${L('Durum', 'Status')}</th><th></th></tr></thead><tbody>${URUNLER.map(u => `<tr><td><span class="kb-pu">${foto(u)}${ad(u)}</span></td><td>${money(u.p)}</td><td>${s.kapali[u.id] ? tag(L('Tükendi', 'Sold out'), 'kotu') : tag(L('Satışta', 'On sale'), 'iyi')}</td><td class="sag">${btn('kapat', u.id, s.kapali[u.id] ? L('Satışa aç', 'Switch on') : L('Tükendi yap', 'Switch off'), 'p-dugme', `aria-label="${ad(u)}: ${s.kapali[u.id] ? L('satışa aç', 'switch on') : L('tükendi yap', 'switch off')}"`)}</td></tr>`).join('')}</tbody></table></div>`
+      menu: s => `<div class="p-bas"><div><h1>${L('Menü', 'Menu')}</h1><p>${L('Biten ürünü buradan kapatın, sitede “Bugün tükendi” yazar.', 'Switch off anything that runs out and the site will say “Sold out today”.')}</p></div></div>
+        <div class="kutu tablo"><table><thead><tr><th>${L('Ürün', 'Item')}</th><th>${L('Fiyat', 'Price')}</th><th>${L('Durum', 'Status')}</th><th></th></tr></thead><tbody>${URUNLER.map(u => `<tr><td><span class="kb-pu">${foto(u)}${ad(u)}</span></td><td>${money(u.p)}</td><td>${s.kapali[u.id] ? tag(L('Tükendi', 'Sold out'), 'kotu') : tag(L('Satışta', 'On sale'), 'iyi')}</td><td class="sag">${btn('kapat', u.id, s.kapali[u.id] ? L('Satışa aç', 'Put back on sale') : L('Satışa kapat', 'Mark sold out'), 'p-dugme', `aria-label="${ad(u)}: ${s.kapali[u.id] ? L('satışa aç', 'put back on sale') : L('satışa kapat', 'mark sold out')}"`)}</td></tr>`).join('')}</tbody></table></div>`
     }
   },
 
   film: {
-    title: ['Kor Burger online sipariş reklamı', 'Kor Burger online ordering ad'],
-    text: ['Akşam yemeği saatinde Instagram ve TikTok’ta gösterilir. İzleyen, son ekrandan sipariş sayfasına geçer.', 'Runs on Instagram and TikTok around dinner time. Viewers go from the last screen straight to the ordering page.'],
+    title: ['Kor Burger akşam reklamı', 'Kor Burger dinner-time ad'],
+    text: ['Akşam yemeği saatinde Instagram ve TikTok’ta çıkıyor. Tıklayan doğrudan sipariş sayfasına gidiyor.', 'Runs on Instagram and TikTok around dinner time. Tapping it goes straight to the ordering page.'],
     muzik: 'Loopster',
-    ses: ['Akşama ne yesek diye düşünme. Köftemiz közde pişiyor, cheddar’ı bol, sosu kendi mutfağımızdan. Kor Burger on dört dakikada kapında. İlk siparişinde patates bizden.', 'Not sure what to have tonight? Our beef is grilled over charcoal, with plenty of cheddar and our own homemade sauce. Kor Burger, at your door in fourteen minutes. And the fries are on us with your first order.'],
-    post: ['Canı burger çekenler buraya 🍔 İlk online siparişinizde patates bizden. Sipariş linki profilde. #korburger', 'Craving a burger? 🍔 Fries are on us with your first online order. Order link in bio. #korburger'],
+    ses: ['Kıymayı her sabah kendimiz çekiyoruz, köfteyi kömür ateşinde pişiriyoruz. Cheddar’ı bol, sosunu da biz yapıyoruz. Alsancak’taysan ortalama on dört dakikada getiriyoruz. İlk siparişte patates bizden.', 'We mince the beef ourselves every morning and grill it over charcoal. Plenty of cheddar, and we make the sauce too. If you’re in Alsancak, it’s with you in about fourteen minutes. The fries are free with your first order.'],
+    post: ['Izgara yandı 🔥 Gece 02.00’ye kadar açığız. İlk online siparişinde patates bizden, link profilde. #korburger #alsancak', 'The grill is on 🔥 We’re open until 2 am. Free fries with your first online order, link in bio. #korburger'],
     scenes: [
-      { text: ['Közde dana köfte', 'Flame-grilled beef'], shot: ['Izgarada köfte', 'Patty on the grill'] },
+      { text: ['Kömür ateşinde dana köfte', 'Beef grilled over charcoal'], shot: ['Izgarada köfte', 'Patty on the grill'] },
       { text: ['Bol cheddar', 'Plenty of cheddar'], shot: ['Eriyen cheddar', 'Melting cheddar'] },
-      { text: ['Üç kat lezzet', 'Stacked three high'], at: 'alt', shot: ['Üç katlı burger', 'Triple burger'] },
-      { text: ['Ev yapımı Kor sosu', 'Homemade Kor sauce'], shot: ['Kor sosu', 'Kor sauce'] },
-      { text: ['14 dakikada kapında', 'At your door in 14 minutes'], shot: ['Paket servis', 'Delivery'] },
-      { text: ['Canın burger mi çekti?', 'Craving a burger?'], small: ['İlk online siparişte patates bizden', 'Free fries with your first online order'], cta: ['Sipariş ver', 'Order now'], shot: ['Sipariş ekranı', 'Order screen'] }
+      { text: ['Üç Kat, 500 TL', 'Triple Stack, €10'], at: 'alt', shot: ['Üç katlı burger', 'Triple burger'] },
+      { text: ['Sosunu da biz yapıyoruz', 'We make the sauce too'], shot: ['Kor sosu', 'Kor sauce'] },
+      { text: ['Alsancak’a 14 dakika', '14 minutes to Alsancak'], shot: ['Paket servis', 'Delivery'] },
+      { text: ['Acıktın mı?', 'Hungry?'], small: ['İlk online siparişte patates bizden', 'Free fries with your first online order'], cta: ['Sipariş ver', 'Order now'], shot: ['Sipariş ekranı', 'Order screen'] }
     ]
   }
 });

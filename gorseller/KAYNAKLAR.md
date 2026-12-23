@@ -85,7 +85,7 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `guzellik/ilgin.webp` | [Fotoğraf 13871679](https://www.pexels.com/photo/13871679/) | sayfasında |
 | `restoran/ates.mp4`, `restoran/ates-ilk.webp` | [Video 35636124](https://www.pexels.com/video/35636124/) | sayfasında |
 | `restoran/izgara.mp4`, `restoran/izgara-ilk.webp` | [Video 34556296](https://www.pexels.com/video/34556296/) | sayfasında |
-| `restoran/sos.mp4`, `restoran/sos-ilk.webp` | [Video 19106944](https://www.pexels.com/video/19106944/) | sayfasında |
+| `restoran/sos.mp4`, `restoran/sos-ilk.webp` | [Video 8477404](https://www.pexels.com/video/8477404/) | sayfasında |
 | `guzellik/savurma.mp4`, `guzellik/savurma-ilk.webp` | [Video 7281027](https://www.pexels.com/video/7281027/) | sayfasında |
 | `guzellik/kesim.mp4`, `guzellik/kesim-ilk.webp` | [Video 6502872](https://www.pexels.com/video/6502872/) | sayfasında |
 | `guzellik/isik.mp4`, `guzellik/isik-ilk.webp` | [Video 8956148](https://www.pexels.com/video/8956148/) | sayfasında |
@@ -100,7 +100,7 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `turizm/havuz.mp4`, `turizm/havuz-ilk.webp` | [Video 12701412](https://www.pexels.com/video/12701412/) | sayfasında |
 | `turizm/deniz.mp4`, `turizm/deniz-ilk.webp` | [Video 39180949](https://www.pexels.com/video/39180949/) | sayfasında |
 | `turizm/dalga.mp4`, `turizm/dalga-ilk.webp` | [Video 32715324](https://www.pexels.com/video/32715324/) | sayfasında |
-| `restoran/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 34556308](https://www.pexels.com/video/34556308/), [Video 34556296](https://www.pexels.com/video/34556296/), [Video 19121680](https://www.pexels.com/video/19121680/), [Video 19106944](https://www.pexels.com/video/19106944/), [Video 8588704](https://www.pexels.com/video/8588704/), [Video 35636124](https://www.pexels.com/video/35636124/) | sayfalarında |
+| `restoran/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 34556308](https://www.pexels.com/video/34556308/), [Video 34556296](https://www.pexels.com/video/34556296/), [Video 19121680](https://www.pexels.com/video/19121680/), [Video 8477404](https://www.pexels.com/video/8477404/), [Video 8588704](https://www.pexels.com/video/8588704/), [Video 35636124](https://www.pexels.com/video/35636124/) | sayfalarında |
 | `guzellik/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 3996968](https://www.pexels.com/video/3996968/), [Video 6502872](https://www.pexels.com/video/6502872/), [Video 3997176](https://www.pexels.com/video/3997176/), [Video 6501913](https://www.pexels.com/video/6501913/), [Video 8956148](https://www.pexels.com/video/8956148/), [Video 7281027](https://www.pexels.com/video/7281027/) | sayfalarında |
 | `perakende/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 28000739](https://www.pexels.com/video/28000739/), [Video 9363591](https://www.pexels.com/video/9363591/), [Video 9733033](https://www.pexels.com/video/9733033/), [Video 6610397](https://www.pexels.com/video/6610397/), `perakende/tepsi.webp`, `perakende/sofra.webp` | sayfalarında |
 | `klinik/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 6763242](https://www.pexels.com/video/6763242/), [Video 7803460](https://www.pexels.com/video/7803460/), [Video 7803489](https://www.pexels.com/video/7803489/), [Video 6630462](https://www.pexels.com/video/6630462/), [Video 4489274](https://www.pexels.com/video/4489274/), `klinik/kahkaha.webp` | sayfalarında |

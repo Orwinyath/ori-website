@@ -40,6 +40,7 @@ const ORI = (() => {
   const month = offset => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + offset, 1, 12).toLocaleDateString(locale(), { month: 'short' }); };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  const vakit = t => L(t, String(t).replaceAll('.', ':')); // saatler 09.30 diye tutulur, İngilizcede 09:30 yazılır
   const isim = x => (Array.isArray(x) ? L(...x) : esc(x)); // iki dilli ya da düz ad
 
   // ---------- Parça üreticileri ----------
@@ -59,7 +60,8 @@ const ORI = (() => {
   const menuLayer = () => ({ type: 'cekmece m-katman', label: L('Menü', 'Menu'), html: `<p class="m-ad">${cfg.brand}</p><nav>${siteMenu.links.join('')}</nav>${siteMenu.main}<p class="m-not">${siteMenu.note}</p>` });
   const part = (name, tag = 'div', cls = '', attrs = '') => `<${tag} class="${cls}" data-part="${name}" ${attrs}></${tag}>`;
   const icon = (name, cls = '') => `<svg class="ik ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
-  const words = text => text.split(' ').map((w, i) => `<span class="kel"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  // Kelimeler sırayla belirir, metindeki \n satır başı olur
+  const words = text => { let i = 0; return text.split('\n').map(satir => satir.split(' ').map(w => `<span class="kel"><span style="--i:${i++}">${w}</span></span>`).join(' ')).join('<br>'); };
 
   const ICONS = {
     ekran: 'M3.5 5h17v11.5h-17zM9 20h6M12 16.5V20', telefon: 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2', buyut: 'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7',
@@ -84,14 +86,14 @@ const ORI = (() => {
     return `<figure class="grafik"><figcaption>${title}</figcaption><ul class="siralama">${rows.map(([k, v]) => `<li><span>${k}</span><b>${format(v)}</b><i style="width:${v / max * 100}%"></i></li>`).join('')}</ul></figure>`;
   };
 
-  const SECTORS = [['restoran', 'Restoran', 'Restaurants'], ['guzellik', 'Güzellik', 'Beauty'], ['perakende', 'Mağaza', 'Retail'], ['klinik', 'Klinik', 'Clinics'], ['emlak', 'Emlak', 'Real estate'], ['turizm', 'Otel', 'Hotels'], ['kimya', 'Kimya ve hammadde', 'Chemicals and raw materials'], ['uretim', 'Üretici firma', 'Manufacturers'], ['oto', 'Oto servis', 'Car service'], ['spor', 'Spor ve pilates', 'Fitness and Pilates'], ['kurs', 'Kurs merkezi', 'Courses'], ['dugun', 'Düğün mekânı', 'Wedding venues']];
+  const SECTORS = [['restoran', 'Restoran', 'Restaurants'], ['guzellik', 'Güzellik', 'Beauty'], ['perakende', 'Mağaza', 'Retail'], ['klinik', 'Klinik', 'Clinics'], ['emlak', 'Emlak', 'Real estate'], ['turizm', 'Otel', 'Hotels'], ['kimya', 'Kimya ve hammadde', 'Chemicals and raw materials'], ['uretim', 'Üretici firma', 'Manufacturers'], ['oto', 'Oto servis', 'Car service'], ['spor', 'Spor ve pilates', 'Fitness and Pilates'], ['dugun', 'Düğün mekânı', 'Wedding venues'], ['kurs', 'Kurs merkezi', 'Courses']];
 
   // ---------- Çizim ----------
   const frame = () => `
     <header class="ori-cubuk">
       <a class="ori-geri" href="../demolar.html" aria-label="${L('Tüm demolara dön', 'Back to all demos')}"><span class="ori-isaret">o</span><span class="ori-ad">ori<i>.</i></span><span class="ori-yol">${icon('geri')}${L('Tüm demolar', 'All demos')}</span></a>
       <nav class="ori-gorunum" aria-label="${L('Demo görünümü', 'Demo view')}">
-        ${[['site', L('Web sitesi', 'Website')], ['panel', L('Yönetim paneli', 'Back office')], ['film', cfg.filmAdi ? L(...cfg.filmAdi) : L('Reklam videosu', 'Video ad')]].map(([id, name]) => `<a href="#${id}" data-view="${id}">${name}${id === 'panel' ? '<i class="ori-yeni" hidden></i>' : ''}</a>`).join('')}
+        ${[['site', L('Web sitesi', 'Website')], ['panel', L('Yönetim paneli', 'Control panel')], ['film', cfg.filmAdi ? L(...cfg.filmAdi) : L('Reklam videosu', 'Video ad')]].map(([id, name]) => `<a href="#${id}" data-view="${id}">${name}${id === 'panel' ? '<i class="ori-yeni" hidden></i>' : ''}</a>`).join('')}
       </nav>
       <div class="ori-sag">
         <div class="ori-ekran" role="group" aria-label="${L('Ekran boyutu', 'Screen size')}">${[['bilgisayar', 'ekran', L('Bilgisayar', 'Computer')], ['telefon', 'telefon', L('Telefon', 'Phone')]].map(([id, i, name]) => `<button type="button" data-ekran="${id}" aria-label="${name}" title="${L(`${name} görünümü`, `${name} view`)}">${icon(i)}<span>${name}</span></button>`).join('')}</div>
@@ -110,7 +112,7 @@ const ORI = (() => {
     <div class="bildirim" role="status" id="bildirim"></div>`;
 
   const panelFrame = () => `
-    <aside class="p-yan"><p class="p-marka">${cfg.brand}<small>${L(...cfg.panel.name)}</small></p>${part('panelNav', 'nav', 'p-nav', `aria-label="${L('Panel bölümleri', 'Back office sections')}"`)}
+    <aside class="p-yan"><p class="p-marka">${cfg.brand}<small>${L(...cfg.panel.name)}</small></p>${part('panelNav', 'nav', 'p-nav', `aria-label="${L('Panel bölümleri', 'Control panel sections')}"`)}
       <p class="p-not">${L(...cfg.panel.hint)}</p></aside>
     <section class="p-govde">${part('panel')}</section>`;
 
@@ -191,7 +193,7 @@ const ORI = (() => {
     const box = $('#bildirim');
     // Açık bir katman üst düzlemde durur; bildirim onun içinde görünmeli
     ($('#katman').open ? $('#katman') : $('#app')).append(box);
-    box.innerHTML = `<p>${icon('onay')}<span>${text}</span>${toPanel ? `<a href="#panel" data-view="panel">${L('Panelde gör', 'See it in the back office')}</a>` : ''}</p>`;
+    box.innerHTML = `<p>${icon('onay')}<span>${text}</span>${toPanel ? `<a href="#panel" data-view="panel">${L('Panelde gör', 'Open the panel')}</a>` : ''}</p>`;
     box.classList.add('acik');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => box.classList.remove('acik'), toPanel ? 7000 : 3200);
@@ -520,6 +522,6 @@ const ORI = (() => {
     if (inner) parent.postMessage({ ori: 'hazir' }, '*');
     if (anchor) document.getElementById(anchor)?.scrollIntoView();
   }
-  return { basla, L, money, num, day, month, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, refresh: () => refresh() };
+  return { basla, L, money, num, day, month, vakit, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, refresh: () => refresh() };
 })();
-const { L, money, num, day, month, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks } = ORI;
+const { L, money, num, day, month, vakit, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks } = ORI;

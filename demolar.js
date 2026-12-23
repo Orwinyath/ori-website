@@ -1,29 +1,29 @@
 // Demo vitrini: her kart, sektörün kendi sayfasındaki siteye, panele ve filme açılır.
 const SEKTORLER = [
   { id: 'restoran', marka: 'Kor Burger', ad: ['Restoran', 'Restaurants'],
-    metin: ['Müşteriniz telefondan siparişini verir, fiş mutfak ekranına düşer. Biten ürünü kapatırsınız, siteden de kalkar.', 'Customers order by phone and the ticket lands on the kitchen screen. Mark an item sold out and it leaves the site.'] },
+    metin: ['Müşteri telefondan sipariş veriyor, fiş mutfaktaki ekrana düşüyor. Biten ürünü kapatınca siteden de kalkıyor.', 'Customers order on their phone and the ticket shows up in the kitchen. Mark an item sold out and it comes off the site too.'] },
   { id: 'guzellik', marka: 'Ayna', ad: ['Güzellik', 'Beauty'],
-    metin: ['Müşteri uzmanını ve saatini seçer, randevu salonun takvimine işlenir. Bir gün önce hatırlatma mesajı gider.', 'Clients choose a stylist and a time, and the booking goes on the salon calendar. A reminder goes out the day before.'] },
+    metin: ['Müşteri kuaförünü ve saatini kendisi seçiyor, randevu deftere düşüyor. Bir gün önce hatırlatma mesajı gidiyor.', 'Clients pick their stylist and time themselves, and it goes in the appointment book. A reminder goes out the day before.'] },
   { id: 'perakende', marka: 'Raf', ad: ['Mağaza', 'Retail'],
-    metin: ['Dükkân ve internet mağazası aynı stoktan satar. Son vazo dükkânda satıldıysa sitede de tükendi yazar.', 'The shop and the website sell from the same stock. If the last vase goes in store, the site says sold out.'] },
+    metin: ['Dükkân ve site aynı stoktan satıyor. Son vazo dükkânda satıldıysa sitede de tükendi yazıyor.', 'The shop and the website sell from the same stock. If the last vase sells in the shop, the site says sold out.'] },
   { id: 'klinik', marka: 'Duru Diş', ad: ['Klinik', 'Clinics'],
-    metin: ['Hasta internetten randevu alır, hatırlatmayı yanıtlar. Biri gelemeyecekse saati bekleyen hastaya önerirsiniz.', 'Patients book online and answer the reminder. If someone can’t come, you offer the slot to a patient who is waiting.'] },
+    metin: ['Hasta internetten randevu alıyor, bir gün önce giden mesaja geleceğini yazıyor. Gelemeyen olursa saatini bekleyen hastaya öneriyorsunuz.', 'Patients book online and reply to the message the day before. If someone can’t make it, you offer the slot to a patient who is waiting.'] },
   { id: 'emlak', marka: 'Eşik', ad: ['Emlak', 'Real estate'],
-    metin: ['Alıcı evi gezer gibi inceler, kredi taksitini hesaplar, görme talebi bırakır. Siz kimi arayacağınızı tek listede görürsünüz.', 'Buyers look around the home, work out the mortgage and ask for a viewing. You see who to call in one list.'] },
+    metin: ['Alıcı ilana bakıyor, kredi taksitini hesaplıyor, evi görmek için gün istiyor. Kimi arayacağınız sizin ekranınızda listeleniyor.', 'Buyers read the listing, work out the mortgage and ask for a viewing. Your screen lists who to call.'] },
   { id: 'turizm', marka: 'Koyak', ad: ['Otel', 'Hotels'],
-    metin: ['Misafir tarihini seçip odasını doğrudan sizden ayırtır, komisyon ödemezsiniz. Hangi odanın hazır olduğunu kat görevlisi işaretler.', 'Guests pick dates and book directly with you, commission free. Housekeeping marks which rooms are ready.'] },
+    metin: ['Misafir odasını doğrudan sizden ayırtıyor, komisyon ödemiyorsunuz. Hangi odanın hazır olduğunu kat görevlisi işaretliyor.', 'Guests book directly with you, so there’s no commission to pay. Housekeeping marks which rooms are ready.'] },
   { id: 'kimya', marka: 'Pervane Kimya', ad: ['Kimya ve hammadde', 'Chemicals and raw materials'],
-    metin: ['Fabrikanın satın almacısı ürünü seçip fiyat ister, siz aynı gün teklif gönderirsiniz. Lot, son kullanma tarihi ve sevkiyat aynı ekranda.', 'A factory buyer picks products and asks for a price, and you quote the same day. Lots, expiry dates and deliveries sit on one screen.'] },
+    metin: ['Fabrikanın satın almacısı ürünü seçip fiyat istiyor, siz aynı gün teklif gönderiyorsunuz. Lot, son kullanma tarihi ve sevkiyat da aynı ekranda.', 'A factory buyer picks the products and asks for a price, and you quote the same day. Lots, expiry dates and deliveries are on the same screen.'] },
   { id: 'uretim', marka: 'Tellak', ad: ['Üretici firma', 'Manufacturers'],
-    metin: ['Evine alan tek tek, dükkânında satan koliyle sipariş verir. İmalathanede hangi partinin kuruduğunu, hangisinin satışa hazır olduğunu görürsünüz.', 'Households buy single bars, shops order by the case. In the workshop you see which batch is curing and which is ready to sell.'] },
+    metin: ['Evine alan tek tek, dükkânında satan koliyle sipariş veriyor. Hangi partinin hâlâ kuruduğunu, hangisinin satışa hazır olduğunu ekrandan görüyorsunuz.', 'Households buy single bars, shops order by the case. The screen shows which batch is still curing and which is ready to sell.'] },
   { id: 'oto', marka: 'Rölanti', ad: ['Oto servis', 'Car service'],
-    metin: ['Araç sahibi fiyatı görüp randevu alır. Ek iş çıkarsa fotoğrafını gönderirsiniz, telefondan onaylar, usta işe başlar.', 'Drivers see the price and book. If more work is needed you send a photo, they approve it on their phone, and the mechanic starts.'] },
+    metin: ['Araç sahibi fiyatı görüp randevu alıyor. Başka bir iş çıkarsa fotoğrafını gönderiyorsunuz, müşteri telefondan onaylamadan usta başlamıyor.', 'Drivers see the price and book. If something else comes up you send a photo, and the mechanic doesn’t start until they approve it.'] },
   { id: 'spor', marka: 'Esne', ad: ['Spor ve pilates stüdyosu', 'Fitness and Pilates studios'],
-    metin: ['Üye dersini ve salondaki yerini seçer. Siz kimin geldiğini, kimin dersinin azaldığını tek ekranda görürsünüz.', 'Members choose a class and their spot in the room. You see who turned up and whose pack is running low.'] },
-  { id: 'kurs', marka: 'Köprü Dil', ad: ['Kurs merkezi', 'Course centres'],
-    metin: ['Ziyaretçi seviyesini ölçer, ücretsiz deneme dersine yazılır. Siz kimi arayacağınızı, kimin gelmediğini ve hangi taksitin geciktiğini görürsünüz.', 'Visitors check their level and sign up for a free trial. You see who to call, who was absent and which instalment is late.'] },
+    metin: ['Üye dersini ve salondaki yerini seçiyor. Siz kimin geldiğini, kimin paketinin bitmek üzere olduğunu görüyorsunuz.', 'Members choose a class and their spot in the room. You see who turned up and whose pack is about to run out.'] },
   { id: 'dugun', marka: 'Narlıbağ', ad: ['Düğün ve davet mekânı', 'Wedding and event venues'],
-    metin: ['Çift boş tarihi bulur, kişi sayısına göre fiyatını görür, gezi randevusu alır. Tarih sizin takviminizde ayrılır.', 'Couples find a free date, see the price for their guest count and book a visit. The date is held in your calendar.'] }
+    metin: ['Çift müsait tarihi buluyor, davetli sayısına göre fiyatı görüyor, mekânı görmek için randevu alıyor. O gün takviminize opsiyonlu olarak düşüyor.', 'Couples find a free date, see the price for their guest count and book a visit. The date goes on hold in your calendar.'] },
+  { id: 'kurs', marka: 'Köprü Dil', ad: ['Kurs merkezi', 'Course centres'],
+    metin: ['Siteye giren seviye testini çözüyor, ücretsiz deneme dersine yazılıyor. Kimi arayacağınız, derse kimin gelmediği, hangi taksitin geciktiği sizin ekranınızda.', 'Visitors take the level test and sign up for a free trial. Your screen shows who to call, who missed class and which instalment is late.'] }
 ];
 
 // Eski demo bağlantıları (#restoran-yazilim, #restoran-site) yeni sayfalara gitsin
@@ -88,7 +88,10 @@ function oynat(video) {
 }
 
 function durDugmesi() {
-  $('dur').textContent = durgun ? L('Videoları oynat', 'Play videos') : L('Videoları durdur', 'Pause videos');
+  const ad = durgun ? L('Videoları oynat', 'Play videos') : L('Videoları durdur', 'Pause videos');
+  $('dur').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${durgun ? 'M8 5v14l11-7z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'}"/></svg>`;
+  $('dur').title = ad;
+  $('dur').setAttribute('aria-label', ad);
 }
 
 function ciz() {
