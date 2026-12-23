@@ -107,7 +107,7 @@
 /* Örnek siteler: her markanın kendi görünümü var */
 .web{border:1px solid #ffffff24;border-radius:12px;overflow:hidden;background:#1b1e27}
 .web-bar{display:flex;align-items:center;gap:6px;height:36px;padding:0 13px}.web-bar i{width:9px;height:9px;border-radius:50%;background:#ffffff2e}.web-bar span{margin-left:10px;color:#b8bac3;font-size:12px}
-.web-view{position:relative;height:470px;overflow-y:auto;container-type:inline-size;background:var(--b);color:var(--f);font-family:var(--wf)}
+.web-view{position:relative;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--f) 35%,transparent) transparent;height:470px;overflow-y:auto;container-type:inline-size;background:var(--b);color:var(--f);font-family:var(--wf)}
 .web-view h3{margin:0;font-family:var(--wd);text-wrap:balance}.web-view p{margin:0;font-size:15px;line-height:1.55}
 .web-view svg,.ad svg{display:block;width:100%;height:100%}
 .web-view header{display:flex;justify-content:space-between;align-items:center;padding:14px 5cqw}.web-view header b{font:800 20px var(--wd)}
