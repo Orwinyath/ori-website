@@ -144,7 +144,7 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 
 ## Sesler
 
-`ses-tr.m4a` ve `ses-en.m4a` reklam videolarının seslendirmesi ve müziğidir.
+`ses-tr.mp3` ve `ses-en.mp3` reklam videolarının seslendirmesi ve müziğidir.
 
 **Seslendirme:** [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) ile üretildi (Apache-2.0, ticari kullanıma açık). Sesler yazılı tarifle oluşturuldu, gerçek bir kişinin sesi kopyalanmadı.
 

@@ -273,7 +273,7 @@ const ORI = (() => {
     setup() {
       this.audio?.pause();
       this.scene = -1; this.video = $('.f-video');
-      this.audio = new Audio(media(`${cfg.id}/ses-${lang}.m4a`)); this.audio.preload = 'none';
+      this.audio = new Audio(media(`${cfg.id}/ses-${lang}.mp3`)); this.audio.preload = 'none';
       this.video.addEventListener('ended', () => this.stop());
       this.video.addEventListener('waiting', () => this.audio.pause());
       this.video.addEventListener('playing', () => this.listen());
