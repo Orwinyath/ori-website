@@ -24,7 +24,7 @@ const doluMu = (s, hekim, gun, saat) => s.randevu.some(r => r.hekim === hekim &&
 const DURUM = { bekliyor: ['Yanıt bekleniyor', 'Awaiting reply', 'dikkat'], onay: ['Onayladı', 'Confirmed', 'iyi'], iptal: ['İptal etti', 'Cancelled', 'kotu'], yeni: ['İnternetten aldı', 'Booked online', 'yeni'] };
 
 ORI.basla({
-  id: 'klinik', brand: 'Duru Diş', sector: ['Klinik', 'Clinic'], filmAdi: ['Tanıtım filmi', 'Info film'],
+  id: 'klinik', brand: 'Duru Diş', sector: ['Klinik', 'Clinic'], filmAdi: ['Tanıtım videosu', 'Info video'],
   init: () => ({
     f: { klinik: 'nilufer', sebep: 'kontrol', hekim: 'arslan', gun: 1, saat: null }, adim: 0, gonderildi: false, soru: 0,
     randevu: [
@@ -96,7 +96,8 @@ ORI.basla({
     }
   },
   film: {
-    title: ['Duru Diş: ilk muayene', 'Duru Diş: your first visit'], text: ['İlk muayenede neler olduğunu anlatan bilgilendirme filmi. Klinik sitesinde ve sosyal medya hesaplarında yayınlanır.', 'An information film about what happens at a first visit. Shown on the clinic’s website and social media accounts.'],
+    title: ['Duru Diş: ilk muayene', 'Duru Diş: your first visit'], text: ['İlk muayenede neler olduğunu anlatan kısa bilgilendirme videosu. Klinik sitesinde ve sosyal medya hesaplarında yayınlanır.', 'An information video about what happens at a first visit. Shown on the clinic’s website and social media accounts.'],
+    muzik: 'Energizing',
     ses: ['İlk muayenede hekiminiz önce sizi dinler. Röntgen görüntülerinizi birlikte inceler, tedavi seçeneklerini anlatır. Bursa, İzmir ve Ankara’daki kliniklerimiz için randevunuzu internetten alabilirsiniz.', 'At your first visit, your dentist listens to you first. You look at your X-rays together and go through the options. You can book online at our clinics in Bursa, Izmir and Ankara.'],
     post: ['İlk muayenede neler oluyor, 15 saniyede anlattık. Randevu ve bilgi için web sitemizi ziyaret edebilirsiniz. #durudis', 'What happens at a first visit, in 15 seconds. For information and booking, visit our website. #durudis'],
     scenes: [{ text: ['İlk muayenede neler olur?', 'What happens at a first visit?'], shot: ['Muayene odası', 'Exam room'] }, { text: ['Hekiminiz sizi dinler', 'Your dentist listens'], shot: ['Görüşme', 'Talking it through'] }, { text: ['Seçenekleri anlatır', 'Explains your options'], shot: ['Tedavi seçenekleri', 'Treatment options'] }, { text: ['Sorularınızı yanıtlar', 'Answers your questions'], shot: ['Model üzerinde anlatım', 'Explaining on a model'] }, { text: ['Tedavi planınızı yazılı alırsınız', 'You get a written plan'], shot: ['Muayene', 'The exam'] }, { text: ['Randevunuzu internetten alın', 'Book your visit online'], small: ['Bursa, İzmir, Ankara', 'Bursa, İzmir, Ankara'], cta: ['Randevu al', 'Book now'], shot: ['Randevu bilgisi', 'Booking details'] }]

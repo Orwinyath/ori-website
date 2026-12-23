@@ -1,4 +1,4 @@
-.marka,.panel{--zemin:#f3eee3;--yazi:#12303d;--soluk:#566a70;--cizgi:#12303d2b;--vurgu:#b4532f;--vurgu-yazi:#fff;--baslik:'Marcellus',serif;--govde:'Karla',sans-serif;--film:400 19cqi/1 'Marcellus';--film-ara:-.02em;--kose:4px;--dugme-kose:2px;--p-vurgu:#f0a27f}
+.marka,.panel{--zemin:#f3eee3;--yazi:#12303d;--soluk:#566a70;--cizgi:#12303d2b;--vurgu:#b4532f;--vurgu-yazi:#fff;--baslik:'Marcellus',serif;--govde:'Karla',sans-serif;--film:400 16.5cqi/1.02 'Marcellus';--film-ara:-.02em;--kose:4px;--dugme-kose:2px;--p-vurgu:#f0a27f}
 .marka{font-size:17.5px}.marka h1,.marka h2,.marka h3{font-weight:400;letter-spacing:-.015em;line-height:1.08}.marka h2{font-size:clamp(38px,5.4vw,80px)}
 .ko-kap{width:min(1320px,100% - 72px);margin-inline:auto}
 .ko-ust{position:absolute;inset:var(--cubuk) 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 36px;color:#fff}.ko-ust nav{display:flex;gap:30px}.ko-ust nav a:hover{text-decoration:underline;text-underline-offset:7px}.ko-logo{font:400 34px/1 var(--baslik);letter-spacing:.02em}.ko-ayirt{justify-self:end;border-bottom:1px solid #fff;padding:5px 0}

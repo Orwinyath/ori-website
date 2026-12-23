@@ -1,99 +1,108 @@
 // ---------- Dil (TR / EN) ----------
 // Türkçe metinler doğrudan index.html içinde durur; İngilizce karşılıklar burada.
 const EN = {
-  'meta.title': 'ori — Let’s build the digital future together',
-  'meta.description': 'ori — technology that makes work easier in every industry, digital transformation, ads and promo videos.',
-  'meta.ogDescription': 'Technology that makes work easier in every industry, plus ads and promo videos.',
+  'meta.title': 'ori | Websites, business software and video ads',
+  'meta.description': 'We build websites, control panels, online shops and video ads for businesses. Try working demos for eight industries.',
+  'meta.ogDescription': 'We build websites, control panels, online shops and video ads for businesses. Try working demos for eight industries.',
+
   'aria.brand': 'ori home',
   'aria.nav': 'Main menu',
-  'aria.visual': 'ori digital technology illustration',
-  'aria.ticker': 'Service areas',
+  'aria.visual': 'Screens from the demos: website, control panel and video ad',
+
   'menu.open': 'Open menu',
   'menu.close': 'Close menu',
 
-  'nav.solutions': 'Solutions',
+  'nav.solutions': 'Services',
   'nav.demos': 'Demos',
-  'nav.approach': 'Our approach',
-  'nav.process': 'Process',
+  'nav.process': 'How we work',
   'nav.cta': 'Let’s talk about your project <span>↗</span>',
 
-  'hero.eyebrow': 'TAKE YOUR IDEA INTO THE FUTURE',
-  'hero.title': 'Digitally,<br>one step <span class="gradient-text">ahead.</span>',
-  'hero.lead': 'Whatever your industry, we build technology that makes your work easier and help you adapt to the digital world. We also create your ads and promo videos.',
-  'hero.cta': 'Let’s build together <span>↗</span>',
-  'hero.more': 'What do we do? <span>↓</span>',
-  'hero.proof': 'From idea to launch, one digital partner.',
-  'hero.bottom': 'TOMORROW’S TECHNOLOGY, TODAY’S IDEA',
-  'card.ai': 'Smart solutions',
-  'card.code': 'Digital products',
-  'card.growth': 'Measurable growth',
+  'hero.title': 'Websites and software that <span class="gradient-text">make work easier.</span>',
+  'hero.lead': 'We make the website your customers visit, the control panel you run things from, and your video ads. Whatever your industry.',
+  'hero.cta': 'Explore the demos <span>↗</span>',
+  'hero.more': 'Tell us about your project',
 
-  'services.eyebrow': 'WHAT WE DO',
-  'services.title': 'Expanding what’s<br>possible with <span class="gradient-text">technology.</span>',
-  'services.lead': 'We listen to what businesses in every industry need and build the technology that makes their work easier.',
-  's1.title': 'AI<br>solutions',
-  's1.text': 'AI-powered systems that speed up your workflows and help you engage with customers more intelligently.',
-  's2.title': 'Software &<br>automation',
-  's2.text': 'Custom web applications, workflows and efficiency-focused software built around your needs.',
-  's3.title': 'Web design<br>& experience',
-  's3.text': 'Fast, accessible, conversion-focused websites that make your brand look strong.',
-  's4.title': 'E-commerce<br>platforms',
-  's4.text': 'Sales-ready stores and integrations that bring your products to customers online.',
-  's5.title': 'Ads &<br>promo videos',
-  's5.text': 'Promo videos that present your brand and products, ads that reach the right audience, and performance tracking.',
-  's6.title': 'As unique as<br>your <span class="gradient-text">needs.</span>',
-  's6.text': 'Instead of ready-made templates, we design solutions shaped around your industry and goals.',
-  's6.link': 'Tell us your idea <span>↗</span>',
-  'service.link': 'Let’s explore <span>↗</span>',
+  'services.title': 'What we do',
+  'services.lead': 'Start with one service or ask for all of them together.',
 
-  'approach.eyebrow': 'THE ori APPROACH',
-  'approach.title': 'Technology isn’t<br>just a tool.<br><span class="gradient-text">It’s your edge.</span>',
-  'approach.text': 'Every industry has its own needs waiting to be solved. We listen first, then develop the technology that makes your work easier and stay by your side as you move into the digital world.',
-  'p1.title': 'Human-centred',
-  'p1.text': 'We start from real needs.',
-  'p2.title': 'Smart technology',
-  'p2.text': 'The right technology in the right place.',
-  'p3.title': 'Continuous improvement',
-  'p3.text': 'We measure, learn and improve.',
+  's1.title': 'Websites',
+  's1.text': 'Customers open it on their phone, find what they need and place an order or booking themselves. In more than one language if you like.',
+  's1.link': 'Browse sample sites <span>↗</span>',
 
-  'demos.title': 'Try it for your industry',
-  'demos.text': 'Browse the websites, use the control panels and watch the ad films we made for six industries.',
+  's2.title': 'Control panels and software',
+  's2.text': 'Follow orders, stock, calendars and customers on one screen, instead of across notebooks, messages and spreadsheets.',
+  's2.link': 'Try a panel <span>↗</span>',
+
+  's3.title': 'Online shops',
+  's3.text': 'Sell your products online too, with the same stock count in the shop and on the site.',
+  's3.link': 'Visit a sample shop <span>↗</span>',
+
+  's4.title': 'Video ads',
+  's4.text': 'Videos with voice-over that present your product in 15 seconds, for Instagram, TikTok and your website.',
+  's4.link': 'Watch a video <span>↗</span>',
+
+  's5.title': 'AI assistants',
+  's5.text': 'Assistants that answer common questions, sort messages and draft texts and reports. You have the final say.',
+  's5.link': 'Let’s see where it helps you <span>↗</span>',
+
+  's6.title': 'Need something else?',
+  's6.text': 'What slows you down most at work? Tell us and we’ll find a way to fix it together.',
+  's6.link': 'Write to us <span>↗</span>',
+
+  'approach.title': 'We learn your business first',
+  'approach.text': 'Who takes the orders, who counts the stock, what do customers ask most? We design the screens around those answers.',
+
+  'p1.title': 'Easy for your team',
+  'p1.text': 'The screens use the words you use at work, not technical terms.',
+
+  'p2.title': 'Works well on a phone',
+  'p2.text': 'You and your customers can do everything from a phone.',
+
+  'p3.title': 'Only what you need',
+  'p3.text': 'No features you’ll never use cluttering the screen.',
+
+  'demos.title': 'Try before you buy',
+  'demos.text': 'We built a working example for eight industries. Place an order, book a visit, then see what the business sees.',
   'demos.link': 'Explore the demos <span>↗</span>',
 
-  'process.eyebrow': 'HOW WE WORK',
-  'process.title': 'A clear idea.<br><span class="gradient-text">A solid process.</span>',
-  'process.lead': 'With transparent communication and planned steps, we turn your idea into a working digital solution.',
-  'step1.title': 'Discovery',
-  'step1.text': 'We define your goals, needs and priorities together.',
-  'step2.title': 'Strategy',
-  'step2.text': 'We plan the roadmap, scope and technologies that fit you.',
-  'step3.title': 'Production',
-  'step3.text': 'We move design and development forward with your feedback.',
-  'step4.title': 'Launch',
-  'step4.text': 'We bring your solution to life and track its growth together.',
+  'process.title': 'How we work',
+  'process.lead': 'Four steps from your first message to launch day.',
 
-  'contact.eyebrow': 'THE NEXT STEP',
-  'contact.title': 'Got an idea?<br><span class="gradient-text">Let’s talk.</span>',
-  'contact.lead': 'Describe your project in a few sentences, and let’s see what we can build together.',
-  'contact.label': 'PROJECTS & PARTNERSHIPS',
+  'step1.title': 'We meet',
+  'step1.text': 'We listen to how you work and what slows you down.',
+
+  'step2.title': 'We agree the plan',
+  'step2.text': 'We settle what will be built, how long it takes and the price before starting.',
+
+  'step3.title': 'We build it together',
+  'step3.text': 'You click through the first screens and we adjust them to your comments.',
+
+  'step4.title': 'We go live',
+  'step4.text': 'Your site opens and we show your team how to use everything.',
+
+  'contact.title': 'Let’s talk about your project',
+  'contact.lead': 'A few sentences about what you do and what you need is enough.',
+  'contact.label': 'Email',
+
   'form.name': 'Your name',
   'form.namePh': 'Enter your name',
   'form.email': 'Your email address',
   'form.emailPh': 'you@example.com',
-  'form.service': 'What do you need help with?',
-  'form.message': 'Tell us about your project',
-  'form.messagePh': 'Share the idea you have in mind...',
-  'form.submit': 'Prepare message <span>↗</span>',
-  'form.note': 'The first button opens your email app. If you don’t have one, copy the message and send it to orwinyath@gmail.com.',
+  'form.service': 'What would you like us to make?',
+  'form.message': 'Tell us about your business and what you need',
+  'form.messagePh': 'For example: we take orders by phone and want to take them online too.',
+  'form.submit': 'Send message <span>↗</span>',
+  'form.note': 'Your message opens ready to send in your email app. If you don’t have one, copy it and send it to orwinyath@gmail.com.',
   'form.copy': 'Copy message',
   'form.status': 'Opening your email app...',
   'form.copied': 'Message copied. Send it to orwinyath@gmail.com.',
   'form.copyFailed': 'Could not copy. Please write to orwinyath@gmail.com.',
-  'opt.ai': 'AI solutions',
-  'opt.software': 'Software & automation',
-  'opt.web': 'Web design',
-  'opt.ecom': 'E-commerce platform',
-  'opt.ads': 'Ads & promo videos',
+
+  'opt.ai': 'AI assistant',
+  'opt.software': 'Control panel or software',
+  'opt.web': 'Website',
+  'opt.ecom': 'Online shop',
+  'opt.ads': 'Video ad',
   'opt.other': 'Other / Not sure yet',
 
   'footer.rights': 'All rights reserved.',
@@ -161,6 +170,7 @@ function applyLanguage(lang) {
 
   textNodes.forEach(n => { n.innerHTML = en ? (EN[n.dataset.i18n] ?? n.dataset.tr) : n.dataset.tr; });
   phNodes.forEach(n => { n.placeholder = en ? (EN[n.dataset.i18nPh] ?? n.dataset.trPh) : n.dataset.trPh; });
+  document.querySelectorAll('img[data-shot]').forEach(n => { n.src = n.src.replace(/-(tr|en)\.webp$/, `-${currentLang}.webp`); });
   ariaNodes.forEach(n => { n.setAttribute('aria-label', en ? (EN[n.dataset.i18nAria] ?? n.dataset.trAria) : n.dataset.trAria); });
 
   document.title = en ? EN['meta.title'] : TR_META.title;
@@ -245,14 +255,22 @@ const DEMO_SECTORS = {
   perakende: ['Mağaza & e-ticaret', 'Retail & e-commerce'],
   klinik: ['Klinik & sağlık', 'Clinics & health'],
   emlak: ['Emlak', 'Real estate'],
-  turizm: ['Otel & turizm', 'Hotels & tourism']
+  turizm: ['Otel & turizm', 'Hotels & tourism'],
+  kimya: ['Kimya & hammadde', 'Chemicals & raw materials'],
+  uretim: ['Üretici firma', 'Manufacturing']
 };
 const [demoSector, demoKind] = (new URLSearchParams(location.search).get('demo') || '').split('-');
 if (Object.hasOwn(DEMO_SECTORS, demoSector)) {
   const site = demoKind === 'site';
   const [tr, en] = DEMO_SECTORS[demoSector];
-  document.getElementById('service').selectedIndex = site ? 2 : 1;
+  document.getElementById('service').selectedIndex = site ? 0 : 1;
   document.getElementById('message').value = currentLang === 'en'
-    ? `I saw your ${site ? 'website and ad' : 'software'} demo (${en}). I’d like something similar for my business.\n`
-    : `${site ? 'Web sitesi ve reklam' : 'Yazılım'} demonuzu gördüm (${tr}). İşletmem için benzer bir çözüm istiyorum.\n`;
+    ? `I tried your ${en} demo and would like something similar for my business.\n`
+    : `${tr} demonuzu gezdim, işletmem için benzerini istiyorum.\n`;
+}
+
+// Açılıştaki video: hareket azaltma açıksa ya da ekranda değilse oynamaz
+const heroFilm = document.querySelector('.hv-film');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  new IntersectionObserver(([k]) => (k.isIntersecting ? heroFilm.play().catch(() => {}) : heroFilm.pause())).observe(heroFilm);
 }

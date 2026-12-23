@@ -161,6 +161,7 @@ ORI.basla({
   film: {
     title: ['Kor Burger online sipariş reklamı', 'Kor Burger online ordering ad'],
     text: ['Akşam yemeği saatinde Instagram ve TikTok’ta gösterilir. İzleyen, son ekrandan sipariş sayfasına geçer.', 'Runs on Instagram and TikTok around dinner time. Viewers go from the last screen straight to the ordering page.'],
+    muzik: 'Loopster',
     ses: ['Akşama ne yesek diye düşünme. Köftemiz közde pişiyor, cheddar’ı bol, sosu kendi mutfağımızdan. Kor Burger on dört dakikada kapında. İlk siparişinde patates bizden.', 'Not sure what to have tonight? Our beef is grilled over charcoal, with plenty of cheddar and our own homemade sauce. Kor Burger, at your door in fourteen minutes. And the fries are on us with your first order.'],
     post: ['Canı burger çekenler buraya 🍔 İlk online siparişinizde patates bizden. Sipariş linki profilde. #korburger', 'Craving a burger? 🍔 Fries are on us with your first online order. Order link in bio. #korburger'],
     scenes: [

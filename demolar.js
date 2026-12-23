@@ -1,17 +1,21 @@
 // Demo vitrini: her kart, sektörün kendi sayfasındaki siteye, panele ve filme açılır.
 const SEKTORLER = [
   { id: 'restoran', marka: 'Kor Burger', ad: ['Restoran', 'Restaurants'],
-    metin: ['Burgerinizi seçip sipariş verin, fişiniz mutfak ekranına düşsün. Ürün bitince panelden kapatın, siteden de kalksın.', 'Pick a burger and order; the ticket lands on the kitchen screen. Switch an item off in the panel and it leaves the site.'] },
+    metin: ['Müşteriniz telefondan siparişini verir, fiş mutfak ekranına düşer. Biten ürünü kapatırsınız, siteden de kalkar.', 'Customers order by phone and the ticket lands on the kitchen screen. Mark an item sold out and it leaves the site.'] },
   { id: 'guzellik', marka: 'Ayna', ad: ['Güzellik', 'Beauty'],
-    metin: ['Uzmanı ve saati seçip randevu alın. Salonun takvimi o anda dolar, müşteri kartı kendiliğinden açılır.', 'Choose a stylist and a time. The salon calendar fills in right away and a client card opens by itself.'] },
+    metin: ['Müşteri uzmanını ve saatini seçer, randevu salonun takvimine işlenir. Bir gün önce hatırlatma mesajı gider.', 'Clients choose a stylist and a time, and the booking goes on the salon calendar. A reminder goes out the day before.'] },
   { id: 'perakende', marka: 'Raf', ad: ['Mağaza', 'Retail'],
-    metin: ['Sepeti doldurun, takım indirimini görün, siparişi tamamlayın. İnternet mağazası ve dükkân aynı stoktan satar.', 'Fill a basket, see the set discount, check out. The online shop and the store sell from the same stock.'] },
+    metin: ['Dükkân ve internet mağazası aynı stoktan satar. Son vazo dükkânda satıldıysa sitede de tükendi yazar.', 'The shop and the website sell from the same stock. If the last vase goes in store, the site says sold out.'] },
   { id: 'klinik', marka: 'Duru Diş', ad: ['Klinik', 'Clinics'],
-    metin: ['Beş adımda randevu alın. Hatırlatmalar tek düğmeyle gider, boşalan saat bekleme listesindekine önerilir.', 'Book in five steps. Reminders go out with one button and a freed slot is offered to the waiting list.'] },
+    metin: ['Hasta internetten randevu alır, hatırlatmayı yanıtlar. Biri gelemeyecekse saati bekleyen hastaya önerirsiniz.', 'Patients book online and answer the reminder. If someone can’t come, you offer the slot to a patient who is waiting.'] },
   { id: 'emlak', marka: 'Eşik', ad: ['Emlak', 'Real estate'],
-    metin: ['Ev arayın, krediyi hesaplayın, gezme talebi bırakın. Danışman talebi ilk aramadan teklife kadar izler.', 'Search homes, work out the mortgage, ask for a viewing. The agent follows it from first call to offer.'] },
+    metin: ['Alıcı evi gezer gibi inceler, kredi taksitini hesaplar, görme talebi bırakır. Siz kimi arayacağınızı tek listede görürsünüz.', 'Buyers look around the home, work out the mortgage and ask for a viewing. You see who to call in one list.'] },
   { id: 'turizm', marka: 'Koyak', ad: ['Otel', 'Hotels'],
-    metin: ['Tarih seçip odanızı ayırtın. Rezervasyon oda takvimine işlenir, kat hizmeti hangi odanın hazır olduğunu görür.', 'Pick dates and reserve a room. It goes on the room calendar, and housekeeping sees which rooms are ready.'] }
+    metin: ['Misafir tarihini seçip odasını doğrudan sizden ayırtır, komisyon ödemezsiniz. Hangi odanın hazır olduğunu kat görevlisi işaretler.', 'Guests pick dates and book directly with you, commission free. Housekeeping marks which rooms are ready.'] },
+  { id: 'kimya', marka: 'Pervane Kimya', ad: ['Kimya ve hammadde', 'Chemicals and raw materials'],
+    metin: ['Fabrikanın satın almacısı ürünü seçip fiyat ister, siz aynı gün teklif gönderirsiniz. Lot, son kullanma tarihi ve sevkiyat aynı ekranda.', 'A factory buyer picks products and asks for a price, and you quote the same day. Lots, expiry dates and deliveries sit on one screen.'] },
+  { id: 'uretim', marka: 'Tellak', ad: ['Üretici firma', 'Manufacturers'],
+    metin: ['Evine alan tek tek, dükkânında satan koliyle sipariş verir. İmalathanede hangi partinin kuruduğunu, hangisinin satışa hazır olduğunu görürsünüz.', 'Households buy single bars, shops order by the case. In the workshop you see which batch is curing and which is ready to sell.'] }
 ];
 
 // Eski demo bağlantıları (#restoran-yazilim, #restoran-site) yeni sayfalara gitsin
@@ -41,7 +45,7 @@ let durgun = Boolean(azHareket);
 const kart = (x, i) => {
   const sayfa = `demo/${x.id}.html`;
   const yol = `gorseller/${x.id}/`;
-  const film = x.id === 'klinik' ? L('Tanıtım filmi', 'Intro film') : L('Reklam filmi', 'Ad film');
+  const film = x.id === 'klinik' ? L('Tanıtım videosu', 'Info video') : L('Reklam videosu', 'Video ad');
   return `
   <article class="vt vt-${x.id}${i % 2 ? ' ters' : ''}" id="${x.id}" aria-labelledby="ad-${x.id}">
     <div class="vt-sahne">
@@ -71,7 +75,7 @@ function oynat(video) {
 }
 
 function durDugmesi() {
-  $('dur').textContent = durgun ? L('Filmleri oynat', 'Play films') : L('Filmleri durdur', 'Pause films');
+  $('dur').textContent = durgun ? L('Videoları oynat', 'Play videos') : L('Videoları durdur', 'Pause videos');
 }
 
 function ciz() {

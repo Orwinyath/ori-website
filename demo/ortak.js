@@ -244,7 +244,7 @@ const ORI = (() => {
     moving();
   }
 
-  // ---------- Reklam filmi ----------
+  // ---------- Reklam videosu ----------
   const SCENE = 2.52; // saniye; film.mp4 altı eşit sahneden oluşur
   const mmss = t => `0:${String(Math.floor(t)).padStart(2, '0')}`;
   function filmFrame() {
@@ -264,6 +264,7 @@ const ORI = (() => {
       <ol class="f-seritler">${f.scenes.map((x, i) => `<li><button type="button" data-film="seek" data-n="${i}">${img(`${cfg.id}/film-${i + 1}`, '')}<span>${mmss(i * SCENE)}</span><b>${L(...x.shot)}</b></button></li>`).join('')}</ol>
       <h2>${L('Instagram açıklaması', 'Instagram caption')}</h2>
       <div class="f-metin"><p id="fMetin">${L(...f.post)}</p><button type="button" data-film="copy">${L('Metni kopyala', 'Copy text')}</button></div>
+      <p class="f-muzik">${L('Müzik', 'Music')}: “${f.muzik}”, <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
       </div>`;
   }
   const film = {

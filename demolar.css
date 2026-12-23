@@ -16,6 +16,8 @@
 .vt-klinik{--zemin:linear-gradient(120deg,#d3eeea,#7fc4bd)}
 .vt-emlak{--zemin:linear-gradient(120deg,#ffe25e,#f3bd0a)}
 .vt-turizm{--zemin:linear-gradient(120deg,#5f9fb0,#123f52)}
+.vt-kimya{--zemin:linear-gradient(120deg,#23415a,#0e1b26)}
+.vt-uretim{--zemin:linear-gradient(120deg,#dbe6ab,#8fae5a)}
 
 .vt-sahne a{position:absolute;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .vt-sahne img,.vt-sahne video{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 30px 70px #0006}
@@ -82,5 +84,5 @@
   .vt-dur{right:14px;bottom:14px}
 }
 
-/* Ayna'nın başlığı ekranın altında; panel onu örtmesin */
-@media(min-width:851px){.vt-guzellik .vt-sahne .vt-panel{bottom:-13%}.vt-guzellik .vt-sahne.vt-sahne .vt-panel>span{bottom:39%}}
+/* Bu iki sitenin başlığı ekranın altında; panel onu örtmesin */
+@media(min-width:851px){.vt-uretim .vt-sahne .vt-panel{bottom:-13%}.vt-uretim .vt-sahne.vt-sahne .vt-panel>span{bottom:39%}.vt-guzellik .vt-sahne .vt-panel{bottom:-13%}.vt-guzellik .vt-sahne.vt-sahne .vt-panel>span{bottom:39%}}

@@ -106,5 +106,57 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `klinik/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 6763242](https://www.pexels.com/video/6763242/), [Video 7803460](https://www.pexels.com/video/7803460/), [Video 7803489](https://www.pexels.com/video/7803489/), [Video 6630462](https://www.pexels.com/video/6630462/), [Video 4489274](https://www.pexels.com/video/4489274/), `klinik/kahkaha.webp` | sayfalarında |
 | `emlak/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 41352477](https://www.pexels.com/video/41352477/), [Video 35308496](https://www.pexels.com/video/35308496/), [Video 34231477](https://www.pexels.com/video/34231477/), [Video 10135236](https://www.pexels.com/video/10135236/), [Video 10135156](https://www.pexels.com/video/10135156/) | sayfalarında |
 | `turizm/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 39180949](https://www.pexels.com/video/39180949/), [Video 27465974](https://www.pexels.com/video/27465974/), `turizm/oda1.webp`, [Video 12701412](https://www.pexels.com/video/12701412/), `turizm/kahvalti.webp` | sayfalarında |
+| `kimya/varil.webp` | [Fotoğraf 2786527](https://www.pexels.com/photo/2786527/) | sayfasında |
+| `kimya/sitrik.webp` | [Fotoğraf 3693293](https://www.pexels.com/photo/3693293/) | sayfasında |
+| `kimya/kostik.webp` | [Fotoğraf 3693292](https://www.pexels.com/photo/3693292/) | sayfasında |
+| `kimya/benzoat.webp` | [Fotoğraf 3693297](https://www.pexels.com/photo/3693297/) | sayfasında |
+| `kimya/karbonat.webp` | [Fotoğraf 3693296](https://www.pexels.com/photo/3693296/) | sayfasında |
+| `kimya/titan.webp` | [Fotoğraf 7110136](https://www.pexels.com/photo/7110136/) | sayfasında |
+| `kimya/kalsit.webp` | [Fotoğraf 5734741](https://www.pexels.com/photo/5734741/) | sayfasında |
+| `kimya/gliserin.webp` | [Fotoğraf 6496467](https://www.pexels.com/photo/6496467/) | sayfasında |
+| `kimya/sles.webp` | [Fotoğraf 4465831](https://www.pexels.com/photo/4465831/) | sayfasında |
+| `kimya/hint.webp` | [Fotoğraf 3737651](https://www.pexels.com/photo/3737651/) | sayfasında |
+| `uretim/zeytin.webp` | [Fotoğraf 6690197](https://www.pexels.com/photo/6690197/) | sayfasında |
+| `uretim/defne.webp` | [Fotoğraf 7032143](https://www.pexels.com/photo/7032143/) | sayfasında |
+| `uretim/lavanta.webp` | [Fotoğraf 3940337](https://www.pexels.com/photo/3940337/) | sayfasında |
+| `uretim/gul.webp` | [Fotoğraf 7055165](https://www.pexels.com/photo/7055165/) | sayfasında |
+| `uretim/komur.webp` | [Fotoğraf 6621471](https://www.pexels.com/photo/6621471/) | sayfasında |
+| `uretim/keci.webp` | [Fotoğraf 7814773](https://www.pexels.com/photo/7814773/) | sayfasında |
+| `uretim/sivi.webp` | [Fotoğraf 7796467](https://www.pexels.com/photo/7796467/) | sayfasında |
+| `uretim/kutu.webp` | [Fotoğraf 10155373](https://www.pexels.com/photo/10155373/) | sayfasında |
+| `uretim/set.webp` | [Fotoğraf 7500291](https://www.pexels.com/photo/7500291/) | sayfasında |
+| `uretim/dizi.webp` | [Fotoğraf 7173554](https://www.pexels.com/photo/7173554/) | sayfasında |
+| `uretim/paket.webp` | [Fotoğraf 8014392](https://www.pexels.com/photo/8014392/) | sayfasında |
+| `uretim/kesim.webp` | [Fotoğraf 3735152](https://www.pexels.com/photo/3735152/) | sayfasında |
+| `uretim/tepsi.webp` | [Fotoğraf 9475427](https://www.pexels.com/photo/9475427/) | sayfasında |
+| `kimya/raf.mp4`, `kimya/raf-ilk.webp` | [Video 31751344](https://www.pexels.com/video/31751344/) | sayfasında |
+| `kimya/numune.mp4`, `kimya/numune-ilk.webp` | [Video 8490213](https://www.pexels.com/video/8490213/) | sayfasında |
+| `kimya/siseler.mp4`, `kimya/siseler-ilk.webp` | [Video 10598760](https://www.pexels.com/video/10598760/) | sayfasında |
+| `kimya/yukleme.mp4`, `kimya/yukleme-ilk.webp` | [Video 37651089](https://www.pexels.com/video/37651089/) | sayfasında |
+| `uretim/kalip.mp4`, `uretim/kalip-ilk.webp` | [Video 6693710](https://www.pexels.com/video/6693710/) | sayfasında |
+| `uretim/yag.mp4`, `uretim/yag-ilk.webp` | [Video 25745549](https://www.pexels.com/video/25745549/) | sayfasında |
+| `uretim/kopuk.mp4`, `uretim/kopuk-ilk.webp` | [Video 7815793](https://www.pexels.com/video/7815793/) | sayfasında |
+| `uretim/el.mp4`, `uretim/el-ilk.webp` | [Video 5420470](https://www.pexels.com/video/5420470/) | sayfasında |
+| `kimya/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 30282132](https://www.pexels.com/video/30282132/), [Video 31751344](https://www.pexels.com/video/31751344/), [Video 10598760](https://www.pexels.com/video/10598760/), [Video 8490213](https://www.pexels.com/video/8490213/), [Video 16971219](https://www.pexels.com/video/16971219/), `kimya/varil.webp` | sayfalarında |
+| `uretim/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 25745549](https://www.pexels.com/video/25745549/), [Video 5420470](https://www.pexels.com/video/5420470/), [Video 7815793](https://www.pexels.com/video/7815793/), [Video 7250832](https://www.pexels.com/video/7250832/), [Video 7815843](https://www.pexels.com/video/7815843/), `uretim/set.webp` | sayfalarında |
 
-`vitrin-*.webp` dosyaları demo sayfalarının kendi ekran görüntüleridir.
+`vitrin-*.webp` ve `paylasim.jpg` sitenin kendi ekran görüntüleridir.
+
+## Sesler
+
+`ses-tr.m4a` ve `ses-en.m4a` reklam videolarının seslendirmesi ve müziğidir.
+
+**Seslendirme:** [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) ile üretildi (Apache-2.0, ticari kullanıma açık). Sesler yazılı tarifle oluşturuldu, gerçek bir kişinin sesi kopyalanmadı.
+
+**Müzik:** Kevin MacLeod ([incompetech.com](https://incompetech.com)), [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Parçalar kısaltıldı ve seslendirmeyle karıştırıldı. Bu lisans ticari kullanıma izin verir ama **müziğin adının yazılması zorunludur**; video sayfasındaki "Müzik" satırını kaldırmayın, videoyu başka yerde paylaşırken açıklamaya ekleyin.
+
+| Demo | Parça |
+|---|---|
+| restoran | "Loopster" Kevin MacLeod (incompetech.com), CC BY 4.0 |
+| guzellik | "Beauty Flow" Kevin MacLeod (incompetech.com), CC BY 4.0 |
+| perakende | "Almost Bliss" Kevin MacLeod (incompetech.com), CC BY 4.0 |
+| klinik | "Energizing" Kevin MacLeod (incompetech.com), CC BY 4.0 |
+| emlak | "Limit 70" Kevin MacLeod (incompetech.com), CC BY 4.0 |
+| turizm | "BossaBossa" Kevin MacLeod (incompetech.com), CC BY 4.0 |
+| kimya | "Newer Wave" Kevin MacLeod (incompetech.com), CC BY 4.0 |
+| uretim | "Glitter Blast" Kevin MacLeod (incompetech.com), CC BY 4.0 |

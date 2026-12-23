@@ -124,11 +124,11 @@ button:disabled{cursor:not-allowed;opacity:.42}
 .f-sahne{position:relative;overflow:hidden;border-radius:22px;height:min(700px,calc(100vh - 190px));min-height:460px;aspect-ratio:9/16;background:#000!important;color:#fff!important;box-shadow:0 40px 120px #000c,0 0 0 1px #ffffff1c;container-type:inline-size;transition:aspect-ratio .5s var(--egri)}
 .f-sahne[data-oran="45"]{aspect-ratio:4/5;height:min(620px,calc(100vh - 190px));}.f-sahne[data-oran="11"]{aspect-ratio:1;height:min(540px,calc(100vh - 190px))}
 .f-video{width:100%;height:100%;object-fit:cover}
-.f-golge{position:absolute;inset:0;background:linear-gradient(#0007 0,transparent 24%,transparent 45%,#000c 100%)}
+.f-golge{position:absolute;inset:0;background:linear-gradient(#0007 0,transparent 24%,transparent 38%,#000d 100%)}
 .f-ilerleme{position:absolute;inset:14px 14px auto;display:flex;gap:4px}.f-ilerleme i{flex:1;height:3px;border-radius:3px;background:#ffffff4d;overflow:hidden}.f-ilerleme b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
 .f-logo{position:absolute;top:30px;left:18px;font:700 clamp(16px,5cqi,22px) var(--baslik)}
 .f-yazi{position:absolute;inset:auto 0 0;padding:0 7cqi 15cqi;visibility:hidden}.f-yazi.acik{visibility:visible}.f-yazi[data-yer=orta]{bottom:auto;top:50%;transform:translateY(-50%);padding-bottom:0;text-align:center}
-.f-yazi p{font:var(--film,800 13cqi/1 Manrope);letter-spacing:var(--film-ara,-.03em);text-wrap:balance;text-shadow:0 2px 30px #0008}
+.f-yazi p{font:var(--film,800 13cqi/1 Manrope);letter-spacing:var(--film-ara,-.03em);text-wrap:balance;text-shadow:0 1px 3px #0006,0 2px 30px #000a}
 .f-yazi .kel>span{animation:none}.f-yazi.acik .kel>span{animation:kelime .7s var(--egri) both;animation-delay:calc(var(--i)*80ms)}
 .f-yazi small{display:block;font:500 4.8cqi/1.4 var(--govde);margin-top:5cqi;animation:none}.f-yazi.acik small,.f-yazi.acik b{animation:alttan .7s .45s var(--egri) both}
 .f-yazi b{display:inline-block;margin-top:6cqi;padding:3.4cqi 6cqi;border-radius:var(--dugme-kose,99px);background:var(--vurgu);color:var(--vurgu-yazi,#fff);font:700 4.8cqi var(--govde)}
@@ -145,3 +145,5 @@ button:disabled{cursor:not-allowed;opacity:.42}
 @media(max-width:900px){.film{display:block;padding:calc(var(--cubuk) + 18px) 18px 110px}.f-sahne{height:auto;width:min(100%,370px);min-height:0}.f-sahne[data-oran]{height:auto}.f-sag{margin-top:38px}.f-seritler{grid-template-columns:repeat(3,1fr)}}
 /* Telefonda katmanın kendi düğmesini örtmesin */
 @media(max-width:900px){#katman .bildirim{top:14px;bottom:auto;left:14px;width:calc(100vw - 92px);transform:translateY(-24px)}#katman .bildirim.acik{transform:none}}
+
+.f-muzik{margin-top:26px;color:#9a9eaa;font-size:14px}.f-muzik a{text-decoration:underline;text-underline-offset:3px}

@@ -36,7 +36,7 @@ ORI.basla({
   site: () => `
     <header class="ay-ust"><nav>${go('ay-hizmet', L('Hizmetler', 'Services'))}${go('ay-ekip', L('Ekip', 'Team'))}</nav><a href="#ay-giris" data-go="ay-giris" class="ay-logo">Ayna</a>${btn('randevu', '', L('Randevu al', 'Book'), 'ay-cizgili')}</header>
     <main>
-    <section class="ay-giris" id="ay-giris">${loop('guzellik/savurma', 'dolu', true)}<h1 aria-label="${L('Kesim, renk ve bakım.', 'Cut, colour and care.')}"><span>${words(L('Kesim, renk', 'Cut, colour'))}</span><span><i>${words(L('ve bakım', 'and care'))}</i></span></h1>
+    <section class="ay-giris" id="ay-giris">${loop('guzellik/savurma', 'dolu', true)}<h1 aria-label="${L('Kesim ve renk.', 'Cut and colour.')}"><span>${words(L('Kesim', 'Cut'))}</span><span><i>${words(L('ve renk', '& colour'))}</i></span></h1>
       <div class="ay-girisalt"><p>${L('Nişantaşı, Moda ve Urla’da kuaför salonu. Randevunuzu buradan alın, sıra beklemeyin.', 'Hair salons in Nişantaşı, Moda and Urla. Book here and skip the wait.')}</p>${btn('randevu', '', L('Randevu al', 'Book an appointment'), 'ay-dugme')}</div></section>
 
     <section class="kap ay-soz"><p data-gel>${L('Ne istediğinizden emin değilseniz hiç sorun değil. İşleme başlamadan önce saçınıza birlikte bakıyor, <em>süreyi ve fiyatı baştan söylüyoruz.</em>', 'Not sure what you want? That’s fine. We look at your hair together before we start and <em>tell you the time and price up front.</em>')}</p></section>
@@ -47,7 +47,7 @@ ORI.basla({
     <section class="ay-galeri" aria-label="${L('Son işler', 'Recent work')}"><div class="ay-g1"><div data-gel="perde">${img('guzellik/kizil', L('Kızıl saçlı bir kadın saçını tarıyor', 'A woman with red hair combing it'))}</div></div><div class="ay-g2"><div data-kay=".08">${img('guzellik/bukle', L('Dalgalı kahverengi saç', 'Wavy brown hair'))}</div></div><div class="ay-g3"><div data-gel="perde">${loop('guzellik/kesim')}</div></div><div class="ay-g4"><div data-kay="-.06">${img('guzellik/dalga', L('Uzun, doğal dalgalı saç', 'Long, natural waves'))}</div></div>
       <p data-gel>${L('Son çalışmalarımızdan <em>birkaçı.</em>', 'Some of our <em>recent work.</em>')}</p></section>
 
-    <section class="kap ay-ekip" id="ay-ekip"><h2 data-gel>${L('Uzmanlarımız', 'Our stylists')}</h2><ul>${UZMAN.map((u, i) => `<li data-gel style="--i:${i}"><figure>${img(u.foto, u.ad)}</figure><h3>${u.ad}</h3><p>${L(u.trD, u.enD)}</p>${btn('uzmanla', u.id, L(`${u.ad}’den randevu al`, `Book with ${u.ad}`), 'ay-alti')}</li>`).join('')}</ul></section>
+    <section class="kap ay-ekip" id="ay-ekip"><h2 data-gel>${L('Uzmanlarımız', 'Our stylists')}</h2><ul>${UZMAN.map((u, i) => `<li data-gel style="--i:${i}"><figure>${img(u.foto, u.ad)}</figure><h3>${u.ad}</h3><p>${L(u.trD, u.enD)}</p>${btn('uzmanla', u.id, L(`${u.ad} ile randevu al`, `Book with ${u.ad}`), 'ay-alti')}</li>`).join('')}</ul></section>
 
     <section class="ay-isik">${loop('guzellik/isik', 'dolu')}<div><h2 data-gel>${L('Rengi beğenmezseniz düzeltiyoruz.', 'If you’re not happy with the colour, we’ll fix it.')}</h2><p data-gel>${L('İlk 7 gün içinde bize uğramanız yeterli. Düzeltme için ücret almıyoruz.', 'Just come by within 7 days. There’s no charge for the correction.')}</p></div></section>
 
@@ -103,6 +103,7 @@ ORI.basla({
   },
   film: {
     title: ['Ayna online randevu reklamı', 'Ayna online booking ad'], text: ['Salonların çevresinde oturan, yeni kuaför arayanlara gösterilir. Son ekrandan randevu sayfasına geçilir.', 'Shown to people near the salons who are looking for a new hairdresser. The last screen leads to the booking page.'],
+    muzik: 'Beauty Flow',
     ses: ['Saçınızı değiştirmek mi istiyorsunuz? Gelin, önce konuşalım. Size en çok yakışanı birlikte seçelim. Kesim, renk, bakım. Ayna’dan randevunuzu internetten alın, sıra beklemeyin.', 'Thinking of changing your hair? Come in and let’s talk first. We’ll find what suits you best, together. Cut, colour and care. Book your appointment at Ayna online, and skip the wait.'],
     post: ['Bu ayın randevuları açıldı ✂️ Nişantaşı, Moda ve Urla için profildeki linkten saatinizi seçebilirsiniz. #aynasalon', 'This month’s appointments are open ✂️ Pick your time for Nişantaşı, Moda or Urla from the link in bio. #aynasalon'],
     scenes: [{ text: ['Saçınızı değiştirmek mi istiyorsunuz?', 'Thinking of changing your hair?'], shot: ['Salonda hazırlık', 'Getting ready'] }, { text: ['Size yakışan kesim', 'A cut that suits you'], shot: ['Saç kesimi', 'Haircut'] }, { text: ['Yıkama ve fön dahil', 'Wash and blow-dry included'], shot: ['Fön', 'Blow-dry'] }, { text: ['Kesim, renk ve bakım', 'Cut, colour and care'], shot: ['Uçlara şekil', 'Styling the ends'] }, { text: ['Fiyatı baştan bilirsiniz', 'You know the price up front'], shot: ['Sonuç', 'The result'] }, { text: ['Randevunuzu internetten alın', 'Book your appointment online'], small: ['Nişantaşı, Moda, Urla', 'Nişantaşı, Moda, Urla'], cta: ['Randevu al', 'Book now'], shot: ['Randevu ekranı', 'Booking screen'] }]
