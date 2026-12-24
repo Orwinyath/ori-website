@@ -59,7 +59,7 @@ ORI_DIL.ekle('ru', 'ortak', {
   '{} view': 'Вид: {1}',
   'I want this for my business': 'Хочу такое для своего бизнеса',
   'I want this': 'Хочу такое',
-  '{} is a sample brand made by ori. Names, prices, reviews and figures are fictional; the people in the photos are models.': '{1} — пример бренда, придуманный в ori. Имена, цены, отзывы и цифры вымышлены, на фотографиях модели.',
+  '{} is a sample brand made by ori. Names, prices, reviews and figures are fictional; the people in the photos are models.': 'Бренд {1} придуман в ori для примера. Имена, цены, отзывы и цифры вымышлены, на фотографиях модели.',
   'A different kind of business?': 'У вас другой бизнес?',
   'Other industries': 'Другие отрасли',
   'Control panel sections': 'Разделы панели',
