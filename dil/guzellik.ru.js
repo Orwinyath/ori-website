@@ -97,7 +97,7 @@ ORI_DIL.ekle('ru', 'guzellik', {
   'I’m getting married in June. Do you do bridal hair?': 'В июне у меня свадьба. Делаете свадебные причёски?',
   'Got the photo. It’ll be around €110. Shall I book you in?': 'Фото получили. Выйдет около 110 €. Записать вас?',
   'We have 16:00 free today. Does that work?': 'Сегодня свободно в 16:00. Подойдёт?',
-  'Have you ever used henna?': 'Хной когда-нибудь красились?',
+  'Have you ever used henna?': 'Хной когда-\u2060нибудь красились?',
   'Book a consultation': 'Записать на консультацию',
   'Added to the calendar': 'Добавлено в календарь',
   'Added to Defne’s calendar: {} {}': 'В календарь Дефне добавлено: {1} {2}',
