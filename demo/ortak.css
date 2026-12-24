@@ -46,7 +46,7 @@ button:disabled{cursor:not-allowed;opacity:.42}
 
 /* ---------- Hareket ---------- */
 [data-gel]{opacity:0;translate:0 34px;transition:opacity .9s var(--egri),translate .9s var(--egri);transition-delay:calc(var(--i,0)*90ms)}
-[data-gel=perde]{opacity:1;translate:none}[data-gel=perde]>*{clip-path:inset(0 0 100% 0);scale:1.08;transition:clip-path 1.2s var(--egri),scale 1.6s var(--egri)}[data-gel=perde].gorundu>*{clip-path:inset(0);scale:1}
+[data-gel=perde]{opacity:1;translate:none}[data-gel=perde]>*{clip-path:inset(0 0 100% 0);scale:1.05;transition:clip-path 1.2s var(--egri),scale 1.6s var(--egri)}[data-gel=perde].gorundu>*{clip-path:inset(0);scale:1}
 [data-gel=yan]{translate:calc(-40px*var(--yon)) 0}
 [data-gel].gorundu{opacity:1;translate:none}
 .kel{display:inline-block;overflow:hidden;vertical-align:top;padding-block:.3em .24em;margin-block:-.3em -.24em}
