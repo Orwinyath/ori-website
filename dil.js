@@ -109,10 +109,6 @@ const ORI_DIL = (() => {
     Promise.race([yukle(kod), new Promise(tamam => setTimeout(tamam, 6000))]).then(() => { html.classList.remove('dil-bekle'); is(); });
   }
 
-  // Vitrindeki ekran görüntüleri (gorseller/<demo>/vitrin-…-<dil>.webp): burada yazmayan demo İngilizcesiyle görünür
-  const VITRIN = { ru: ['restoran', 'oto', 'guzellik', 'klinik', 'spor', 'kurs', 'perakende', 'emlak', 'turizm', 'dugun', 'kimya'], ar: ['restoran', 'oto', 'guzellik', 'klinik', 'spor', 'kurs', 'perakende', 'emlak', 'turizm', 'dugun', 'kimya'] };
-  const vitrin = demo => (VITRIN[kod]?.includes(demo) === false ? 'en' : kod);
-
   // ---------- Dil menüsü ----------
   const menu = () => `<details class="dil-sec"><summary aria-label="Dil, Language, Язык, اللغة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.8 12h16.4M12 3.5c2.4 2.5 3.4 5.3 3.4 8.5s-1 6-3.4 8.5c-2.4-2.5-3.4-5.3-3.4-8.5s1-6 3.4-8.5z"/></svg><span>${kod.toUpperCase()}</span></summary>
     <ul>${Object.entries(DILLER).map(([k, [isim]]) => `<li><button type="button" data-lang="${k}" lang="${k}" aria-pressed="${k === kod}">${isim}</button></li>`).join('')}</ul></details>`;
@@ -120,5 +116,5 @@ const ORI_DIL = (() => {
   document.addEventListener('click', e => { const m = acik(); if (m && !m.contains(e.target)) m.open = false; });
   document.addEventListener('keydown', e => { const m = acik(); if (m && e.key === 'Escape') { m.open = false; m.querySelector('summary').focus(); } });
 
-  return { L, ad, ekle, sec, hazirsa, menu, vitrin, eksik, diller: DILLER, get kod() { return kod; }, get yerel() { return DILLER[kod][1]; }, get sagdan() { return kod === 'ar'; } };
+  return { L, ad, ekle, sec, hazirsa, menu, eksik, diller: DILLER, get kod() { return kod; }, get yerel() { return DILLER[kod][1]; }, get sagdan() { return kod === 'ar'; } };
 })();

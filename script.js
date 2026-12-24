@@ -139,7 +139,7 @@ function ciz() {
   phNodes.forEach(n => { n.placeholder = L(n.dataset.trPh, EN[n.dataset.i18nPh]); });
   ariaNodes.forEach(n => { n.setAttribute('aria-label', L(n.dataset.trAria, EN[n.dataset.i18nAria])); });
   // Demolardan ekran görüntüleri: gorseller/oto/vitrin-panel-tr.webp
-  document.querySelectorAll('img[data-shot]').forEach(n => { n.src = n.src.replace(/([a-z]+)\/(vitrin-[a-z-]+)-[a-z]{2}\.webp$/, (_, demo, ad) => `${demo}/${ad}-${ORI_DIL.vitrin(demo)}.webp`); });
+  document.querySelectorAll('img[data-shot]').forEach(n => { n.src = n.src.replace(/-[a-z]{2}\.webp$/, `-${ORI_DIL.kod}.webp`); });
 
   document.title = L(TR_META.title, EN['meta.title']);
   metaDesc.content = L(TR_META.description, EN['meta.description']);

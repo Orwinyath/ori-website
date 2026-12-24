@@ -44,7 +44,7 @@ const oriMenu = (() => {
 
   function ciz() {
     ust.querySelector('.lang-switch').innerHTML = ORI_DIL.menu();
-    const demolar = SEKTOR.map(([id, marka, tr, en]) => `<li><a href="demo/${id}.html"><img src="gorseller/${id}/vitrin-site-${ORI_DIL.vitrin(id)}.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"><span>${L(tr, en)}<small>${marka}</small></span></a></li>`).join('');
+    const demolar = SEKTOR.map(([id, marka, tr, en]) => `<li><a href="demo/${id}.html"><img src="gorseller/${id}/vitrin-site-${ORI_DIL.kod}.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"><span>${L(tr, en)}<small>${marka}</small></span></a></li>`).join('');
     nav.innerHTML = `
       <a href="${ev('cozumler')}" data-bolum="cozumler">${L('Hizmetler', 'Services')}</a>
       <div class="nav-demo"><a href="demolar.html"${anaSayfa ? '' : ' aria-current="page"'}>${L('Demolar', 'Demos')}</a><button type="button" class="nav-ok" aria-expanded="false" aria-controls="navDemolar" aria-label="${L('Sektörleri göster', 'Show industries')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
