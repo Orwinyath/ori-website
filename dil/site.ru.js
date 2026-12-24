@@ -118,7 +118,7 @@ ORI_DIL.ekle('ru', 'site', {
   'Chemicals and raw materials': 'Химия и сырьё',
   'Customers work out how many bags a batch needs and send you the list. You price it from the panel, and it comes off the stock once they confirm. No lorry leaves with papers missing.': 'Покупатель прямо на сайте считает, сколько мешков нужно на партию, и отправляет вам список. Цену вы пишете в панели, после подтверждения товар списывается со склада. Без полного комплекта документов машина не уедет.',
   'Manufacturers': 'Производители',
-  'Households buy single bars, shops order by the case. The screen shows which batch is still curing and which is ready to sell.': 'Домой покупают поштучно, в магазин заказывают коробками. На экране видно, какая партия ещё сохнет, а какая готова к продаже.',
+  'Households order single bars and shops order by the case. Anyone who wants their own brand sees the name on the soap first. Your screen shows when each batch will be ready to sell.': 'Домой берут по куску, магазины заказывают коробками. Кто хочет свою марку, сразу видит её название на мыле. На вашем экране видно, когда какая партия пойдёт в продажу.',
   'Drivers see the price and book. If something else comes up you send a photo, and the mechanic doesn’t start until they approve it.': 'Хозяин машины видит цену и записывается. Если нашлось что-\u2060то ещё, вы отправляете фото, и мастер не начинает, пока клиент не согласится с телефона.',
   'Fitness and Pilates studios': 'Студии фитнеса и пилатеса',
   'Members choose a class and their spot in the room. You see who turned up and whose pack is about to run out.': 'Клиент выбирает занятие и место в зале. Вы видите, кто пришёл и у кого заканчивается абонемент.',

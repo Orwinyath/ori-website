@@ -1,14 +1,16 @@
 # ori — Startup Website
 
-ori için hazırlanmış, Türkçe, responsive ve GitHub Pages uyumlu statik startup web sitesi.
+ori için hazırlanmış, dört dilli (Türkçe, İngilizce, Rusça, Arapça), responsive ve GitHub Pages uyumlu statik startup web sitesi.
 
 ## Dosyalar
 
 - `index.html` — sayfa yapısı ve içerik
 - `styles.css` — koyu/premium tasarım ve responsive düzen
-- `script.js` — mobil menü, dil seçimi ve e-posta ile iletişim formu
+- `script.js` — ana sayfanın metinleri ve e-posta ile iletişim formu
+- `menu.js` — üst menü ve sektör listesi
+- `dil.js`, `dil.css`, `dil/` — dil seçimi, sağdan sola düzen, Rusça ve Arapça sözlükler
 - `demolar.html`, `demolar.css`, `demolar.js`: on iki sektör demosunun vitrini
-- `demo/`: her sektörün kendi sayfası (`restoran`, `guzellik`, `perakende`, `klinik`, `emlak`, `turizm`, `kimya`, `uretim`); ortak altyapı `ortak.js` ve `ortak.css` içinde. Bu dosyalar değişince HTML içindeki `?v=` numarasını artırın
+- `demo/`: her sektörün kendi sayfası (`restoran`, `guzellik`, `perakende`, `klinik`, `emlak`, `turizm`, `kimya`, `uretim`, `oto`, `spor`, `dugun`, `kurs`); ortak altyapı `ortak.js` ve `ortak.css` içinde. Bu dosyalar değişince HTML içindeki `?v=` numarasını artırın
 - `gorseller/` — demolardaki fotoğraf, video ve sesler; kaynaklar ve lisans `gorseller/KAYNAKLAR.md` içinde
 
 ## GitHub Pages üzerinde yayınlama
@@ -28,8 +30,21 @@ ori için hazırlanmış, Türkçe, responsive ve GitHub Pages uyumlu statik sta
 
 Google Fonts bağlantısı internet bağlantısı gerektirir; fontlar yüklenemezse sistem fontları kullanılır.
 
-## Dil desteği (TR / EN)
+## Dil desteği (TR / EN / RU / AR)
 
-Site Türkçe ve İngilizce çalışır. Türkçe metinler `index.html` içinde, İngilizce karşılıklar `script.js` içindeki `EN` sözlüğündedir.
+Türkçe ve İngilizce sayfaların kendi kodunda yan yana durur:
 
-Dil seçimi sırası: bağlantıdaki `?lang=en` / `?lang=tr` → ziyaretçinin menüden daha önce yaptığı seçim → Türkiye saat dilimi veya Türkçe tarayıcı dili ise Türkçe, diğer herkese İngilizce. Sağ üstteki TR / EN menüsüyle her zaman değiştirilebilir.
+- Ana sayfada Türkçesi `index.html` içinde, İngilizcesi `script.js` içindeki `EN` sözlüğünde
+- Demo listesinde ve demolarda aynı satırda: `L('Sepete ekle', 'Add to basket')`
+
+Rusça ve Arapça `dil/` klasöründedir: `dil/site.ru.js` ana sayfa ile demo listesinin, `dil/ortak.ru.js` bütün demolarda ortak metinlerin, `dil/oto.ru.js` gibi dosyalar tek bir demonun Rusçasıdır (`.ar.js` olanlar Arapçası). Her sözlükte İngilizce cümlenin karşısında çevirisi yazar.
+
+Bir metni değiştirirken ya da yenisini eklerken:
+
+1. Türkçesini ve İngilizcesini sayfanın kodunda yazın.
+2. İngilizce cümleyi `dil/` içindeki Rusça ve Arapça sözlüğe ekleyip çevirisini yazın. İngilizcesi değişen cümlenin sözlükteki anahtarı da değişmelidir, yoksa o dillerde İngilizce görünür.
+3. Çevrilmeyi bekleyen cümleleri görmek için sayfayı `?lang=ru` ile açıp tarayıcı konsoluna `ORI_DIL.eksik` yazın.
+
+Cümlenin değişen parçaları ve çoğul biçimler için kurallar `dil.js` içinde, "Sözlükler" başlığında.
+
+Dil seçimi sırası: bağlantıdaki `?lang=tr|en|ru|ar` → ziyaretçinin menüden daha önce yaptığı seçim → tarayıcısı Rusça ya da Arapça olana o dil → Türkiye saat dilimi veya Türkçe tarayıcı dili ise Türkçe, diğer herkese İngilizce. Sağ üstteki dil menüsüyle her zaman değiştirilebilir. Arapçada sayfa sağdan sola döner.

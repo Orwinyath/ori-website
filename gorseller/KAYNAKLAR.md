@@ -4,6 +4,14 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 
 | Dosya | Kaynak | Çeken |
 |---|---|---|
+| `uretim/sami.webp` | [Fotoğraf 16803755](https://www.pexels.com/photo/16803755/) | sayfasında |
+| `uretim/taner.webp` | [Fotoğraf 40753330](https://www.pexels.com/photo/40753330/) | sayfasında |
+| `uretim/aktar.webp` | [Fotoğraf 34674788](https://www.pexels.com/photo/34674788/) | sayfasında |
+| `uretim/kazan.webp` | [Fotoğraf 12098786](https://www.pexels.com/photo/12098786/) | sayfasında |
+| `uretim/ev.webp` | [Fotoğraf 40535270](https://www.pexels.com/photo/40535270/) | sayfasında |
+| `uretim/zeytinlik.webp` | [Fotoğraf 38928225](https://www.pexels.com/photo/38928225/) | sayfasında |
+| `uretim/nurhan.webp` | [Fotoğraf 6169031](https://www.pexels.com/photo/6169031/) | sayfasında |
+| `uretim/oda-*.webp`, `oda-tel-*.webp`, `kule.webp`, `tas-*.webp`, `kalip-*.webp`, `ust-*.webp`, `koli.webp` | ori'nin kendi üç boyutlu çizimleri (Blender). Döşemenin dokusu [Fotoğraf 172291](https://www.pexels.com/photo/172291/), pencereden görünen manzara [Fotoğraf 18615986](https://www.pexels.com/photo/18615986/) | ori |
 | `turizm/melike.webp` | [Fotoğraf 8158003](https://www.pexels.com/photo/8158003/) | sayfasında |
 | `turizm/depo.webp` | [Fotoğraf 39486247](https://www.pexels.com/photo/39486247/) | sayfasında |
 | `turizm/dede.webp` | [Fotoğraf 30705943](https://www.pexels.com/photo/30705943/) | sayfasında |
@@ -194,26 +202,10 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `kimya/karton.webp` | [Fotoğraf 479450](https://www.pexels.com/photo/479450/) | sayfasında |
 | `kimya/cuval.webp` | [Fotoğraf 18358732](https://www.pexels.com/photo/18358732/) | sayfasında |
 | `kimya/varil-tek.webp` | [Fotoğraf 20379378](https://www.pexels.com/photo/20379378/) | sayfasında |
-| `uretim/zeytin.webp` | [Fotoğraf 6690197](https://www.pexels.com/photo/6690197/) | sayfasında |
-| `uretim/defne.webp` | [Fotoğraf 7032143](https://www.pexels.com/photo/7032143/) | sayfasında |
-| `uretim/lavanta.webp` | [Fotoğraf 3940337](https://www.pexels.com/photo/3940337/) | sayfasında |
-| `uretim/gul.webp` | [Fotoğraf 7055165](https://www.pexels.com/photo/7055165/) | sayfasında |
-| `uretim/komur.webp` | [Fotoğraf 6621471](https://www.pexels.com/photo/6621471/) | sayfasında |
-| `uretim/keci.webp` | [Fotoğraf 7814773](https://www.pexels.com/photo/7814773/) | sayfasında |
-| `uretim/sivi.webp` | [Fotoğraf 7796467](https://www.pexels.com/photo/7796467/) | sayfasında |
-| `uretim/kutu.webp` | [Fotoğraf 10155373](https://www.pexels.com/photo/10155373/) | sayfasında |
-| `uretim/set.webp` | [Fotoğraf 7500291](https://www.pexels.com/photo/7500291/) | sayfasında |
-| `uretim/dizi.webp` | [Fotoğraf 7173554](https://www.pexels.com/photo/7173554/) | sayfasında |
-| `uretim/paket.webp` | [Fotoğraf 8014392](https://www.pexels.com/photo/8014392/) | sayfasında |
-| `uretim/kesim.webp` | [Fotoğraf 3735152](https://www.pexels.com/photo/3735152/) | sayfasında |
-| `uretim/tepsi.webp` | [Fotoğraf 9475427](https://www.pexels.com/photo/9475427/) | sayfasında |
 | `kimya/numune.mp4`, `kimya/numune-ilk.webp` | [Video 8490213](https://www.pexels.com/video/8490213/) | sayfasında |
-| `uretim/kalip.mp4`, `uretim/kalip-ilk.webp` | [Video 6693710](https://www.pexels.com/video/6693710/) | sayfasında |
-| `uretim/yag.mp4`, `uretim/yag-ilk.webp` | [Video 25745549](https://www.pexels.com/video/25745549/) | sayfasında |
 | `uretim/kopuk.mp4`, `uretim/kopuk-ilk.webp` | [Video 7815793](https://www.pexels.com/video/7815793/) | sayfasında |
-| `uretim/el.mp4`, `uretim/el-ilk.webp` | [Video 5420470](https://www.pexels.com/video/5420470/) | sayfasında |
 | `kimya/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 30282132](https://www.pexels.com/video/30282132/), [Video 31751344](https://www.pexels.com/video/31751344/), [Video 10598760](https://www.pexels.com/video/10598760/), [Video 8490213](https://www.pexels.com/video/8490213/), [Video 16971219](https://www.pexels.com/video/16971219/), `kimya/varil.webp` | sayfalarında |
-| `uretim/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 25745549](https://www.pexels.com/video/25745549/), [Video 5420470](https://www.pexels.com/video/5420470/), [Video 7815793](https://www.pexels.com/video/7815793/), [Video 7250832](https://www.pexels.com/video/7250832/), [Video 7815843](https://www.pexels.com/video/7815843/), `uretim/set.webp` | sayfalarında |
+| `uretim/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 25745549](https://www.pexels.com/video/25745549/), [Video 7815793](https://www.pexels.com/video/7815793/), [Fotoğraf 12098786](https://www.pexels.com/photo/12098786/), ori'nin üç boyutlu çizimleri | sayfasında, ori |
 | `oto/usta.webp` | [Fotoğraf 6870324](https://www.pexels.com/photo/6870324/) | sayfasında |
 | `oto/kapak.webp` | [Fotoğraf 6870303](https://www.pexels.com/photo/6870303/) | sayfasında |
 | `oto/is-bakim.webp` | [Fotoğraf 6870297](https://www.pexels.com/photo/6870297/) | sayfasında |

@@ -17,7 +17,7 @@
 .vt-emlak{--zemin:linear-gradient(120deg,#ffe25e,#f3bd0a)}
 .vt-turizm{--zemin:linear-gradient(120deg,#5f9fb0,#123f52)}
 .vt-kimya{--zemin:linear-gradient(120deg,#23415a,#0e1b26)}
-.vt-uretim{--zemin:linear-gradient(120deg,#dbe6ab,#8fae5a)}
+.vt-uretim{--zemin:linear-gradient(120deg,#e2e4bb,#a2aa66)}
 
 .vt-sahne a{position:absolute;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .vt-sahne img,.vt-sahne video{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 30px 70px #0006}

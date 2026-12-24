@@ -15,7 +15,7 @@ const SEKTORLER = [
   { id: 'kimya', marka: 'Pervane Kimya', ad: ['Kimya ve hammadde', 'Chemicals and raw materials'],
     metin: ['Müşteri bir partiye kaç çuval gideceğini sitede hesaplayıp listesini yolluyor. Fiyatını panelden yazıyorsunuz, onaylanınca stoktan düşüyor. Kâğıdı eksik araç yola çıkmıyor.', 'Customers work out how many bags a batch needs and send you the list. You price it from the panel, and it comes off the stock once they confirm. No lorry leaves with papers missing.'] },
   { id: 'uretim', marka: 'Tellak', ad: ['Üretici firma', 'Manufacturers'],
-    metin: ['Evine alan tek tek, dükkânında satan koliyle sipariş veriyor. Hangi partinin hâlâ kuruduğunu, hangisinin satışa hazır olduğunu ekrandan görüyorsunuz.', 'Households buy single bars, shops order by the case. The screen shows which batch is still curing and which is ready to sell.'] },
+    metin: ['Evine alan tek kalıp, dükkânına alan koliyle sipariş veriyor. Kendi markasını isteyen, adını sabunun üstünde görüyor. Hangi partinin ne zaman satışa çıkacağı sizin ekranınızda.', 'Households order single bars and shops order by the case. Anyone who wants their own brand sees the name on the soap first. Your screen shows when each batch will be ready to sell.'] },
   { id: 'oto', marka: 'Rölanti', ad: ['Oto servis', 'Car service'],
     metin: ['Araç sahibi fiyatı görüp randevu alıyor. Başka bir iş çıkarsa fotoğrafını gönderiyorsunuz, müşteri telefondan onaylamadan usta başlamıyor.', 'Drivers see the price and book. If something else comes up you send a photo, and the mechanic doesn’t start until they approve it.'] },
   { id: 'spor', marka: 'Esne', ad: ['Spor ve pilates stüdyosu', 'Fitness and Pilates studios'],
