@@ -233,7 +233,7 @@ ORI_DIL.ekle('ar', 'kimya', {
   'Drives the Marmara run. Rings before setting off, and brings the lorry with a tail lift if you have no forklift.': 'لمنطقة مرمرة. اتصال قبل الانطلاق، وشاحنة برافعة خلفية إذا لم تكن لديك رافعة شوكية.',
   'Kenan, arms folded, beside a blue lorry': 'كنان بذراعين معقودتين بجانب شاحنة زرقاء',
   'Two warehouse workers taking a break in front of the loading door': 'عاملان من المستودع في استراحة أمام باب التحميل',
-  'no loading.<br>Zafer and Tuncay<br>are at lunch': 'لا تحميل.<br>زافر وتونجاي<br>في الغداء',
+  'no loading. <br>Zafer and Tuncay <br>are at lunch': 'لا تحميل. <br>زافر وتونجاي <br>في الغداء',
   'If you’re collecting it yourself': 'إذا كنت ستستلم بنفسك',
   'Ring first': 'اتصل أولًا',
   'We’ll have it down from the racks. Turn up without ringing and you’ll be drinking tea for half an hour.': 'ننزل البضاعة من الرفوف قبل وصولك. وإذا جئت بلا اتصال فستشرب الشاي معنا نصف ساعة.',
