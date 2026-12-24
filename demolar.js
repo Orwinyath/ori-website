@@ -13,7 +13,7 @@ const SEKTORLER = [
   { id: 'turizm', marka: 'Koyak', ad: ['Otel', 'Hotels'],
     metin: ['Misafir tarihini seçince yalnız boş odaların anahtarı duvarda kalıyor. Odayı sizden ayırtıyor, komisyon ödemiyorsunuz.', 'When guests pick their dates, only the keys of the free rooms stay on the wall. They book with you, so there’s no commission.'] },
   { id: 'kimya', marka: 'Pervane Kimya', ad: ['Kimya ve hammadde', 'Chemicals and raw materials'],
-    metin: ['Fabrikanın satın almacısı ürünü seçip fiyat istiyor, siz aynı gün teklif gönderiyorsunuz. Lot, son kullanma tarihi ve sevkiyat da aynı ekranda.', 'A factory buyer picks the products and asks for a price, and you quote the same day. Lots, expiry dates and deliveries are on the same screen.'] },
+    metin: ['Müşteri bir partiye kaç çuval gideceğini sitede hesaplayıp listesini yolluyor. Fiyatını panelden yazıyorsunuz, onaylanınca stoktan düşüyor. Kâğıdı eksik araç yola çıkmıyor.', 'Customers work out how many bags a batch needs and send you the list. You price it from the panel, and it comes off the stock once they confirm. No lorry leaves with papers missing.'] },
   { id: 'uretim', marka: 'Tellak', ad: ['Üretici firma', 'Manufacturers'],
     metin: ['Evine alan tek tek, dükkânında satan koliyle sipariş veriyor. Hangi partinin hâlâ kuruduğunu, hangisinin satışa hazır olduğunu ekrandan görüyorsunuz.', 'Households buy single bars, shops order by the case. The screen shows which batch is still curing and which is ready to sell.'] },
   { id: 'oto', marka: 'Rölanti', ad: ['Oto servis', 'Car service'],

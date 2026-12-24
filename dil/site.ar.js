@@ -116,7 +116,7 @@ ORI_DIL.ekle('ar', 'site', {
   'Hotels': 'الفنادق',
   'When guests pick their dates, only the keys of the free rooms stay on the wall. They book with you, so there’s no commission.': 'حين يختار الضيف تاريخه، لا يبقى على الجدار إلا مفاتيح الغرف الفارغة. يحجز عندك مباشرة، فلا تدفع عمولة لأحد.',
   'Chemicals and raw materials': 'المواد الكيميائية والخام',
-  'A factory buyer picks the products and asks for a price, and you quote the same day. Lots, expiry dates and deliveries are on the same screen.': 'يختار مسؤول المشتريات في المصنع المنتجات ويطلب السعر، فترسل له العرض في اليوم نفسه. والدفعات وتواريخ الصلاحية والتوصيل في الشاشة نفسها.',
+  'Customers work out how many bags a batch needs and send you the list. You price it from the panel, and it comes off the stock once they confirm. No lorry leaves with papers missing.': 'يحسب الزبون على الموقع كم كيساً تحتاج الدفعة ثم يرسل لك قائمته. تكتب السعر من لوحة التحكم، وبعد أن يؤكد الطلب ينقص المخزون تلقائياً. ولا تخرج شاحنة أوراقها ناقصة.',
   'Manufacturers': 'المصنّعون',
   'Households buy single bars, shops order by the case. The screen shows which batch is still curing and which is ready to sell.': 'من يشتري لبيته يطلب بالقطعة، ومن يبيع في محله يطلب بالكرتونة. وترى على الشاشة أي دفعة ما زالت تجف وأي دفعة جاهزة للبيع.',
   'Drivers see the price and book. If something else comes up you send a photo, and the mechanic doesn’t start until they approve it.': 'يرى صاحب السيارة السعر ويحجز. وإن ظهر عمل إضافي أرسلت له صورته، ولا يبدأ الميكانيكي قبل أن يوافق من هاتفه.',

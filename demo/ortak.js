@@ -331,11 +331,11 @@ const ORI = (() => {
     tell();
   }
 
-  function toast(text, toPanel) {
+  function toast(text, toPanel, simge = 'onay') {
     const box = $('#bildirim');
     // Açık bir katman üst düzlemde durur; bildirim onun içinde görünmeli
     ($('#katman').open ? $('#katman') : $('#app')).append(box);
-    box.innerHTML = `<p>${icon('onay')}<span>${text}</span>${toPanel ? `<a href="#panel" data-view="panel">${L('Panelde gör', 'Open the panel')}</a>` : ''}</p>`;
+    box.innerHTML = `<p>${icon(simge)}<span>${text}</span>${toPanel ? `<a href="#panel" data-view="panel">${L('Panelde gör', 'Open the panel')}</a>` : ''}</p>`;
     box.classList.add('acik');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => box.classList.remove('acik'), toPanel ? 7000 : 3200);
@@ -624,7 +624,7 @@ const ORI = (() => {
       const result = (cfg.act[name] || ortakIs[name])(s, arg, node);
       // panel: true ilk sekmeyi, sekme adı o sekmeyi açar
       if (result?.panel) s.fresh = s.tab = result.panel === true ? cfg.panel.tabs[0][0] : result.panel;
-      if (result?.toast) { refresh(); toast(result.toast, result.panel); }
+      if (result?.toast) { refresh(); toast(result.toast, result.panel, result.simge); }
     }
     refresh();
     if (name === 'panelTab' && innerWidth < 900) scrollTo({ top: 0, behavior: 'instant' });

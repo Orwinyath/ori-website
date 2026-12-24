@@ -155,7 +155,7 @@ html:lang(ar) .f-yazi p{line-height:1.3}.f-yazi .kel>span{animation:none}.f-yazi
 .m-katman nav{display:grid;margin:22px 0 28px;border-top:1px solid var(--cizgi)}
 .m-katman nav>*{display:block;width:100%;padding:17px 0;border-bottom:1px solid var(--cizgi);text-align:start;font-size:20px;font-weight:600;line-height:1.3}
 .m-katman nav~:is(a,button){display:flex;width:100%;justify-content:center;text-align:center}
-.m-not{margin-top:20px;text-align:center;font-size:16px}
+.m-not{margin-top:20px;text-align:center;font-size:16px}.m-not a{display:inline-flex;align-items:center;gap:8px}
 @media(max-width:900px){.m-nav{display:none!important}.m-dugme{display:grid}}
 
 /* Diğer sektörler */

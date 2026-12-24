@@ -116,7 +116,7 @@ ORI_DIL.ekle('ru', 'site', {
   'Hotels': 'Отели',
   'When guests pick their dates, only the keys of the free rooms stay on the wall. They book with you, so there’s no commission.': 'Гость выбирает даты, и на стене остаются ключи только от свободных номеров. Он бронирует у вас, и комиссию вы не платите.',
   'Chemicals and raw materials': 'Химия и сырьё',
-  'A factory buyer picks the products and asks for a price, and you quote the same day. Lots, expiry dates and deliveries are on the same screen.': 'Закупщик с завода выбирает товар и запрашивает цену, вы отправляете предложение в тот же день. Партии, сроки годности и доставка на том же экране.',
+  'Customers work out how many bags a batch needs and send you the list. You price it from the panel, and it comes off the stock once they confirm. No lorry leaves with papers missing.': 'Покупатель прямо на сайте считает, сколько мешков нужно на партию, и отправляет вам список. Цену вы пишете в панели, после подтверждения товар списывается со склада. Без полного комплекта документов машина не уедет.',
   'Manufacturers': 'Производители',
   'Households buy single bars, shops order by the case. The screen shows which batch is still curing and which is ready to sell.': 'Домой покупают поштучно, в магазин заказывают коробками. На экране видно, какая партия ещё сохнет, а какая готова к продаже.',
   'Drivers see the price and book. If something else comes up you send a photo, and the mechanic doesn’t start until they approve it.': 'Хозяин машины видит цену и записывается. Если нашлось что-\u2060то ещё, вы отправляете фото, и мастер не начинает, пока клиент не согласится с телефона.',

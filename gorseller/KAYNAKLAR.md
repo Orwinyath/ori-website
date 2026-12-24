@@ -172,16 +172,28 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `klinik/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 6763242](https://www.pexels.com/video/6763242/), [Video 7803460](https://www.pexels.com/video/7803460/), [Video 7803489](https://www.pexels.com/video/7803489/), [Video 6630462](https://www.pexels.com/video/6630462/), [Video 4489274](https://www.pexels.com/video/4489274/), [Fotoğraf 3812740](https://www.pexels.com/photo/3812740/) | sayfalarında |
 | `emlak/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 41352477](https://www.pexels.com/video/41352477/), [Video 35308496](https://www.pexels.com/video/35308496/), [Video 34231477](https://www.pexels.com/video/34231477/), [Video 10135236](https://www.pexels.com/video/10135236/), [Video 10135156](https://www.pexels.com/video/10135156/) | sayfalarında |
 | `turizm/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 39180949](https://www.pexels.com/video/39180949/), [Video 27465974](https://www.pexels.com/video/27465974/), [Fotoğraf 15692775](https://www.pexels.com/photo/15692775/), [Video 12701412](https://www.pexels.com/video/12701412/), [Fotoğraf 8158003](https://www.pexels.com/photo/8158003/) | sayfalarında |
-| `kimya/varil.webp` | [Fotoğraf 2786527](https://www.pexels.com/photo/2786527/) | sayfasında |
-| `kimya/sitrik.webp` | [Fotoğraf 3693293](https://www.pexels.com/photo/3693293/) | sayfasında |
-| `kimya/kostik.webp` | [Fotoğraf 3693292](https://www.pexels.com/photo/3693292/) | sayfasında |
-| `kimya/benzoat.webp` | [Fotoğraf 3693297](https://www.pexels.com/photo/3693297/) | sayfasında |
-| `kimya/karbonat.webp` | [Fotoğraf 3693296](https://www.pexels.com/photo/3693296/) | sayfasında |
+| `kimya/sitrik.webp` | [Fotoğraf 7717461](https://www.pexels.com/photo/7717461/) | sayfasında |
+| `kimya/kostik.webp` | [Fotoğraf 7717461](https://www.pexels.com/photo/7717461/) | sayfasında |
+| `kimya/benzoat.webp` | [Fotoğraf 7717461](https://www.pexels.com/photo/7717461/) | sayfasında |
+| `kimya/karbonat.webp` | [Fotoğraf 8107991](https://www.pexels.com/photo/8107991/) | sayfasında |
 | `kimya/titan.webp` | [Fotoğraf 7110136](https://www.pexels.com/photo/7110136/) | sayfasında |
-| `kimya/kalsit.webp` | [Fotoğraf 5734741](https://www.pexels.com/photo/5734741/) | sayfasında |
+| `kimya/kalsit.webp` | [Fotoğraf 17236203](https://www.pexels.com/photo/17236203/) | sayfasında |
 | `kimya/gliserin.webp` | [Fotoğraf 6496467](https://www.pexels.com/photo/6496467/) | sayfasında |
-| `kimya/sles.webp` | [Fotoğraf 4465831](https://www.pexels.com/photo/4465831/) | sayfasında |
-| `kimya/hint.webp` | [Fotoğraf 3737651](https://www.pexels.com/photo/3737651/) | sayfasında |
+| `kimya/sles.webp` | [Fotoğraf 6496467](https://www.pexels.com/photo/6496467/) | sayfasında |
+| `kimya/hint.webp` | [Fotoğraf 4465831](https://www.pexels.com/photo/4465831/) | sayfasında |
+| Dokuz kimya ürününün konduğu cam kap | [Fotoğraf 10187642](https://www.pexels.com/photo/10187642/) | sayfasında |
+| `kimya/giris.webp` | [Fotoğraf 4487423](https://www.pexels.com/photo/4487423/) | sayfasında |
+| `kimya/hikmet.webp` | [Fotoğraf 40409553](https://www.pexels.com/photo/40409553/) | sayfasında |
+| `kimya/nesrin.webp` | [Fotoğraf 3783725](https://www.pexels.com/photo/3783725/) | sayfasında |
+| `kimya/volkan.webp` | [Fotoğraf 40895111](https://www.pexels.com/photo/40895111/) | sayfasında |
+| `kimya/kenan.webp` | [Fotoğraf 6720513](https://www.pexels.com/photo/6720513/) | sayfasında |
+| `kimya/riza.webp` | [Fotoğraf 4483940](https://www.pexels.com/photo/4483940/) | sayfasında |
+| `kimya/aysun.webp` | [Fotoğraf 4031690](https://www.pexels.com/photo/4031690/) | sayfasında |
+| `kimya/mola.webp` | [Fotoğraf 4483612](https://www.pexels.com/photo/4483612/) | sayfasında |
+| `kimya/ustten.webp` | [Fotoğraf 4481528](https://www.pexels.com/photo/4481528/) | sayfasında |
+| `kimya/karton.webp` | [Fotoğraf 479450](https://www.pexels.com/photo/479450/) | sayfasında |
+| `kimya/cuval.webp` | [Fotoğraf 18358732](https://www.pexels.com/photo/18358732/) | sayfasında |
+| `kimya/varil-tek.webp` | [Fotoğraf 20379378](https://www.pexels.com/photo/20379378/) | sayfasında |
 | `uretim/zeytin.webp` | [Fotoğraf 6690197](https://www.pexels.com/photo/6690197/) | sayfasında |
 | `uretim/defne.webp` | [Fotoğraf 7032143](https://www.pexels.com/photo/7032143/) | sayfasında |
 | `uretim/lavanta.webp` | [Fotoğraf 3940337](https://www.pexels.com/photo/3940337/) | sayfasında |
@@ -195,10 +207,7 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `uretim/paket.webp` | [Fotoğraf 8014392](https://www.pexels.com/photo/8014392/) | sayfasında |
 | `uretim/kesim.webp` | [Fotoğraf 3735152](https://www.pexels.com/photo/3735152/) | sayfasında |
 | `uretim/tepsi.webp` | [Fotoğraf 9475427](https://www.pexels.com/photo/9475427/) | sayfasında |
-| `kimya/raf.mp4`, `kimya/raf-ilk.webp` | [Video 31751344](https://www.pexels.com/video/31751344/) | sayfasında |
 | `kimya/numune.mp4`, `kimya/numune-ilk.webp` | [Video 8490213](https://www.pexels.com/video/8490213/) | sayfasında |
-| `kimya/siseler.mp4`, `kimya/siseler-ilk.webp` | [Video 10598760](https://www.pexels.com/video/10598760/) | sayfasında |
-| `kimya/yukleme.mp4`, `kimya/yukleme-ilk.webp` | [Video 37651089](https://www.pexels.com/video/37651089/) | sayfasında |
 | `uretim/kalip.mp4`, `uretim/kalip-ilk.webp` | [Video 6693710](https://www.pexels.com/video/6693710/) | sayfasında |
 | `uretim/yag.mp4`, `uretim/yag-ilk.webp` | [Video 25745549](https://www.pexels.com/video/25745549/) | sayfasında |
 | `uretim/kopuk.mp4`, `uretim/kopuk-ilk.webp` | [Video 7815793](https://www.pexels.com/video/7815793/) | sayfasında |
