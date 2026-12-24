@@ -63,7 +63,7 @@ const ORI = (() => {
   // Kelimeler sırayla belirir, metindeki \n satır başı olur. Arapça cümlede yan yana duran Latin harfli kelimeler
   // ("Kor Burger") tek parça kalır, yoksa sıraları ters döner
   const ARA = /(?<![\p{Script=Latin}\d.,&’-]) | (?![\p{Script=Latin}\d&-])/u;
-  const words = text => { let i = 0; return text.split('\n').map(satir => satir.split(ORI_DIL.sagdan ? ARA : ' ').map(w => `<span class="kel"><span style="--i:${i++}">${w}</span></span>`).join(' ')).join('<br>'); };
+  const words = text => { let i = 0; return text.split('\n').map(satir => satir.split(ORI_DIL.sagdan ? ARA : ' ').map(w => `<span class="kel"><span style="--i:${i++}">${w}</span></span>`).join(' ')).join(' <br>'); };
 
   const ICONS = {
     ekran: 'M3.5 5h17v11.5h-17zM9 20h6M12 16.5V20', telefon: 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2', buyut: 'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7',
@@ -121,8 +121,8 @@ const ORI = (() => {
         if (son?.t === t) son.g.push(g); else l.push({ t, g: [g] });
         return l;
       }, []);
-      const ad = g => L(buyuk(GUNLER[g][0]), GUNLER[g][1]);
-      return `<dl class="y-saatler">${satir.map(({ t, g }) => `<div ${g.includes(bugun) ? 'aria-current="date"' : ''}><dt>${g.length === 7 ? L('Her gün', 'Every day') : `${ad(g[0])}${g.length > 1 ? `${g.length > 2 ? ' – ' : L(' ve ', ' and ')}${ad(g.at(-1))}` : ''}`}</dt><dd>${t ? vakit(t) : L('Kapalı', 'Closed')}</dd></div>`).join('')}</dl>`;
+      const ad = (g, ikinci) => { const x = L(buyuk(GUNLER[g][0]), GUNLER[g][1]); return ikinci && ORI_DIL.kod === 'ru' ? x.toLowerCase() : x; }; // Rusçada gün adı yalnız satır başında büyük yazılır
+      return `<dl class="y-saatler">${satir.map(({ t, g }) => `<div ${g.includes(bugun) ? 'aria-current="date"' : ''}><dt>${g.length === 7 ? L('Her gün', 'Every day') : `${ad(g[0])}${g.length > 1 ? `${g.length > 2 ? ' – ' : L(' ve ', ' and ')}${ad(g.at(-1), true)}` : ''}`}</dt><dd>${t ? vakit(t) : L('Kapalı', 'Closed')}</dd></div>`).join('')}</dl>`;
     },
     // Alt bilgi: yazi işletmenin kendi cümlesi, sutunlar [başlık, [bağlantılar]] listesi
     alt: (yazi, sutunlar, son = '') => `<footer class="y-alt"><div class="kap y-sutunlar"><div><p class="y-ad">${cfg.brand}</p><p>${yazi}</p></div>${sutunlar.map(([baslik, liste]) => `<div><h3>${baslik}</h3><ul>${liste.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div><p class="y-son kap">© ${new Date().getFullYear()} ${cfg.brand}${son ? `. ${son}` : ''}</p></footer>`,
