@@ -174,9 +174,14 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `spor/berk.webp` | [Fotoğraf 8436562](https://www.pexels.com/photo/8436562/) | sayfasında |
 | `spor/uclu.webp` | [Fotoğraf 8436544](https://www.pexels.com/photo/8436544/) | sayfasında |
 | `spor/derya-not.webp` | [Fotoğraf 6111610](https://www.pexels.com/photo/6111610/) | sayfasında |
-| `kurs/konusma.webp` | [Fotoğraf 6503100](https://www.pexels.com/photo/6503100/) | sayfasında |
 | `kurs/ders.webp` | [Fotoğraf 6503155](https://www.pexels.com/photo/6503155/) | sayfasında |
 | `kurs/ogretmen1.webp` | [Fotoğraf 4920887](https://www.pexels.com/photo/4920887/) | sayfasında |
+| `kurs/pelin.webp` | [Fotoğraf 6502818](https://www.pexels.com/photo/6502818/) | sayfasında |
+| `kurs/naomi.webp` | [Fotoğraf 8423062](https://www.pexels.com/photo/8423062/) | sayfasında |
+| `kurs/naomi-ders.webp` | [Fotoğraf 8423065](https://www.pexels.com/photo/8423065/) | sayfasında |
+| `kurs/emre.webp` | [Fotoğraf 5756570](https://www.pexels.com/photo/5756570/) | sayfasında |
+| `kurs/sinif.webp` | [Fotoğraf 5756567](https://www.pexels.com/photo/5756567/) | sayfasında |
+| `kurs/nermin.webp` | [Fotoğraf 5756569](https://www.pexels.com/photo/5756569/) | sayfasında |
 | `dugun/bahce.webp` | [Fotoğraf 28976221](https://www.pexels.com/photo/28976221/) | sayfasında |
 | `dugun/uzun2.webp` | [Fotoğraf 19986477](https://www.pexels.com/photo/19986477/) | sayfasında |
 | `dugun/salon.webp` | [Fotoğraf 26975888](https://www.pexels.com/photo/26975888/) | sayfasında |
@@ -189,8 +194,6 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `oto/fren-v.mp4`, `oto/fren-v-ilk.webp` | [Video 6870344](https://www.pexels.com/video/6870344/) | sayfasında |
 | `spor/acilis.mp4`, `spor/acilis-ilk.webp` | [Video 8480553](https://www.pexels.com/video/8480553/) | sayfasında |
 | `spor/ders.mp4`, `spor/ders-ilk.webp` | [Video 6023223](https://www.pexels.com/video/6023223/) | sayfasında |
-| `kurs/acilis.mp4`, `kurs/acilis-ilk.webp` | [Video 6672618](https://www.pexels.com/video/6672618/) | sayfasında |
-| `kurs/sohbet.mp4`, `kurs/sohbet-ilk.webp` | [Video 8199379](https://www.pexels.com/video/8199379/) | sayfasında |
 | `dugun/acilis.mp4`, `dugun/acilis-ilk.webp` | [Video 32009248](https://www.pexels.com/video/32009248/) | sayfasında |
 | `dugun/dans-v.mp4`, `dugun/dans-v-ilk.webp` | [Video 31252870](https://www.pexels.com/video/31252870/) | sayfasında |
 | `dugun/masa-v.mp4`, `dugun/masa-v-ilk.webp` | [Video 35256140](https://www.pexels.com/video/35256140/) | sayfasında |

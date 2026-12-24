@@ -41,7 +41,8 @@ const ORI = (() => {
   const month = offset => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + offset, 1, 12).toLocaleDateString(locale(), { month: 'short' }); };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  const vakit = t => L(t, String(t).replaceAll('.', ':')); // saatler 09.30 diye tutulur, İngilizcede 09:30 yazılır
+  // Saatler 09.30 diye tutulur, İngilizcede 09:30 yazılır; "10.00–12.00" satır sonunda ikiye bölünmez
+  const vakit = t => L(String(t), String(t).replaceAll('.', ':')).replace('–', '\u2060–\u2060');
   const isim = x => (Array.isArray(x) ? L(...x) : esc(x)); // iki dilli ya da düz ad
 
   // ---------- Parça üreticileri ----------
