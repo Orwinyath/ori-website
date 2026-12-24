@@ -4,6 +4,13 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 
 | Dosya | Kaynak | Çeken |
 |---|---|---|
+| `klinik/elif-ayna.webp` | [Fotoğraf 5622014](https://www.pexels.com/photo/5622014/) | sayfasında |
+| `klinik/elif.webp` | [Fotoğraf 5622014](https://www.pexels.com/photo/5622014/) | sayfasında |
+| `klinik/deniz.webp` | [Fotoğraf 6627836](https://www.pexels.com/photo/6627836/) | sayfasında |
+| `klinik/ipek.webp` | [Fotoğraf 5355723](https://www.pexels.com/photo/5355723/) | sayfasında |
+| `klinik/cocuk-muayene.webp` | [Fotoğraf 12917374](https://www.pexels.com/photo/12917374/) | sayfasında |
+| `klinik/rontgen-anlat.webp` | [Fotoğraf 5355709](https://www.pexels.com/photo/5355709/) | sayfasında |
+| `klinik/sohbet.webp` | [Fotoğraf 5622018](https://www.pexels.com/photo/5622018/) | sayfasında |
 | `restoran-patates.webp` | [Fotoğraf 39851023](https://www.pexels.com/photo/39851023/) | Jahra Tasfia Reza |
 | `restoran/kor.webp` | [Fotoğraf 4080534](https://www.pexels.com/photo/4080534/) | sayfasında |
 | `restoran/uclu.webp` | [Fotoğraf 24595902](https://www.pexels.com/photo/24595902/) | sayfasında |
@@ -41,15 +48,6 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `perakende/beyaz.webp` | [Fotoğraf 6611482](https://www.pexels.com/photo/6611482/) | sayfasında |
 | `perakende/mermer.webp` | [Fotoğraf 6739219](https://www.pexels.com/photo/6739219/) | sayfasında |
 | `perakende/mum.webp` | [Fotoğraf 12915928](https://www.pexels.com/photo/12915928/) | sayfasında |
-| `klinik/klinik.webp` | [Fotoğraf 3845981](https://www.pexels.com/photo/3845981/) | shvetsa |
-| `klinik/oda.webp` | [Fotoğraf 6812521](https://www.pexels.com/photo/6812521/) | Pavel Danilyuk |
-| `klinik/kahkaha.webp` | [Fotoğraf 3812740](https://www.pexels.com/photo/3812740/) | sayfasında |
-| `klinik/cocuk.webp` | [Fotoğraf 10566161](https://www.pexels.com/photo/10566161/) | sayfasında |
-| `klinik/firca.webp` | [Fotoğraf 9788574](https://www.pexels.com/photo/9788574/) | sayfasında |
-| `klinik/hekim1.webp` | [Fotoğraf 8376281](https://www.pexels.com/photo/8376281/) | Tima Miroshnichenko |
-| `klinik/hekim2.webp` | [Fotoğraf 5407222](https://www.pexels.com/photo/5407222/) | Tima Miroshnichenko |
-| `klinik/hekim3.webp` | [Fotoğraf 5215009](https://www.pexels.com/photo/5215009/) | Shkrabaan Anthony |
-| `klinik/muayene.webp` | [Fotoğraf 4971512](https://www.pexels.com/photo/4971512/) | sayfasında |
 | `emlak/a1.webp` | [Fotoğraf 27164969](https://www.pexels.com/photo/27164969/) | wilcle-nunes |
 | `emlak/a2.webp` | [Fotoğraf 27164976](https://www.pexels.com/photo/27164976/) | wilcle-nunes |
 | `emlak/a3.webp` | [Fotoğraf 12277020](https://www.pexels.com/photo/12277020/) | Dada Design |
@@ -98,7 +96,6 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `perakende/cark.mp4`, `perakende/cark-ilk.webp` | [Video 28000739](https://www.pexels.com/video/28000739/) | sayfasında |
 | `perakende/oyma.mp4`, `perakende/oyma-ilk.webp` | [Video 9363591](https://www.pexels.com/video/9363591/) | sayfasında |
 | `perakende/atolye.mp4`, `perakende/atolye-ilk.webp` | [Video 6610397](https://www.pexels.com/video/6610397/) | sayfasında |
-| `klinik/oda.mp4`, `klinik/oda-ilk.webp` | [Video 6763242](https://www.pexels.com/video/6763242/) | sayfasında |
 | `klinik/muayene.mp4`, `klinik/muayene-ilk.webp` | [Video 7803281](https://www.pexels.com/video/7803281/) | sayfasında |
 | `emlak/salon.mp4`, `emlak/salon-ilk.webp` | [Video 10135156](https://www.pexels.com/video/10135156/) | sayfasında |
 | `emlak/gezinti.mp4`, `emlak/gezinti-ilk.webp` | [Video 35308496](https://www.pexels.com/video/35308496/) | sayfasında |
@@ -109,7 +106,7 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `restoran/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 34556308](https://www.pexels.com/video/34556308/), [Video 34556296](https://www.pexels.com/video/34556296/), [Video 19121680](https://www.pexels.com/video/19121680/), [Video 8477404](https://www.pexels.com/video/8477404/), [Video 8588704](https://www.pexels.com/video/8588704/), [Video 35636124](https://www.pexels.com/video/35636124/) | sayfalarında |
 | `guzellik/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 3996968](https://www.pexels.com/video/3996968/), [Video 6502872](https://www.pexels.com/video/6502872/), [Video 3997176](https://www.pexels.com/video/3997176/), [Video 6501913](https://www.pexels.com/video/6501913/), [Video 8956148](https://www.pexels.com/video/8956148/), [Video 7281027](https://www.pexels.com/video/7281027/) | sayfalarında |
 | `perakende/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 28000739](https://www.pexels.com/video/28000739/), [Video 9363591](https://www.pexels.com/video/9363591/), [Video 9733033](https://www.pexels.com/video/9733033/), [Video 6610397](https://www.pexels.com/video/6610397/), `perakende/tepsi.webp`, `perakende/sofra.webp` | sayfalarında |
-| `klinik/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 6763242](https://www.pexels.com/video/6763242/), [Video 7803460](https://www.pexels.com/video/7803460/), [Video 7803489](https://www.pexels.com/video/7803489/), [Video 6630462](https://www.pexels.com/video/6630462/), [Video 4489274](https://www.pexels.com/video/4489274/), `klinik/kahkaha.webp` | sayfalarında |
+| `klinik/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 6763242](https://www.pexels.com/video/6763242/), [Video 7803460](https://www.pexels.com/video/7803460/), [Video 7803489](https://www.pexels.com/video/7803489/), [Video 6630462](https://www.pexels.com/video/6630462/), [Video 4489274](https://www.pexels.com/video/4489274/), [Fotoğraf 3812740](https://www.pexels.com/photo/3812740/) | sayfalarında |
 | `emlak/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 41352477](https://www.pexels.com/video/41352477/), [Video 35308496](https://www.pexels.com/video/35308496/), [Video 34231477](https://www.pexels.com/video/34231477/), [Video 10135236](https://www.pexels.com/video/10135236/), [Video 10135156](https://www.pexels.com/video/10135156/) | sayfalarında |
 | `turizm/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 39180949](https://www.pexels.com/video/39180949/), [Video 27465974](https://www.pexels.com/video/27465974/), `turizm/oda1.webp`, [Video 12701412](https://www.pexels.com/video/12701412/), `turizm/kahvalti.webp` | sayfalarında |
 | `kimya/varil.webp` | [Fotoğraf 2786527](https://www.pexels.com/photo/2786527/) | sayfasında |
