@@ -534,7 +534,7 @@ const ORI = (() => {
     <div class="f-sag"><h1>${L(...f.title)}</h1><p class="f-aciklama">${L(...f.text)}</p>
       <h2>${L('Videoda söylenenler', 'What the voice says')}</h2><p class="f-soz">${L(...f.ses)}</p>
       <h2>${L('Sahneler', 'Scenes')}</h2>
-      <ol class="f-seritler">${f.scenes.map((x, i) => `<li><button type="button" data-film="seek" data-n="${i}">${img(`${cfg.id}/film-${i + 1}`, '')}<span>${mmss(i * SCENE)}</span><b>${L(...x.shot)}</b></button></li>`).join('')}</ol>
+      <ol class="f-seritler" style="--kareler:url(${media(`${cfg.id}/film-kareler.webp`)})">${f.scenes.map((x, i) => `<li><button type="button" data-film="seek" data-n="${i}"><i style="--n:${i}"></i><span>${mmss(i * SCENE)}</span><b>${L(...x.shot)}</b></button></li>`).join('')}</ol>
       <h2>${L('Instagram açıklaması', 'Instagram caption')}</h2>
       <div class="f-metin"><p id="fMetin">${L(...f.post)}</p><button type="button" data-film="copy">${L('Metni kopyala', 'Copy text')}</button></div>
       <p class="f-muzik">${L('Müzik', 'Music')}: “${f.muzik}”, <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
