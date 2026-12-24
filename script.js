@@ -19,7 +19,7 @@ const EN = {
   'services.lead': 'You can just have a website made, or have us do all of it.',
 
   's1.title': 'Websites',
-  's1.text': 'Customers open it on their phone, find what they need and place an order or booking themselves. In more than one language if you like.',
+  's1.text': 'Customers open it on their phone, find what they need and place an order or booking themselves. If you like, it comes in Turkish, English, Russian and Arabic.',
   's1.link': 'Browse sample sites <span>↗</span>',
 
   's2.title': 'Control panels and software',

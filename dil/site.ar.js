@@ -13,7 +13,7 @@ ORI_DIL.ekle('ar', 'site', {
   'What we do': 'ماذا نقدّم؟',
   'You can just have a website made, or have us do all of it.': 'يمكنك أن تطلب الموقع وحده، ويمكنك أن تطلب كل شيء معًا.',
   'Websites': 'المواقع',
-  'Customers open it on their phone, find what they need and place an order or booking themselves. In more than one language if you like.': 'يدخل الزبون من هاتفه، ويجد ما يبحث عنه، ويطلب أو يحجز بنفسه. وبأكثر من لغة إن أردت.',
+  'Customers open it on their phone, find what they need and place an order or booking themselves. If you like, it comes in Turkish, English, Russian and Arabic.': 'يدخل الزبون من هاتفه، ويجد ما يبحث عنه، ويطلب أو يحجز بنفسه. وإن أردت يكون الموقع بالتركية والإنجليزية والروسية والعربية.',
   'Browse sample sites <span>↗</span>': 'تصفّح مواقع نموذجية <span>↖</span>',
   'Control panels and software': 'لوحات التحكم والبرامج',
   'Orders, stock, calendar and customer records are on one screen. No more checking a notebook, your messages and a spreadsheet.': 'الطلبات والمخزون والمواعيد وبيانات الزبائن في شاشة واحدة. لا داعي بعد اليوم للتنقل بين الدفتر والرسائل وملف Excel.',
