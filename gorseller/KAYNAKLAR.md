@@ -224,21 +224,29 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `kurs/emre.webp` | [Fotoğraf 5756570](https://www.pexels.com/photo/5756570/) | sayfasında |
 | `kurs/sinif.webp` | [Fotoğraf 5756567](https://www.pexels.com/photo/5756567/) | sayfasında |
 | `kurs/nermin.webp` | [Fotoğraf 5756569](https://www.pexels.com/photo/5756569/) | sayfasında |
-| `dugun/bahce.webp` | [Fotoğraf 28976221](https://www.pexels.com/photo/28976221/) | sayfasında |
-| `dugun/uzun2.webp` | [Fotoğraf 19986477](https://www.pexels.com/photo/19986477/) | sayfasında |
-| `dugun/salon.webp` | [Fotoğraf 26975888](https://www.pexels.com/photo/26975888/) | sayfasında |
-| `dugun/tabak.webp` | [Fotoğraf 12876507](https://www.pexels.com/photo/12876507/) | sayfasında |
-| `dugun/masa2.webp` | [Fotoğraf 12876404](https://www.pexels.com/photo/12876404/) | sayfasında |
-| `dugun/sandalye.webp` | [Fotoğraf 10633534](https://www.pexels.com/photo/10633534/) | sayfasında |
-| `dugun/pasta.webp` | [Fotoğraf 15964967](https://www.pexels.com/photo/15964967/) | sayfasında |
-| `dugun/cift.webp` | [Fotoğraf 14148087](https://www.pexels.com/photo/14148087/) | sayfasında |
+| `dugun/salon.webp` | [Fotoğraf 28976224](https://www.pexels.com/photo/28976224/) | sayfasında |
+| `dugun/giris.webp` | [Fotoğraf 6119578](https://www.pexels.com/photo/6119578/) | sayfasında |
+| `dugun/dede.webp` | [Fotoğraf 40546229](https://www.pexels.com/photo/40546229/) | sayfasında |
+| `dugun/dede2.webp` | [Fotoğraf 40546227](https://www.pexels.com/photo/40546227/) | sayfasında |
+| `dugun/leyla.webp` | [Fotoğraf 26087458](https://www.pexels.com/photo/26087458/) | sayfasında |
+| `dugun/uzum.webp` | [Fotoğraf 13996552](https://www.pexels.com/photo/13996552/) | sayfasında |
+| `dugun/bag.webp` | [Fotoğraf 39397446](https://www.pexels.com/photo/39397446/) | sayfasında |
+| `dugun/masa.webp` | [Fotoğraf 32179375](https://www.pexels.com/photo/32179375/) | sayfasında |
+| `dugun/sundurma.webp` | [Fotoğraf 31985706](https://www.pexels.com/photo/31985706/) | sayfasında |
+| `dugun/kurulum.webp` | [Fotoğraf 31985703](https://www.pexels.com/photo/31985703/) | sayfasında |
+| `dugun/nikah.webp` | [Fotoğraf 36723064](https://www.pexels.com/photo/36723064/) | sayfasında |
+| `dugun/gece.webp` | [Fotoğraf 37435507](https://www.pexels.com/photo/37435507/) | sayfasında |
+| `dugun/meze.webp` | [Fotoğraf 17256179](https://www.pexels.com/photo/17256179/) | sayfasında |
+| `dugun/ekmek.webp` | [Fotoğraf 30705939](https://www.pexels.com/photo/30705939/) | sayfasında |
+| `dugun/tadim.webp` | [Fotoğraf 15283448](https://www.pexels.com/photo/15283448/) | sayfasında |
+| `dugun/avlu.webp` | [Fotoğraf 31985704](https://www.pexels.com/photo/31985704/) | sayfasında |
+| `dugun/mantar-1…5.webp`, `dugun/mantar-cift.webp` | [Fotoğraf 9958000](https://www.pexels.com/photo/9958000/) | masa planında, mantarlar tek tek kesildi |
+| `dugun/siluet.webp` | [Fotoğraf 36606226](https://www.pexels.com/photo/36606226/) | gökyüzü şeridinde, bağ kazıklarının karaltısı |
 | `oto/acilis.mp4`, `oto/acilis-ilk.webp` | [Video 8987066](https://www.pexels.com/video/8987066/) | sayfasında |
 | `oto/fren-v.mp4`, `oto/fren-v-ilk.webp` | [Video 6870344](https://www.pexels.com/video/6870344/) | sayfasında |
 | `spor/acilis.mp4`, `spor/acilis-ilk.webp` | [Video 8480553](https://www.pexels.com/video/8480553/) | sayfasında |
 | `spor/ders.mp4`, `spor/ders-ilk.webp` | [Video 6023223](https://www.pexels.com/video/6023223/) | sayfasında |
-| `dugun/acilis.mp4`, `dugun/acilis-ilk.webp` | [Video 32009248](https://www.pexels.com/video/32009248/) | sayfasında |
 | `dugun/dans-v.mp4`, `dugun/dans-v-ilk.webp` | [Video 31252870](https://www.pexels.com/video/31252870/) | sayfasında |
-| `dugun/masa-v.mp4`, `dugun/masa-v-ilk.webp` | [Video 35256140](https://www.pexels.com/video/35256140/) | sayfasında |
 | `oto/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 37451902](https://www.pexels.com/video/37451902/), [Fotoğraf 6870324](https://www.pexels.com/photo/6870324/), [Video 8469674](https://www.pexels.com/video/8469674/), [Video 6870344](https://www.pexels.com/video/6870344/), [Video 6870347](https://www.pexels.com/video/6870347/), [Fotoğraf 28984510](https://www.pexels.com/photo/28984510/) | sayfalarında |
 | `spor/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 35576710](https://www.pexels.com/video/35576710/), [Video 8480553](https://www.pexels.com/video/8480553/), [Video 6023223](https://www.pexels.com/video/6023223/), [Video 6111088](https://www.pexels.com/video/6111088/), [Fotoğraf 25596683](https://www.pexels.com/photo/25596683/), [Fotoğraf 8769163](https://www.pexels.com/photo/8769163/) | sayfalarında |
 | `kurs/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 8199379](https://www.pexels.com/video/8199379/), [Fotoğraf 5527539](https://www.pexels.com/photo/5527539/), [Fotoğraf 6503133](https://www.pexels.com/photo/6503133/), [Video 6672618](https://www.pexels.com/video/6672618/), [Fotoğraf 4920853](https://www.pexels.com/photo/4920853/), [Video 5531143](https://www.pexels.com/video/5531143/) | sayfalarında |

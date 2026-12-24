@@ -21,7 +21,7 @@ const SEKTORLER = [
   { id: 'spor', marka: 'Esne', ad: ['Spor ve pilates stüdyosu', 'Fitness and Pilates studios'],
     metin: ['Üye dersini ve salondaki yerini seçiyor. Siz kimin geldiğini, kimin paketinin bitmek üzere olduğunu görüyorsunuz.', 'Members choose a class and their spot in the room. You see who turned up and whose pack is about to run out.'] },
   { id: 'dugun', marka: 'Narlıbağ', ad: ['Düğün ve davet mekânı', 'Wedding and event venues'],
-    metin: ['Çift müsait tarihi buluyor, davetli sayısına göre fiyatı görüyor, mekânı görmek için randevu alıyor. O gün takviminize opsiyonlu olarak düşüyor.', 'Couples find a free date, see the price for their guest count and book a visit. The date goes on hold in your calendar.'] },
+    metin: ['Çift boş günü takvimden seçiyor, davetli sayısını ayarlayınca fiyat çıkıyor, masalar krokiye diziliyor. Yağmur yağacaksa salona geçtiğinizi mutfağa ve servise panelden haber veriyorsunuz.', 'Couples pick a free day, set the guest count and get a price while the tables line up on the plan. If rain is coming, you tell the kitchen and the drivers from the panel.'] },
   { id: 'kurs', marka: 'Köprü Dil', ad: ['Kurs merkezi', 'Course centres'],
     metin: ['Siteye giren seviye testini çözüyor, ücretsiz deneme dersine yazılıyor. Kimi arayacağınız, derse kimin gelmediği, hangi taksitin geciktiği sizin ekranınızda.', 'Visitors take the level test and sign up for a free trial. Your screen shows who to call, who missed class and which instalment is late.'] }
 ];
