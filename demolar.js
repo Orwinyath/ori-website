@@ -11,7 +11,7 @@ const SEKTORLER = [
   { id: 'emlak', marka: 'Eşik', ad: ['Emlak', 'Real estate'],
     metin: ['Müşteri evin kusurunu da toplam masrafını da ilanda görüyor, boş saatinizden gün seçiyor. Gezenlerin ne dediği her cuma ev sahibine gidiyor.', 'Buyers see the home’s faults and the full cost on the listing, then pick one of your free times. What visitors said goes to the owner every Friday.'] },
   { id: 'turizm', marka: 'Koyak', ad: ['Otel', 'Hotels'],
-    metin: ['Misafir odasını doğrudan sizden ayırtıyor, komisyon ödemiyorsunuz. Hangi odanın hazır olduğunu kat görevlisi işaretliyor.', 'Guests book directly with you, so there’s no commission to pay. Housekeeping marks which rooms are ready.'] },
+    metin: ['Misafir tarihini seçince yalnız boş odaların anahtarı duvarda kalıyor. Odayı sizden ayırtıyor, komisyon ödemiyorsunuz.', 'When guests pick their dates, only the keys of the free rooms stay on the wall. They book with you, so there’s no commission.'] },
   { id: 'kimya', marka: 'Pervane Kimya', ad: ['Kimya ve hammadde', 'Chemicals and raw materials'],
     metin: ['Fabrikanın satın almacısı ürünü seçip fiyat istiyor, siz aynı gün teklif gönderiyorsunuz. Lot, son kullanma tarihi ve sevkiyat da aynı ekranda.', 'A factory buyer picks the products and asks for a price, and you quote the same day. Lots, expiry dates and deliveries are on the same screen.'] },
   { id: 'uretim', marka: 'Tellak', ad: ['Üretici firma', 'Manufacturers'],
