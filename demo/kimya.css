@@ -12,7 +12,7 @@
 .pk-serit{color:#ffffffd9}
 
 .pk-ust{position:sticky;top:var(--cubuk);z-index:20;display:flex;align-items:center;gap:clamp(14px,2vw,30px);height:76px;padding:0 clamp(18px,3vw,44px);background:var(--zemin);box-shadow:0 1px 0 var(--cizgi)}
-.pk-logo{display:flex;align-items:center;gap:8px;font:400 36px/1 var(--baslik);white-space:nowrap}.pk-logo b{font-weight:400}
+.pk-logo{direction:ltr;display:flex;align-items:center;gap:8px;font:400 36px/1 var(--baslik);white-space:nowrap}.pk-logo b{font-weight:400}
 .pk-pervane{flex:none;width:42px;height:42px;transition:rotate 1.8s cubic-bezier(.3,0,.2,1)}.pk-logo:hover .pk-pervane{rotate:calc(720deg*var(--yon))}
 .pk-ust nav{display:flex;gap:clamp(13px,1.7vw,26px);margin-inline-start:auto;font-weight:500;font-size:17px;white-space:nowrap}.pk-ust nav a{padding:6px 0}.pk-ust nav a:hover{color:var(--mavi)}.pk-ust nav [aria-current]{text-decoration-thickness:4px;text-decoration-color:var(--vurgu)}
 .pk-ust-sag{display:flex;align-items:center;gap:16px;white-space:nowrap}.pk-ust-sag .pk-dugme{min-height:46px;padding:8px 14px 8px 18px;font-size:17px}.pk-ust-sag .pk-dugme .ik{display:none}.pk-ust-sag .pk-dugme b{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:3px;background:var(--koyu);color:#fff;font-size:15px;font-variant-numeric:tabular-nums}.pk-ust-sag .pk-dugme:hover b{background:var(--vurgu);color:#20282b}
@@ -82,7 +82,7 @@
 .pk-lot-ara{margin-top:22px}.pk-lot-ara label{display:grid;gap:7px;width:min(100%,360px);font-weight:600}.pk-lot-ara input{width:100%;padding:11px 16px;border:0;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #20282b;font:400 34px/1.2 var(--baslik);letter-spacing:.04em;text-transform:uppercase}.pk-lot-ara input:focus{outline:0;box-shadow:0 0 0 2px #20282b,0 0 0 6px var(--vurgu)}
 .pk-lotlar{margin-top:12px;font-size:16.5px}.pk-lotlar button{padding:5px 2px;margin-inline-end:9px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;white-space:nowrap}.pk-lotlar button:hover{color:var(--mavi)}.pk-lotlar>b{display:block;margin-bottom:4px;color:#a5211a}
 .pk-kagit{margin-top:24px;padding:22px clamp(18px,2.2vw,30px) 18px;background:#fff;box-shadow:0 1px 1px #0003,0 18px 34px -14px #20282b73;font-size:16px}
-.pk-kagit header{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-bottom:9px;border-bottom:3px solid #20282b}.pk-kagit header b{font:400 30px/1.1 var(--baslik)}.pk-kagit>p{margin:9px 0 6px;color:var(--soluk)}
+.pk-kagit header{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-bottom:9px;border-bottom:3px solid #20282b}.pk-kagit header span,.pk-no{white-space:nowrap}.pk-kagit header b{font:400 30px/1.1 var(--baslik)}.pk-kagit>p{margin:9px 0 6px;color:var(--soluk)}
 .pk-kagit table{width:100%;border-collapse:collapse}.pk-kagit :is(th,td){padding:7px 0;border-bottom:1px solid var(--cizgi);text-align:start;font-weight:400}.pk-kagit thead th{color:var(--soluk);font-size:14.5px}.pk-kagit td{font-variant-numeric:tabular-nums}.pk-kagit td:last-child{font-weight:700}
 .pk-kagit footer{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding-top:12px}.pk-kagit footer i{font:400 46px/.8 'Allison',cursive;color:#1c4f9c}.pk-kagit footer .pk-bag{margin-inline-start:auto}
 .pk-aysun{display:flex;align-items:center;gap:18px;margin-top:26px}.pk-aysun img{flex:none;width:112px;height:128px;object-fit:cover;object-position:50% 40%}.pk-aysun p{flex:1;max-width:52ch}.pk-aysun video{flex:none;width:112px;height:128px;object-fit:cover}.pk-aysun b{display:block;margin-top:5px;font-weight:600}
@@ -193,3 +193,15 @@
 @media(min-width:601px) and (max-width:900px){.pk-kaplar{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-kartlar{grid-template-columns:repeat(3,minmax(0,1fr))}.pk-kartlar li{grid-template-columns:minmax(0,1fr)}.pk-kartlar img{aspect-ratio:1;height:auto;object-position:50% 25%}}
 @media(max-width:600px){.pk-serit,.pk-aysun video{display:none}.pk-fiyat table{min-width:0}.pk-fiyat :is(th,td):nth-child(2){display:none}.pk-fiyat .pk-pu{white-space:normal;gap:8px;line-height:1.25}.pk-fiyat .pk-pu img{width:32px;height:32px}.pk-fiyat :is(th,td){padding-inline-end:8px}.pk-sevk li{flex-wrap:wrap}.pk-sevk li>div{flex:1 1 70%}.pk-sevk li>.pk-saat{align-self:start}.pk-sevk li>.p-dugme{margin-inline-start:auto}}
 @media(max-width:400px){.pk-logo{font-size:26px;gap:6px}.pk-pervane{width:32px;height:32px}}
+
+/* Rusça ve Arapça: başlıklar Oswald'a ve dar Noto Sans Arabic'e geçer; rakamlar, logo, imzalar ve kantar göstergesi kendi yazısında kalır */
+html:lang(ru) :is(.marka,.panel){--baslik:'Special Gothic Condensed One','Oswald',sans-serif;--kalem:'Caveat Brush','Caveat',cursive;--film:400 12.6cqi/1.12 'Special Gothic Condensed One','Oswald'}
+html:lang(ar) :is(.marka,.panel){--baslik:'Special Gothic Condensed One','Noto Sans Arabic',sans-serif;--kalem:'Caveat Brush','Rakkas',cursive;--film:400 13cqi/1.34 'Special Gothic Condensed One','Noto Sans Arabic'}
+html:lang(ru) .pk-defter li{font-family:'Square Peg','Bad Script',cursive}html:lang(ar) .pk-defter li{font-family:'Square Peg','Aref Ruqaa',cursive}
+/* Çuval baskısı: Kiril harflerinin şablonlusu yok, köprüleri maske açar */
+html:lang(ru) .baski b{font-family:'Saira Stencil One','Oswald',sans-serif;font-weight:700;font-size:clamp(34px,3.9vw,56px);mask:linear-gradient(#000 .47em,#0000 .47em .52em,#000 .52em) 0 0/100% 1.06em;line-height:1.06}
+html:lang(ar) .baski b{margin:0;font-family:'Saira Stencil One','Lalezar',sans-serif;line-height:1.12}html:lang(ar) .baski em{margin:0}
+html:lang(ru) .pk-bugun>p::first-letter{text-transform:uppercase}
+html:lang(ar) .marka .pk-duvar h1{font-size:clamp(56px,min(6.7vw,11vh),124px);line-height:1.2!important;padding-bottom:.25em;margin-bottom:-.25em}
+html:lang(ar) .pk-notlar li{font-size:clamp(26px,2.1vw,31px);line-height:1.42}html:lang(ar) .pk-notlar li b{font-size:1.4em;line-height:1.3}
+@media(max-width:900px){html:lang(ru) .marka .pk-duvar h1{font-size:12.4vw}html:lang(ar) .marka .pk-duvar h1{font-size:14vw}html:lang(ar) .pk-notlar ul li:nth-child(n){font-size:27px}}
