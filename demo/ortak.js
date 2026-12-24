@@ -7,6 +7,9 @@ const ORI = (() => {
   const STORAGE_KEY = 'ori-lang';
   let lang = detectLanguage();
   let cfg, s, view = 'site', toastTimer, shown, still = false;
+  // Sayfa kendi içinde, bir telefon ya da bilgisayar çerçevesinde açılmışsa (bkz. "Telefon ve bilgisayar görünümü")
+  const inner = new URLSearchParams(location.search).has('ic') && parent !== window;
+  if (inner) document.documentElement.classList.add('ic');
   const cache = new Map();
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = !!navigator.connection?.saveData;
@@ -37,6 +40,7 @@ const ORI = (() => {
   const month = offset => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + offset, 1, 12).toLocaleDateString(locale(), { month: 'short' }); };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  const vakit = t => L(t, String(t).replaceAll('.', ':')); // saatler 09.30 diye tutulur, İngilizcede 09:30 yazılır
   const isim = x => (Array.isArray(x) ? L(...x) : esc(x)); // iki dilli ya da düz ad
 
   // ---------- Parça üreticileri ----------
@@ -56,9 +60,11 @@ const ORI = (() => {
   const menuLayer = () => ({ type: 'cekmece m-katman', label: L('Menü', 'Menu'), html: `<p class="m-ad">${cfg.brand}</p><nav>${siteMenu.links.join('')}</nav>${siteMenu.main}<p class="m-not">${siteMenu.note}</p>` });
   const part = (name, tag = 'div', cls = '', attrs = '') => `<${tag} class="${cls}" data-part="${name}" ${attrs}></${tag}>`;
   const icon = (name, cls = '') => `<svg class="ik ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
-  const words = text => text.split(' ').map((w, i) => `<span class="kel"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  // Kelimeler sırayla belirir, metindeki \n satır başı olur
+  const words = text => { let i = 0; return text.split('\n').map(satir => satir.split(' ').map(w => `<span class="kel"><span style="--i:${i++}">${w}</span></span>`).join(' ')).join('<br>'); };
 
   const ICONS = {
+    ekran: 'M3.5 5h17v11.5h-17zM9 20h6M12 16.5V20', telefon: 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2', buyut: 'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7',
     menu: 'M4 7h16M4 12h16M4 17h16', liste: 'M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h4', sepet: 'M5 8h14l-1.2 12H6.2zM9 8V6a3 3 0 0 1 6 0v2', kapat: 'M6 6l12 12M18 6L6 18', ok: 'M5 12h14M13 6l6 6-6 6', geri: 'M19 12H5M11 6l-6 6 6 6',
     sesli: 'M5 9.5v5h3.5L13 18V6L8.5 9.5zM16 9.2a4 4 0 0 1 0 5.6M18.5 6.8a7.5 7.5 0 0 1 0 10.4', onay: 'M5 12.5l4.5 4.5L19 7.5', saat: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18', konum: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5',
     oynat: 'M8 5.5v13l10.5-6.5z', dur: 'M8.5 6v12M15.5 6v12', kisi: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6',
@@ -80,16 +86,17 @@ const ORI = (() => {
     return `<figure class="grafik"><figcaption>${title}</figcaption><ul class="siralama">${rows.map(([k, v]) => `<li><span>${k}</span><b>${format(v)}</b><i style="width:${v / max * 100}%"></i></li>`).join('')}</ul></figure>`;
   };
 
-  const SECTORS = [['restoran', 'Restoran', 'Restaurants'], ['guzellik', 'Güzellik', 'Beauty'], ['perakende', 'Mağaza', 'Retail'], ['klinik', 'Klinik', 'Clinics'], ['emlak', 'Emlak', 'Real estate'], ['turizm', 'Otel', 'Hotels'], ['kimya', 'Kimya ve hammadde', 'Chemicals and raw materials'], ['uretim', 'Üretici firma', 'Manufacturers']];
+  const SECTORS = [['restoran', 'Restoran', 'Restaurants'], ['guzellik', 'Güzellik', 'Beauty'], ['perakende', 'Mağaza', 'Retail'], ['klinik', 'Klinik', 'Clinics'], ['emlak', 'Emlak', 'Real estate'], ['turizm', 'Otel', 'Hotels'], ['kimya', 'Kimya ve hammadde', 'Chemicals and raw materials'], ['uretim', 'Üretici firma', 'Manufacturers'], ['oto', 'Oto servis', 'Car service'], ['spor', 'Spor ve pilates', 'Fitness and Pilates'], ['dugun', 'Düğün mekânı', 'Wedding venues'], ['kurs', 'Kurs merkezi', 'Courses']];
 
   // ---------- Çizim ----------
   const frame = () => `
     <header class="ori-cubuk">
       <a class="ori-geri" href="../demolar.html" aria-label="${L('Tüm demolara dön', 'Back to all demos')}"><span class="ori-isaret">o</span><span class="ori-ad">ori<i>.</i></span><span class="ori-yol">${icon('geri')}${L('Tüm demolar', 'All demos')}</span></a>
       <nav class="ori-gorunum" aria-label="${L('Demo görünümü', 'Demo view')}">
-        ${[['site', L('Web sitesi', 'Website')], ['panel', L('Yönetim paneli', 'Back office')], ['film', cfg.filmAdi ? L(...cfg.filmAdi) : L('Reklam videosu', 'Video ad')]].map(([id, name]) => `<a href="#${id}" data-view="${id}">${name}${id === 'panel' ? '<i class="ori-yeni" hidden></i>' : ''}</a>`).join('')}
+        ${[['site', L('Web sitesi', 'Website')], ['panel', L('Yönetim paneli', 'Control panel')], ['film', cfg.filmAdi ? L(...cfg.filmAdi) : L('Reklam videosu', 'Video ad')]].map(([id, name]) => `<a href="#${id}" data-view="${id}">${name}${id === 'panel' ? '<i class="ori-yeni" hidden></i>' : ''}</a>`).join('')}
       </nav>
       <div class="ori-sag">
+        <div class="ori-ekran" role="group" aria-label="${L('Ekran boyutu', 'Screen size')}">${[['bilgisayar', 'ekran', L('Bilgisayar', 'Computer')], ['telefon', 'telefon', L('Telefon', 'Phone')]].map(([id, i, name]) => `<button type="button" data-ekran="${id}" aria-label="${name}" title="${L(`${name} görünümü`, `${name} view`)}">${icon(i)}<span>${name}</span></button>`).join('')}</div>
         <button type="button" class="ori-dur" data-still aria-pressed="false"></button>
         <div class="ori-dil" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div>
         <a class="ori-iste" data-cta><span class="uzun">${L('İşletmem için istiyorum', 'I want this for my business')}</span><span class="kisa">${L('Bana da yapın', 'I want this')}</span></a>
@@ -98,13 +105,14 @@ const ORI = (() => {
     <div class="marka gorunum" id="g-site">${cfg.site(s)}
       <p class="kurgu">${L(`${cfg.brand}, ori’nin hazırladığı örnek bir markadır. İsimler, fiyatlar, yorumlar ve rakamlar kurgusaldır; fotoğraflardaki kişiler modeldir.`, `${cfg.brand} is a sample brand made by ori. Names, prices, reviews and figures are fictional; the people in the photos are models.`)}</p></div>
     <main class="panel gorunum" id="g-panel" hidden>${panelFrame()}</main>
+    <main class="cihazlar gorunum" id="g-cihaz" hidden></main>
     <main class="film gorunum" id="g-film" hidden>${filmFrame()}</main>
-    <footer class="ori-alt"><h2>${L('Başka bir işletmeniz mi var?', 'A different kind of business?')}</h2><nav aria-label="${L('Diğer sektörler', 'Other industries')}">${SECTORS.filter(([id]) => id !== cfg.id).map(([id, tr, en]) => `<a href="${id}.html">${L(tr, en)}</a>`).join('')}</nav></footer>
+    <footer class="ori-alt"><h2>${L('Başka bir işletmeniz mi var?', 'A different kind of business?')}</h2><nav aria-label="${L('Diğer sektörler', 'Other industries')}">${SECTORS.filter(([id]) => id !== cfg.id).map(([id, tr, en]) => `<a href="${id}.html">${L(tr, en)}</a>`).join('')}</nav><button type="button" class="ori-dur alt" data-still aria-pressed="false"></button></footer>
     <dialog class="marka katman" id="katman"><div data-part="katman"></div></dialog>
     <div class="bildirim" role="status" id="bildirim"></div>`;
 
   const panelFrame = () => `
-    <aside class="p-yan"><p class="p-marka">${cfg.brand}<small>${L(...cfg.panel.name)}</small></p>${part('panelNav', 'nav', 'p-nav', `aria-label="${L('Panel bölümleri', 'Back office sections')}"`)}
+    <aside class="p-yan"><p class="p-marka">${cfg.brand}<small>${L(...cfg.panel.name)}</small></p>${part('panelNav', 'nav', 'p-nav', `aria-label="${L('Panel bölümleri', 'Control panel sections')}"`)}
       <p class="p-not">${L(...cfg.panel.hint)}</p></aside>
     <section class="p-govde">${part('panel')}</section>`;
 
@@ -178,13 +186,14 @@ const ORI = (() => {
     document.documentElement.classList.toggle('kilit', !!layer);
     const fresh = $('.ori-yeni');
     if (fresh) fresh.hidden = !s.fresh;
+    tell();
   }
 
   function toast(text, toPanel) {
     const box = $('#bildirim');
     // Açık bir katman üst düzlemde durur; bildirim onun içinde görünmeli
     ($('#katman').open ? $('#katman') : $('#app')).append(box);
-    box.innerHTML = `<p>${icon('onay')}<span>${text}</span>${toPanel ? `<a href="#panel" data-view="panel">${L('Panelde gör', 'See it in the back office')}</a>` : ''}</p>`;
+    box.innerHTML = `<p>${icon('onay')}<span>${text}</span>${toPanel ? `<a href="#panel" data-view="panel">${L('Panelde gör', 'Open the panel')}</a>` : ''}</p>`;
     box.classList.add('acik');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => box.classList.remove('acik'), toPanel ? 7000 : 3200);
@@ -198,16 +207,23 @@ const ORI = (() => {
     return id;
   }
   function showView(scroll = true) {
-    ['site', 'panel', 'film'].forEach(id => { $(`#g-${id}`).hidden = id !== view; });
+    const framed = devices.on();
+    ['site', 'panel', 'film'].forEach(id => { $(`#g-${id}`).hidden = id !== view || framed; });
+    devices.show(framed);
     $$('.ori-gorunum a').forEach(a => a.toggleAttribute('aria-current', a.dataset.view === view));
     document.body.dataset.acik = view;
     $('[data-cta]').href = `../index.html?demo=${cfg.id}-${view === 'panel' ? 'yazilim' : 'site'}#iletisim`;
+    if (inner) return;
     if (view === 'panel' && s.fresh) { s.fresh = false; refresh(); }
     if (view === 'film') film.enter(); else film.stop();
-    if (scroll) scrollTo({ top: 0, behavior: 'instant' });
+    if (scroll) {
+      if (framed && !devices.phone() && view === 'panel') $('.cihaz.secili').scrollIntoView({ block: 'center' });
+      else scrollTo({ top: 0, behavior: 'instant' });
+    }
     moving();
   }
   function setView(id) {
+    if (inner) { parent.postMessage({ ori: 'git', view: id }, '*'); return; }
     view = id;
     if (s.layer) { s.layer = null; refresh(); }
     $('#bildirim').classList.remove('acik');
@@ -247,15 +263,113 @@ const ORI = (() => {
   }
   function setStill(value) {
     still = value;
-    const b = $('[data-still]');
-    b.setAttribute('aria-pressed', String(still));
-    b.setAttribute('aria-label', L('Hareketi durdur', 'Pause motion'));
-    b.title = still ? L('Hareketi başlat', 'Resume motion') : L('Hareketi durdur', 'Pause motion');
-    b.innerHTML = icon(still ? 'oynat' : 'dur');
+    $$('[data-still]').forEach(b => {
+      const name = still ? L('Hareketi başlat', 'Resume motion') : L('Hareketi durdur', 'Pause motion');
+      b.setAttribute('aria-pressed', String(still));
+      b.setAttribute('aria-label', L('Hareketi durdur', 'Pause motion'));
+      b.title = name;
+      b.innerHTML = `${icon(still ? 'oynat' : 'dur')}<span>${name}</span>`;
+    });
+    devices.send({ ori: 'dur', still });
     document.documentElement.classList.toggle('durgun', still);
     $$('video[data-loop]').forEach(v => { if (noMotion()) v.pause(); else if (v.dataset.near) v.play().catch(() => {}); });
     moving();
   }
+
+  // ---------- Telefon ve bilgisayar görünümü ----------
+  // Bilgisayarda iki telefon, telefonda iki bilgisayar ekranı açılır: biri müşterinin gördüğü site, öteki işletmenin paneli.
+  // Çerçevelerdeki sayfalar bu sayfanın kendisidir (?ic). Birinde yapılan işlem öbürüne postMessage ile geçer.
+  const shared = () => { const { tab, layer, fresh, ...rest } = s; return JSON.stringify(rest); };
+  let last = '';
+  function tell() {
+    if (!inner) return;
+    const now = shared();
+    if (now === last) return;
+    last = now;
+    parent.postMessage({ ori: 'durum', state: now, fresh: s.fresh }, '*');
+  }
+  // Açık katmanlar ve sekme yerinde kalır, yalnızca işletmenin verisi değişir
+  function take(json, fresh) {
+    const next = JSON.parse(json);
+    Object.keys(s).forEach(k => { if (!(k in next) && !['tab', 'layer', 'fresh'].includes(k)) delete s[k]; });
+    Object.assign(s, next);
+    if (fresh) s.tab = cfg.panel.tabs[0][0];
+    last = shared();
+    refresh();
+  }
+  const wide = () => innerWidth > 900;
+  const PC = 1280;
+  const devices = {
+    want: new URLSearchParams(location.search).get('gorunum'), frames: [],
+    phone() { return this.want === 'telefon'; },
+    on() { return !inner && view !== 'film' && (this.want === 'telefon' ? wide() : this.want === 'bilgisayar' && !wide()); },
+    choose(id) {
+      this.want = id;
+      try {
+        const url = new URL(location.href);
+        if (this.on()) url.searchParams.set('gorunum', id); else url.searchParams.delete('gorunum');
+        history.replaceState(null, '', url);
+      } catch (e) { /* adres değiştirilemiyorsa görünüm yine çalışır */ }
+      if (view === 'film') { setView('site'); return; }
+      if (s.layer) { s.layer = null; refresh(); }
+      showView();
+    },
+    show(framed) {
+      const box = $('#g-cihaz');
+      box.hidden = !framed;
+      const now = framed ? this.want : wide() ? 'bilgisayar' : 'telefon';
+      $$('[data-ekran]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ekran === now)));
+      if (!framed) { box.innerHTML = ''; this.frames = []; return; }
+      if (!box.firstChild) this.build(box);
+      $$('.cihaz', box).forEach(n => n.classList.toggle('secili', n.dataset.id === view));
+      this.fit();
+    },
+    build(box) {
+      const phone = this.phone();
+      const name = { site: phone ? L('Müşterinizin telefonu', 'Your customer’s phone') : L('Müşterinizin bilgisayarı', 'Your customer’s computer'), panel: phone ? L('Sizin telefonunuz', 'Your phone') : L('Sizin bilgisayarınız', 'Your computer') };
+      box.className = `cihazlar gorunum ${phone ? 'tel' : 'pc'}`;
+      box.innerHTML = `<div class="c-yazi"><h1>${phone ? L('Telefonda böyle görünür', 'This is how it looks on a phone') : L('Bilgisayarda böyle görünür', 'This is how it looks on a computer')}</h1>
+        <p>${L('İki ekran birbirine bağlı. Müşteriniz sitede ne yaparsa, sizin ekranınızda hemen görünür. Deneyin.', 'The two screens are linked. Whatever your customer does on the site shows up on your screen right away. Try it.')}</p>
+        ${phone ? '' : `<p class="c-ipucu">${L('Telefonu yan çevirirseniz ekranlar büyür.', 'Turn your phone sideways for a bigger view.')}</p>`}</div>
+        ${['site', 'panel'].map(id => `<figure class="cihaz" data-id="${id}"><figcaption>${name[id]}${phone ? '' : `<button type="button" data-buyut="${id}" aria-pressed="false">${icon('buyut')}<span>${L('Yakınlaştır', 'Zoom in')}</span></button>`}</figcaption><div class="c-kasa"><div class="c-ekran"><iframe title="${esc(name[id])}" src="${location.pathname.split('/').pop() || `${cfg.id}.html`}?ic=1&lang=${lang}#${id}"></iframe></div></div></figure>`).join('')}`;
+      this.frames = $$('iframe', box);
+    },
+    // Çerçeve gerçek ekran ölçüsünde çizilir, sayfaya sığacak kadar küçültülür
+    fit() {
+      $$('.cihaz').forEach(n => {
+        const zoom = n.classList.contains('buyuk'), room = innerHeight - 56 - (this.phone() && innerWidth <= 1120 ? $('.c-yazi').offsetHeight : 0);
+        const col = n.clientWidth - (this.phone() ? 24 : 16);
+        const w = this.phone() ? 390 : PC;
+        const h = this.phone() ? Math.max(620, Math.min(844, room - 90)) : innerWidth > innerHeight ? 720 : 860;
+        const scale = this.phone() ? Math.min(1, (room - 90) / h, col / w) : zoom ? .62 : col / w;
+        n.style.setProperty('--gen-ic', `${w}px`);
+        n.style.setProperty('--yuk-ic', `${h}px`);
+        n.style.setProperty('--olcek', scale.toFixed(4));
+      });
+    },
+    zoom(b) {
+      const n = b.closest('.cihaz'), on = n.classList.toggle('buyuk');
+      b.setAttribute('aria-pressed', String(on));
+      $('span', b).textContent = on ? L('Uzaklaştır', 'Zoom out') : L('Yakınlaştır', 'Zoom in');
+      this.fit();
+    },
+    send(message, except) { this.frames.forEach(f => { if (f.contentWindow !== except) f.contentWindow?.postMessage(message, '*'); }); }
+  };
+  addEventListener('message', e => {
+    const m = e.data;
+    if (e.origin !== self.origin || !m || !m.ori) return;
+    if (inner) {
+      if (e.source !== parent) return;
+      if (m.ori === 'durum') take(m.state, m.fresh);
+      if (m.ori === 'dur') setStill(m.still);
+      return;
+    }
+    const from = devices.frames.find(f => f.contentWindow === e.source);
+    if (!from) return;
+    if (m.ori === 'hazir') { e.source.postMessage({ ori: 'durum', state: shared() }, '*'); e.source.postMessage({ ori: 'dur', still }, '*'); }
+    if (m.ori === 'durum') { take(m.state, m.fresh); devices.send(m, e.source); }
+    if (m.ori === 'git' && ['site', 'panel', 'film'].includes(m.view)) setView(m.view);
+  });
 
   // ---------- Reklam videosu ----------
   const SCENE = 2.52; // saniye; film.mp4 altı eşit sahneden oluşur
@@ -353,14 +467,14 @@ const ORI = (() => {
     else if (name === 'panelTab') s.tab = arg;
     else {
       const result = cfg.act[name](s, arg, node);
-      if (result?.toast) { refresh(); toast(result.toast, result.panel); if (result.panel) { s.fresh = true; s.tab = cfg.panel.tabs[0][0]; } }
+      if (result?.toast) { if (result.panel) { s.fresh = true; s.tab = cfg.panel.tabs[0][0]; } refresh(); toast(result.toast, result.panel); }
     }
     refresh();
     if (name === 'panelTab' && innerWidth < 900) scrollTo({ top: 0, behavior: 'instant' });
   }
   function bind() {
     document.addEventListener('click', e => {
-      const t = e.target.closest('[data-act],[data-view],[data-go],[data-lang],[data-still],[data-film],[data-oran]');
+      const t = e.target.closest('[data-act],[data-view],[data-go],[data-lang],[data-still],[data-film],[data-oran],[data-ekran],[data-buyut]');
       if (!t || t.classList.contains('f-sahne')) {
         if (e.target.id === 'katman') run('close');
         return;
@@ -379,30 +493,35 @@ const ORI = (() => {
         $(`[data-lang="${lang}"]`).focus({ preventScroll: true });
       }
       else if ('still' in d) setStill(!still);
+      else if (d.ekran) devices.choose(d.ekran);
+      else if (d.buyut) devices.zoom(t);
       else if (d.oran) { $('.f-sahne').dataset.oran = d.oran; $$('.f-oranlar button').forEach(b => b.setAttribute('aria-pressed', String(b === t))); }
       else if (d.film === 'toggle') { if (film.video.paused) film.play(); else film.stop(); }
       else if (d.film === 'seek') film.seek(+d.n);
       else if (d.film === 'ses') film.toggleSound();
       else if (d.film === 'copy') navigator.clipboard.writeText($('#fMetin').innerText).then(() => toast(L('Metin kopyalandı', 'Text copied')), () => toast(L('Kopyalanamadı, metni elle seçin', 'Could not copy, please select the text')));
-      else if (d.act) run(d.act, d.arg, t);
+      // Çizim sırasında aynı düğme "gönder" düğmesine dönüşebilir; tıklama formu kendiliğinden göndermesin
+      else if (d.act) { e.preventDefault(); run(d.act, d.arg, t); }
     });
     document.addEventListener('input', e => { if (e.target.dataset.bind) run(e.target.dataset.bind, e.target.type === 'checkbox' ? e.target.checked : e.target.value, e.target); });
     document.addEventListener('submit', e => { const act = e.target.dataset.submit; if (act) { e.preventDefault(); run(act, Object.fromEntries(new FormData(e.target)), e.target); } });
     document.addEventListener('cancel', e => { if (e.target.id === 'katman') { e.preventDefault(); run('close'); } }, true);
     addEventListener('popstate', () => { readHash(); if (s.layer) { s.layer = null; refresh(); } showView(); });
     addEventListener('scroll', moving, { passive: true });
-    addEventListener('resize', moving);
+    addEventListener('resize', () => { moving(); if (devices.on() === $('#g-cihaz').hidden) showView(false); else devices.fit(); });
   }
 
   function basla(config) {
     cfg = config;
     s = { ...cfg.init(), tab: cfg.panel.tabs[0][0], layer: null, fresh: false };
+    last = shared();
     const anchor = readHash();
     bind();
     draw();
     setStill(false);
+    if (inner) parent.postMessage({ ori: 'hazir' }, '*');
     if (anchor) document.getElementById(anchor)?.scrollIntoView();
   }
-  return { basla, L, money, num, day, month, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, refresh: () => refresh() };
+  return { basla, L, money, num, day, month, vakit, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, refresh: () => refresh() };
 })();
-const { L, money, num, day, month, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks } = ORI;
+const { L, money, num, day, month, vakit, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks } = ORI;

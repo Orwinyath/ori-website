@@ -28,3 +28,5 @@
   .es-galeri{grid-template-columns:1fr;height:auto}.es-galeri figure{height:240px}.es-galeri>div{grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}.es-galeri button{height:60px}.es-bilgi{grid-template-columns:1fr}.es-bilgi>div{padding:20px}.es-bilgi h2{font-size:31px}.es-olcu{grid-template-columns:1fr 1fr}.es-olcu div:nth-child(3){border-left:0}.es-olcu div:nth-child(n+3){border-top:1px solid #111}.es-bilgi aside{border:0;border-top:1px solid #111;padding:20px}.es-yol li{grid-template-columns:105px 1fr 55px}
   .es-tahta{grid-template-columns:1fr}.es-tahta section{min-height:0}.es-butce{float:none;display:block}
 }
+/* Kısa telefon ekranında arama düğmesi alttaki çubuğun altında kalmasın */
+@media(max-width:900px) and (max-height:740px){.es-giris>.dolu{height:17svh}}

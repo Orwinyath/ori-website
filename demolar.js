@@ -1,21 +1,29 @@
 // Demo vitrini: her kart, sektörün kendi sayfasındaki siteye, panele ve filme açılır.
 const SEKTORLER = [
   { id: 'restoran', marka: 'Kor Burger', ad: ['Restoran', 'Restaurants'],
-    metin: ['Müşteriniz telefondan siparişini verir, fiş mutfak ekranına düşer. Biten ürünü kapatırsınız, siteden de kalkar.', 'Customers order by phone and the ticket lands on the kitchen screen. Mark an item sold out and it leaves the site.'] },
+    metin: ['Müşteri telefondan sipariş veriyor, fiş mutfaktaki ekrana düşüyor. Biten ürünü kapatınca siteden de kalkıyor.', 'Customers order on their phone and the ticket shows up in the kitchen. Mark an item sold out and it comes off the site too.'] },
   { id: 'guzellik', marka: 'Ayna', ad: ['Güzellik', 'Beauty'],
-    metin: ['Müşteri uzmanını ve saatini seçer, randevu salonun takvimine işlenir. Bir gün önce hatırlatma mesajı gider.', 'Clients choose a stylist and a time, and the booking goes on the salon calendar. A reminder goes out the day before.'] },
+    metin: ['Müşteri kuaförünü ve saatini kendisi seçiyor, randevu deftere düşüyor. Bir gün önce hatırlatma mesajı gidiyor.', 'Clients pick their stylist and time themselves, and it goes in the appointment book. A reminder goes out the day before.'] },
   { id: 'perakende', marka: 'Raf', ad: ['Mağaza', 'Retail'],
-    metin: ['Dükkân ve internet mağazası aynı stoktan satar. Son vazo dükkânda satıldıysa sitede de tükendi yazar.', 'The shop and the website sell from the same stock. If the last vase goes in store, the site says sold out.'] },
+    metin: ['Dükkân ve site aynı stoktan satıyor. Son vazo dükkânda satıldıysa sitede de tükendi yazıyor.', 'The shop and the website sell from the same stock. If the last vase sells in the shop, the site says sold out.'] },
   { id: 'klinik', marka: 'Duru Diş', ad: ['Klinik', 'Clinics'],
-    metin: ['Hasta internetten randevu alır, hatırlatmayı yanıtlar. Biri gelemeyecekse saati bekleyen hastaya önerirsiniz.', 'Patients book online and answer the reminder. If someone can’t come, you offer the slot to a patient who is waiting.'] },
+    metin: ['Hasta internetten randevu alıyor, bir gün önce giden mesaja geleceğini yazıyor. Gelemeyen olursa saatini bekleyen hastaya öneriyorsunuz.', 'Patients book online and reply to the message the day before. If someone can’t make it, you offer the slot to a patient who is waiting.'] },
   { id: 'emlak', marka: 'Eşik', ad: ['Emlak', 'Real estate'],
-    metin: ['Alıcı evi gezer gibi inceler, kredi taksitini hesaplar, görme talebi bırakır. Siz kimi arayacağınızı tek listede görürsünüz.', 'Buyers look around the home, work out the mortgage and ask for a viewing. You see who to call in one list.'] },
+    metin: ['Alıcı ilana bakıyor, kredi taksitini hesaplıyor, evi görmek için gün istiyor. Kimi arayacağınız sizin ekranınızda listeleniyor.', 'Buyers read the listing, work out the mortgage and ask for a viewing. Your screen lists who to call.'] },
   { id: 'turizm', marka: 'Koyak', ad: ['Otel', 'Hotels'],
-    metin: ['Misafir tarihini seçip odasını doğrudan sizden ayırtır, komisyon ödemezsiniz. Hangi odanın hazır olduğunu kat görevlisi işaretler.', 'Guests pick dates and book directly with you, commission free. Housekeeping marks which rooms are ready.'] },
+    metin: ['Misafir odasını doğrudan sizden ayırtıyor, komisyon ödemiyorsunuz. Hangi odanın hazır olduğunu kat görevlisi işaretliyor.', 'Guests book directly with you, so there’s no commission to pay. Housekeeping marks which rooms are ready.'] },
   { id: 'kimya', marka: 'Pervane Kimya', ad: ['Kimya ve hammadde', 'Chemicals and raw materials'],
-    metin: ['Fabrikanın satın almacısı ürünü seçip fiyat ister, siz aynı gün teklif gönderirsiniz. Lot, son kullanma tarihi ve sevkiyat aynı ekranda.', 'A factory buyer picks products and asks for a price, and you quote the same day. Lots, expiry dates and deliveries sit on one screen.'] },
+    metin: ['Fabrikanın satın almacısı ürünü seçip fiyat istiyor, siz aynı gün teklif gönderiyorsunuz. Lot, son kullanma tarihi ve sevkiyat da aynı ekranda.', 'A factory buyer picks the products and asks for a price, and you quote the same day. Lots, expiry dates and deliveries are on the same screen.'] },
   { id: 'uretim', marka: 'Tellak', ad: ['Üretici firma', 'Manufacturers'],
-    metin: ['Evine alan tek tek, dükkânında satan koliyle sipariş verir. İmalathanede hangi partinin kuruduğunu, hangisinin satışa hazır olduğunu görürsünüz.', 'Households buy single bars, shops order by the case. In the workshop you see which batch is curing and which is ready to sell.'] }
+    metin: ['Evine alan tek tek, dükkânında satan koliyle sipariş veriyor. Hangi partinin hâlâ kuruduğunu, hangisinin satışa hazır olduğunu ekrandan görüyorsunuz.', 'Households buy single bars, shops order by the case. The screen shows which batch is still curing and which is ready to sell.'] },
+  { id: 'oto', marka: 'Rölanti', ad: ['Oto servis', 'Car service'],
+    metin: ['Araç sahibi fiyatı görüp randevu alıyor. Başka bir iş çıkarsa fotoğrafını gönderiyorsunuz, müşteri telefondan onaylamadan usta başlamıyor.', 'Drivers see the price and book. If something else comes up you send a photo, and the mechanic doesn’t start until they approve it.'] },
+  { id: 'spor', marka: 'Esne', ad: ['Spor ve pilates stüdyosu', 'Fitness and Pilates studios'],
+    metin: ['Üye dersini ve salondaki yerini seçiyor. Siz kimin geldiğini, kimin paketinin bitmek üzere olduğunu görüyorsunuz.', 'Members choose a class and their spot in the room. You see who turned up and whose pack is about to run out.'] },
+  { id: 'dugun', marka: 'Narlıbağ', ad: ['Düğün ve davet mekânı', 'Wedding and event venues'],
+    metin: ['Çift müsait tarihi buluyor, davetli sayısına göre fiyatı görüyor, mekânı görmek için randevu alıyor. O gün takviminize opsiyonlu olarak düşüyor.', 'Couples find a free date, see the price for their guest count and book a visit. The date goes on hold in your calendar.'] },
+  { id: 'kurs', marka: 'Köprü Dil', ad: ['Kurs merkezi', 'Course centres'],
+    metin: ['Siteye giren seviye testini çözüyor, ücretsiz deneme dersine yazılıyor. Kimi arayacağınız, derse kimin gelmediği, hangi taksitin geciktiği sizin ekranınızda.', 'Visitors take the level test and sign up for a free trial. Your screen shows who to call, who missed class and which instalment is late.'] }
 ];
 
 // Eski demo bağlantıları (#restoran-yazilim, #restoran-site) yeni sayfalara gitsin
@@ -42,15 +50,20 @@ const L = (tr, en) => (dil === 'en' ? en : tr);
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
 let durgun = Boolean(azHareket);
 
+// Kartlar ve demolar hangi ekranda gösterilsin? Başta ziyaretçinin kendi cihazı seçilidir.
+const cihaz = () => (innerWidth > 900 ? 'bilgisayar' : 'telefon');
+let ekran = ['bilgisayar', 'telefon'].find(x => x === new URLSearchParams(location.search).get('gorunum')) || cihaz();
+
 const kart = (x, i) => {
-  const sayfa = `demo/${x.id}.html`;
+  const tel = ekran === 'telefon';
+  const sayfa = `demo/${x.id}.html${ekran === cihaz() ? '' : `?gorunum=${ekran}`}`;
   const yol = `gorseller/${x.id}/`;
   const film = x.id === 'klinik' ? L('Tanıtım videosu', 'Info video') : L('Reklam videosu', 'Video ad');
   return `
-  <article class="vt vt-${x.id}${i % 2 ? ' ters' : ''}" id="${x.id}" aria-labelledby="ad-${x.id}">
+  <article class="vt vt-${x.id}${i % 2 ? ' ters' : ''}${tel ? ' tel' : ''}" id="${x.id}" aria-labelledby="ad-${x.id}">
     <div class="vt-sahne">
-      <a class="vt-site" href="${sayfa}#site"><img src="${yol}vitrin-site-${dil}.webp" width="1120" height="700" alt="${x.marka}: ${L('web sitesi', 'website')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Web sitesi', 'Website')}</span></a>
-      <a class="vt-panel" href="${sayfa}#panel"><img src="${yol}vitrin-panel-${dil}.webp" width="1120" height="700" alt="${x.marka}: ${L('yönetim paneli', 'control panel')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Yönetim paneli', 'Control panel')}</span></a>
+      <a class="vt-site" href="${sayfa}#site"><img src="${yol}vitrin-${tel ? 'telefon-' : ''}site-${dil}.webp" ${tel ? 'width="585" height="1266"' : 'width="1120" height="700"'} alt="${x.marka}: ${L('web sitesi', 'website')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Web sitesi', 'Website')}</span></a>
+      <a class="vt-panel" href="${sayfa}#panel"><img src="${yol}vitrin-${tel ? 'telefon-' : ''}panel-${dil}.webp" ${tel ? 'width="585" height="1266"' : 'width="1120" height="700"'} alt="${x.marka}: ${L('yönetim paneli', 'control panel')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Yönetim paneli', 'Control panel')}</span></a>
       <a class="vt-film" href="${sayfa}#film" aria-label="${x.marka}: ${film}"><video src="${yol}film-kucuk.mp4" poster="${yol}film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span>${film}</span></a>
     </div>
     <div class="vt-yazi">
@@ -75,7 +88,10 @@ function oynat(video) {
 }
 
 function durDugmesi() {
-  $('dur').textContent = durgun ? L('Videoları oynat', 'Play videos') : L('Videoları durdur', 'Pause videos');
+  const ad = durgun ? L('Videoları oynat', 'Play videos') : L('Videoları durdur', 'Pause videos');
+  $('dur').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${durgun ? 'M8 5v14l11-7z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'}"/></svg>`;
+  $('dur').title = ad;
+  $('dur').setAttribute('aria-label', ad);
 }
 
 function ciz() {
@@ -98,9 +114,16 @@ function ciz() {
   $('vitrin').innerHTML = SEKTORLER.map(kart).join('');
   document.querySelectorAll('.vt').forEach(n => { if (gelenler.has(n.id)) n.classList.add('geldi'); else kartGoz.observe(n); });
   document.querySelectorAll('.vt video').forEach(v => filmGoz.observe(v));
+  document.querySelectorAll('[data-ekran]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ekran === ekran)));
   durDugmesi();
 }
 
+$('ekran').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) { ekran = b.dataset.ekran; ciz(); }
+});
+// Geri tuşuyla dönüldüğünde ya da pencere daraldığında bağlantılar doğru görünüme gitsin
+matchMedia('(max-width:900px)').addEventListener('change', () => ciz());
 document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => {
   dil = b.dataset.lang;
   yaz('ori-lang', dil);

@@ -2,8 +2,8 @@
 // Türkçe metinler doğrudan index.html içinde durur; İngilizce karşılıklar burada.
 const EN = {
   'meta.title': 'ori | Websites, business software and video ads',
-  'meta.description': 'We build websites, control panels, online shops and video ads for businesses. Try working demos for eight industries.',
-  'meta.ogDescription': 'We build websites, control panels, online shops and video ads for businesses. Try working demos for eight industries.',
+  'meta.description': 'We build websites, control panels, online shops and video ads for businesses. Try working demos for twelve industries.',
+  'meta.ogDescription': 'We build websites, control panels, online shops and video ads for businesses. Try working demos for twelve industries.',
 
   'aria.brand': 'ori home',
   'aria.nav': 'Main menu',
@@ -15,59 +15,62 @@ const EN = {
   'hero.more': 'Tell us about your project',
 
   'services.title': 'What we do',
-  'services.lead': 'Start with one service or ask for all of them together.',
+  'services.lead': 'You can just have a website made, or have us do all of it.',
 
   's1.title': 'Websites',
   's1.text': 'Customers open it on their phone, find what they need and place an order or booking themselves. In more than one language if you like.',
   's1.link': 'Browse sample sites <span>↗</span>',
 
   's2.title': 'Control panels and software',
-  's2.text': 'Follow orders, stock, calendars and customers on one screen, instead of across notebooks, messages and spreadsheets.',
+  's2.text': 'Orders, stock, calendar and customer records are on one screen. No more checking a notebook, your messages and a spreadsheet.',
   's2.link': 'Try a panel <span>↗</span>',
 
   's3.title': 'Online shops',
-  's3.text': 'Sell your products online too, with the same stock count in the shop and on the site.',
+  's3.text': 'Sell your products online too. When something sells in the shop, the site’s stock goes down as well.',
   's3.link': 'Visit a sample shop <span>↗</span>',
 
   's4.title': 'Video ads',
-  's4.text': 'Videos with voice-over that present your product in 15 seconds, for Instagram, TikTok and your website.',
+  's4.text': '15-second videos with a voice-over. Use them on Instagram, TikTok and your own site.',
   's4.link': 'Watch a video <span>↗</span>',
 
   's5.title': 'AI assistants',
-  's5.text': 'Assistants that answer common questions, sort messages and draft texts and reports. You have the final say.',
-  's5.link': 'Let’s see where it helps you <span>↗</span>',
+  's5.text': 'It answers common questions, sorts incoming messages and prepares reports. You decide what it can do on its own.',
+  's5.link': 'Ask if it would help you <span>↗</span>',
 
   's6.title': 'Need something else?',
-  's6.text': 'What slows you down most at work? Tell us and we’ll find a way to fix it together.',
+  's6.text': 'Which job takes up most of your time? Write to us and we’ll tell you whether we can help.',
   's6.link': 'Write to us <span>↗</span>',
 
   'approach.title': 'We learn your business first',
   'approach.text': 'Who takes the orders, who counts the stock, what do customers ask most? We design the screens around those answers.',
 
   'p1.title': 'Easy for your team',
-  'p1.text': 'The screens use the words you use at work, not technical terms.',
+  'p1.text': 'If you call it a “job card”, the screen says “job card” too.',
 
-  'p2.title': 'Works well on a phone',
-  'p2.text': 'You and your customers can do everything from a phone.',
+  'p2.title': 'Fits the phone and the computer',
+  'p2.text': 'You and your customers can do everything from a phone too. Use the switch to compare.',
+  'view.pc': 'On a computer',
+  'view.phone': 'On a phone',
+  'aria.view': 'Screen size',
 
-  'p3.title': 'Only what you need',
-  'p3.text': 'No features you’ll never use cluttering the screen.',
+  'p3.title': 'No extra buttons',
+  'p3.text': 'We leave out what you won’t use, so the screen stays clear.',
 
   'demos.title': 'Try before you buy',
-  'demos.text': 'We built a working example for eight industries. Place an order, book a visit, then see what the business sees.',
+  'demos.text': 'We built a working example for twelve industries. Place an order, book a visit, then see what the business sees.',
   'demos.link': 'Explore the demos <span>↗</span>',
 
   'process.title': 'How we work',
   'process.lead': 'Four steps from your first message to launch day.',
 
-  'step1.title': 'We meet',
-  'step1.text': 'We listen to how you work and what slows you down.',
+  'step1.title': 'We talk',
+  'step1.text': 'You tell us what you do and what takes up most of your time.',
 
   'step2.title': 'We agree the plan',
   'step2.text': 'We settle what will be built, how long it takes and the price before starting.',
 
-  'step3.title': 'We build it together',
-  'step3.text': 'You click through the first screens and we adjust them to your comments.',
+  'step3.title': 'We show you the first screens',
+  'step3.text': 'You click around, and we fix whatever you don’t like.',
 
   'step4.title': 'We go live',
   'step4.text': 'Your site opens and we show your team how to use everything.',
@@ -222,7 +225,11 @@ const DEMO_SECTORS = {
   emlak: ['Emlak', 'Real estate'],
   turizm: ['Otel & turizm', 'Hotels & tourism'],
   kimya: ['Kimya & hammadde', 'Chemicals & raw materials'],
-  uretim: ['Üretici firma', 'Manufacturing']
+  uretim: ['Üretici firma', 'Manufacturing'],
+  oto: ['Oto servis', 'Car service'],
+  spor: ['Spor & pilates stüdyosu', 'Fitness & Pilates studio'],
+  kurs: ['Kurs merkezi', 'Course centre'],
+  dugun: ['Düğün & davet mekânı', 'Wedding venue']
 };
 const [demoSector, demoKind] = (new URLSearchParams(location.search).get('demo') || '').split('-');
 if (Object.hasOwn(DEMO_SECTORS, demoSector)) {
@@ -239,3 +246,12 @@ const heroFilm = document.querySelector('.hv-film');
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
   new IntersectionObserver(([k]) => (k.isIntersecting ? heroFilm.play().catch(() => {}) : heroFilm.pause())).observe(heroFilm);
 }
+
+// Aynı ekranın bilgisayarda ve telefonda nasıl göründüğü
+const viewSwitch = document.querySelector('.gor-dugme');
+viewSwitch.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  viewSwitch.querySelectorAll('button').forEach(n => n.setAttribute('aria-pressed', String(n === b)));
+  document.querySelector('.approach-art').dataset.gor = b.dataset.gor;
+});
