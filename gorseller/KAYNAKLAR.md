@@ -92,6 +92,20 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `emlak/f3.webp` | [Fotoğraf 21071043](https://www.pexels.com/photo/21071043/) | sayfasında |
 | `emlak/dis1.webp` | [Fotoğraf 27459248](https://www.pexels.com/photo/27459248/) | sayfasında |
 | `emlak/dis2.webp` | [Fotoğraf 16110999](https://www.pexels.com/photo/16110999/) | sayfasında |
+| `emlak/nehir-ic.webp` | [Fotoğraf 7642002](https://www.pexels.com/photo/7642002/) | sayfasında |
+| `emlak/nehir-yazi.webp` | [Fotoğraf 7642005](https://www.pexels.com/photo/7642005/) | sayfasında |
+| `emlak/nehir.webp` | [Fotoğraf 7642007](https://www.pexels.com/photo/7642007/) | sayfasında |
+| `emlak/nehir-kart.webp` | [Fotoğraf 7642007](https://www.pexels.com/photo/7642007/) | sayfasında |
+| `emlak/selim.webp` | [Fotoğraf 8815910](https://www.pexels.com/photo/8815910/) | sayfasında |
+| `emlak/selim-kart.webp` | [Fotoğraf 8815915](https://www.pexels.com/photo/8815915/) | sayfasında |
+| `emlak/arda-kart.webp` | [Fotoğraf 8112161](https://www.pexels.com/photo/8112161/) | sayfasında |
+| `emlak/el.webp` | [Fotoğraf 8815912](https://www.pexels.com/photo/8815912/) | sayfasında |
+| `emlak/kordon.webp` | [Fotoğraf 18660361](https://www.pexels.com/photo/18660361/) | sayfasında |
+| `emlak/vapur.webp` | [Fotoğraf 39633318](https://www.pexels.com/photo/39633318/) | sayfasında |
+| `emlak/tramvay.webp` | [Fotoğraf 4141075](https://www.pexels.com/photo/4141075/) | sayfasında |
+| `emlak/balat.webp` | [Fotoğraf 38440008](https://www.pexels.com/photo/38440008/) | sayfasında |
+| `emlak/moda.webp` | [Fotoğraf 13739966](https://www.pexels.com/photo/13739966/) | sayfasında |
+| `emlak/ofis.webp` | [Fotoğraf 8112162](https://www.pexels.com/photo/8112162/) | sayfasında |
 | `turizm/oda1.webp` | [Fotoğraf 28536695](https://www.pexels.com/photo/28536695/) | Aljona Ovtšinnikova |
 | `turizm/oda2.webp` | [Fotoğraf 10061391](https://www.pexels.com/photo/10061391/) | cottonbro |
 | `turizm/oda3.webp` | [Fotoğraf 27439405](https://www.pexels.com/photo/27439405/) | Aljona Ovtšinnikova |

@@ -9,7 +9,7 @@ const SEKTORLER = [
   { id: 'klinik', marka: 'Duru Diş', ad: ['Klinik', 'Clinics'],
     metin: ['Hasta internetten randevu alıyor, bir gün önce giden mesaja geleceğini yazıyor. Gelemeyen olursa saatini bekleyen hastaya öneriyorsunuz.', 'Patients book online and reply to the message the day before. If someone can’t make it, you offer the slot to a patient who is waiting.'] },
   { id: 'emlak', marka: 'Eşik', ad: ['Emlak', 'Real estate'],
-    metin: ['Alıcı ilana bakıyor, kredi taksitini hesaplıyor, evi görmek için gün istiyor. Kimi arayacağınız sizin ekranınızda listeleniyor.', 'Buyers read the listing, work out the mortgage and ask for a viewing. Your screen lists who to call.'] },
+    metin: ['Müşteri evin kusurunu da toplam masrafını da ilanda görüyor, boş saatinizden gün seçiyor. Gezenlerin ne dediği her cuma ev sahibine gidiyor.', 'Buyers see the home’s faults and the full cost on the listing, then pick one of your free times. What visitors said goes to the owner every Friday.'] },
   { id: 'turizm', marka: 'Koyak', ad: ['Otel', 'Hotels'],
     metin: ['Misafir odasını doğrudan sizden ayırtıyor, komisyon ödemiyorsunuz. Hangi odanın hazır olduğunu kat görevlisi işaretliyor.', 'Guests book directly with you, so there’s no commission to pay. Housekeeping marks which rooms are ready.'] },
   { id: 'kimya', marka: 'Pervane Kimya', ad: ['Kimya ve hammadde', 'Chemicals and raw materials'],
