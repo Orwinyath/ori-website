@@ -58,7 +58,7 @@ button:disabled{cursor:not-allowed;opacity:.42}
 
 /* ---------- Marka alanı ---------- */
 .marka{background:var(--zemin);color:var(--yazi);font-family:var(--govde)}
-.marka h1,.marka h2,.marka h3{font-family:var(--baslik);text-wrap:balance}
+.marka h1,.marka h2,.marka h3{font-family:var(--baslik);text-wrap:balance}.marka :is(p,li,dd,figcaption){text-wrap:pretty}
 .kap{width:min(1240px,100% - 48px);margin-inline:auto}
 @media(max-width:600px){.kap{width:calc(100% - 36px)}}
 .kurgu{padding:18px 24px;text-align:center;font-size:13px;color:var(--o-soluk);background:var(--o-bg);font-family:var(--o-govde)}
@@ -128,7 +128,7 @@ button:disabled{cursor:not-allowed;opacity:.42}
 .f-logo{position:absolute;top:30px;inset-inline-start:18px;font:700 clamp(16px,5cqi,22px) var(--baslik)}
 .f-yazi{position:absolute;inset:auto 0 0;padding:0 7cqi 15cqi;visibility:hidden}.f-yazi.acik{visibility:visible}.f-yazi[data-yer=orta]{bottom:auto;top:50%;transform:translateY(-50%);padding-bottom:0;text-align:center}.f-sahne[data-oran="916"] .f-yazi[data-yer=ust]{top:0;bottom:auto;padding:21cqi 7cqi 0}.f-sahne[data-oran="916"]:has([data-yer=ust].acik) .f-golge{background:linear-gradient(#0009,transparent 46%)}
 .f-yazi p{font:var(--film,800 13cqi/1 Manrope);letter-spacing:var(--film-ara,-.03em);text-wrap:balance;text-shadow:0 1px 3px #0006,0 2px 30px #000a}
-.f-yazi .kel>span{animation:none}.f-yazi.acik .kel>span{animation:kelime .7s var(--egri) both;animation-delay:calc(var(--i)*80ms)}
+html:lang(ar) .f-yazi p{line-height:1.3}.f-yazi .kel>span{animation:none}.f-yazi.acik .kel>span{animation:kelime .7s var(--egri) both;animation-delay:calc(var(--i)*80ms)}
 .f-yazi small{display:block;font:500 4.8cqi/1.4 var(--govde);margin-top:5cqi;animation:none}.f-yazi.acik small,.f-yazi.acik b{animation:alttan .7s .45s var(--egri) both}
 .f-yazi b{display:inline-block;margin-top:6cqi;padding:3.4cqi 6cqi;border-radius:var(--dugme-kose,99px);background:var(--vurgu);color:var(--vurgu-yazi,#fff);font:700 4.8cqi var(--govde)}
 .f-buyuk{position:absolute;inset:0;display:grid;place-items:center;width:100%;color:#fff}.f-buyuk .ik{width:74px;height:74px;padding:20px;border-radius:50%;background:#0009;backdrop-filter:blur(6px);transition:opacity .25s}.f-sahne[data-oynuyor=true] .f-buyuk .ik{opacity:0}.f-sahne[data-oynuyor=true] .f-buyuk:hover .ik{opacity:1}

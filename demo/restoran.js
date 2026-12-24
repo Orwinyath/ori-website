@@ -190,7 +190,7 @@ function uygun(s, u) {
     if (k === 'aci') { if (u.aci) { if (u.cik.includes('jalapeno')) cikar.add('jalapeno'); else yok.push(L('acı', 'chilli')); } return; }
     const kaynak = al.filter(([id]) => MALZEME[id][3].includes(k)).map(x => x[0]);
     if (!kaynak.length) return;
-    if (kaynak.every(id => u.cik.includes(id))) kaynak.forEach(id => cikar.add(id)); else yok.push(alerjenAdi(k).toLocaleLowerCase(ORI_DIL.yerel));
+    if (kaynak.every(id => u.cik.includes(id))) kaynak.forEach(id => cikar.add(id)); else yok.push(kucuk(alerjenAdi(k)));
   });
   return { yok, cikar: yok.length ? [] : [...cikar] };
 }
@@ -288,7 +288,7 @@ async function kartiCiz({ dukkan, masa }) {
   c.font = `600 74px ${BASLIK}`; c.fillText(L('Menü burada', 'The menu is here'), w / 2, 350);
   const k = karekod(menuAdresi({ dukkan, masa })), kare = Math.floor(820 / k.length), bas = (w - kare * k.length) / 2;
   k.forEach((r, y) => r.forEach((x, z) => { if (x) c.fillRect(bas + z * kare, 430 + y * kare, kare, kare); }));
-  c.font = `600 60px ${BASLIK}`; c.fillText(virgullu([ORI_DIL.ad(DUKKAN[dukkan][0]), L(`Masa ${masa}`, `Table ${masa}`)]), w / 2, 1370);
+  c.font = `600 60px ${BASLIK}`; c.fillText(virgullu([ORI_DIL.ad(DUKKAN[dukkan][0]), L(`Masa ${masa}`, `table ${masa}`)]), w / 2, 1370);
   const satirla = (metin, y, font, ara) => { c.font = font; let s = ''; metin.split(' ').forEach(x => { if (c.measureText(`${s} ${x}`).width > 980) { c.fillText(s, w / 2, y); y += ara; s = x; } else s = s ? `${s} ${x}` : x; }); c.fillText(s, w / 2, y); return y + ara; };
   satirla(KART_NOTU(), satirla(L('Telefonunuzun kamerasını tutun, uygulama gerekmez.', 'Point your phone’s camera at it. No app needed.'), 1452, `500 40px ${GOVDE}`, 52) + 24, `400 31px ${GOVDE}`, 42);
   t.toBlob(b => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: `kor-burger-${DUKKAN[dukkan][4] || 'alsancak'}-masa-${masa}.png` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
@@ -297,7 +297,9 @@ async function kartiCiz({ dukkan, masa }) {
 const zamlilar = s => URUNLER.filter(u => s.zam.kat === 'hepsi' || u.kat === s.zam.kat).map(u => { const f = fiyat(s, u), y = f * (1 + s.zam.oran / 100), adim = y < 100 ? 5 : 10; return [u, f, s.zam.oran ? Math.max(adim, Math.round(y / adim) * adim) : f]; });
 
 // ---------- Menü parçaları ----------
-const alerjenYazi = d => (d.al.length ? virgullu(d.al.map(alerjenAdi)) : L('Alerjen yok', 'No allergens'));
+const buyukBas = t => t.replace(/^(\*?)(.)/, (_, y, h) => y + h.toLocaleUpperCase(ORI_DIL.yerel));
+const kucuk = t => t.toLocaleLowerCase(ORI_DIL.yerel);
+const alerjenYazi = d => (d.al.length ? kucuk(virgullu(d.al.map(alerjenAdi))) : L('alerjen yok', 'no allergens'));
 const isaretler = u => `${u.aci ? `<i class="kb-aci">${cizim(ACI)}${L('Acı', 'Hot')}</i>` : ''}${u.et || ['tatli', 'icecek'].includes(u.kat) ? '' : `<i class="kb-etsiz">${cizim(YAPRAK)}${L('Etsiz', 'Meat-free')}</i>`}`;
 function kart(s, u) {
   const d = deger(s, u), bitti = s.bitti.includes(u.id), { yok, cikar } = uygun(s, u);
@@ -305,9 +307,8 @@ function kart(s, u) {
     <span class="kb-yazi"><span class="kb-baslik"><i>${u.no}</i><b>${ad(u)}</b><strong>${tl(fiyat(s, u))}</strong></span>
       <span class="kb-ic">${L(...u.d)}</span>
       <span class="kb-deger"><em>${olcu(num(d.kcal), 'kcal')}</em>${isaretler(u)}</span>
-      ${yok.length ? `<span class="kb-uyari">${L('İçinde var:', 'Contains')} ${virgullu(yok)}</span>` : cikar.length ? `<span class="kb-uyari olur">${L('Koymadan yapabiliriz:', 'We can leave out:')} ${virgullu(cikar.map(kisa))}</span>` : `<span class="kb-alerjen">${alerjenYazi(d)}</span>`}</span>`)}</li>`;
+      ${yok.length ? `<span class="kb-uyari">${L('İçinde var:', 'Contains')} ${virgullu(yok)}</span>` : cikar.length ? `<span class="kb-uyari olur">${L('Koymadan yapabiliriz:', 'We can leave out:')} ${virgullu(cikar.map(kisa))}</span>` : `<span class="kb-alerjen">${buyukBas(alerjenYazi(d))}</span>`}</span>`)}</li>`;
 }
-const buyukBas = t => t.replace(/^(\*?)(.)/, (_, y, h) => y + h.toLocaleUpperCase(ORI_DIL.yerel));
 const icindekiler = al => `${buyukBas(virgullu(al.filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(([id]) => malzeme(id))))}.`.replace(/\*([^*]+)\*/g, '<b>$1</b>');
 const ETIKET = [[1, 'Yağ', 'Fat'], [2, 'Doymuş yağ', 'of which saturates', 1], [3, 'Karbonhidrat', 'Carbohydrate'], [4, 'Şekerler', 'of which sugars', 1], [5, 'Lif', 'Fibre'], [0, 'Protein', 'Protein'], [6, 'Tuz', 'Salt']];
 const etiket = d => { const y = 100 / (d.gr || 1), pay = Math.round(d.kcal / 20); return `<div class="kb-etiket"><table><caption>${L('Besin değerleri', 'Nutrition')}</caption>
@@ -479,7 +480,7 @@ ORI.basla({
             <label class="kb-fiyatyaz"><span>₺</span><input type="number" min="1" step="5" inputmode="numeric" data-bind="fiyatYaz" data-arg="${x.id}" value="${fiyat(s, x)}" aria-label="${L(`${ad(x)} fiyatı`, `Price of ${ad(x)}`)}"></label>
             ${btn('bittiMi', x.id, `<i></i>${b ? L('Bitti', 'Off') : L('Var', 'On')}`, 'kb-anahtar', `role="switch" aria-checked="${!b}"`)}${btn('duzenle', x.id, L('Tarif', 'Recipe'), 'p-dugme', x === u ? 'aria-pressed="true"' : '')}</li>`; }).join('')}</ul>
           <section class="kutu kb-duzen"><header>${img(`restoran/${u.id}`)}<div><h2>${ad(u)}</h2><p>${L(`Bir porsiyon ${num(d.gr)} g`, `One portion is ${num(d.gr)} g`)}</p></div><strong>${num(d.kcal)}<small>${L('kcal', 'kcal')}</small></strong></header>
-            <ul>${t.map(([id, g]) => `<li><span>${buyukBas(kisa(id))}${MALZEME[id][3] ? `<small>${virgullu([...MALZEME[id][3]].map(alerjenAdi))}</small>` : ''}</span><label><input type="number" min="0" step="5" inputmode="numeric" data-bind="gram" data-arg="${id}" value="${g}" aria-label="${virgullu([kisa(id), L('gram', 'grams')])}">${L('g', 'g')}</label>${btn('malzemeSil', id, icon('kapat'), '', `aria-label="${L(`${kisa(id)} malzemesini çıkar`, `Remove ${kisa(id)}`)}"`)}</li>`).join('')}</ul>
+            <ul>${t.map(([id, g]) => `<li><span>${buyukBas(kisa(id))}${MALZEME[id][3] ? `<small>${buyukBas(kucuk(virgullu([...MALZEME[id][3]].map(alerjenAdi))))}</small>` : ''}</span><label><input type="number" min="0" step="5" inputmode="numeric" data-bind="gram" data-arg="${id}" value="${g}" aria-label="${virgullu([kisa(id), L('gram', 'grams')])}">${L('g', 'g')}</label>${btn('malzemeSil', id, icon('kapat'), '', `aria-label="${L(`${kisa(id)} malzemesini çıkar`, `Remove ${kisa(id)}`)}"`)}</li>`).join('')}</ul>
             <select data-bind="malzemeEkle" aria-label="${L('Malzeme ekle', 'Add an ingredient')}"><option value="">${L('Malzeme ekle', 'Add an ingredient')}</option>${Object.keys(MALZEME).filter(id => !t.some(x => x[0] === id)).map(id => [id, buyukBas(kisa(id))]).sort((a, b) => a[1].localeCompare(b[1], ORI_DIL.yerel)).map(([id, x]) => `<option value="${id}">${x}</option>`).join('')}</select>
             <dl class="kb-ozet">${[[L('Protein', 'Protein'), 0], [L('Yağ', 'Fat'), 1], [L('Karbonhidrat', 'Carbs'), 3], [L('Tuz', 'Salt'), 6]].map(([k, i]) => `<div><dt>${k}</dt><dd>${olcu(ond(d.t[i]), 'g')}</dd></div>`).join('')}</dl>
             <p class="kb-pal">${L('Menüde yazan alerjenler', 'Allergens shown on the menu')}: <b>${alerjenYazi(d)}</b></p>
@@ -499,7 +500,7 @@ ORI.basla({
           <div class="kb-ikipano kodlar"><section class="kutu"><h2>${L('Dükkân', 'Shop')}</h2><div class="kb-sekme" role="group">${DUKKAN.map(([x], i) => btn('kodDukkan', i, isim(x), '', `aria-pressed="${i === dukkan}"`)).join('')}</div>
             <h2>${L('Masa', 'Table')}</h2><ul class="kb-masalar">${Array.from({ length: kac }, (_, i) => `<li>${btn('kodMasa', i + 1, i + 1, '', `aria-pressed="${i + 1 === masa}"`)}</li>`).join('')}</ul>
             <p class="kb-pnot">${L('Bu kod gerçekten çalışıyor. Telefonunuzun kamerasını tutun, menü açılsın.', 'This code really works. Point your phone at it and the menu opens.')}</p></section>
-          <section class="kb-onizle"><div class="kb-kart"><b class="kb-logo">Kor Burger</b><p>${L('Menü burada', 'The menu is here')}</p>${karekodSvg(s.kod)}<small>${L('Telefonunuzun kamerasını tutun, uygulama gerekmez.', 'Point your phone’s camera at it. No app needed.')}</small><span>${virgullu([isim(ad_), L(`Masa ${masa}`, `Table ${masa}`)])}</span><em>${KART_NOTU()}</em></div>
+          <section class="kb-onizle"><div class="kb-kart"><b class="kb-logo">Kor Burger</b><p>${L('Menü burada', 'The menu is here')}</p>${karekodSvg(s.kod)}<small>${L('Telefonunuzun kamerasını tutun, uygulama gerekmez.', 'Point your phone’s camera at it. No app needed.')}</small><span>${virgullu([isim(ad_), L(`Masa ${masa}`, `table ${masa}`)])}</span><em>${KART_NOTU()}</em></div>
             ${btn('kartIndir', '', L('Baskıya hazır indir', 'Download for printing'), 'p-dugme ana')}</section></div>`;
       },
       rakam: s => {
@@ -518,7 +519,7 @@ ORI.basla({
   film: {
     title: ['Kor Burger tanıtım videosu', 'Kor Burger promo video'],
     text: ['Instagram’da ve TikTok’ta akşam yemeği saatinde çıkıyor. Dükkândaki ekranda da sessiz dönüyor.', 'Runs on Instagram and TikTok around dinner time, and plays without sound on the screen in the shop.'],
-    muzik: 'Loopster', diller: ['en'],
+    muzik: 'Loopster', diller: ['en', 'ru', 'ar'], sesler: ['tr', 'en', 'ru', 'ar'],
     ses: ['Kıymayı her sabah kendimiz çekiyoruz, köfteyi kömür ateşinde pişiriyoruz. Cheddar’ı bol, sosunu da biz yapıyoruz. Masadaki karekodu okutun, içinde ne var, kaç kalori, hepsi yazıyor. Alsancak’tayız, gece ikiye kadar.', 'We mince the beef ourselves every morning and grill it over charcoal. Plenty of cheddar, and we make the sauce too. Scan the code on your table and see what’s in it, calories and all. We’re in Alsancak, open until two.'],
     post: ['Izgara yandı 🔥 Kıbrıs Şehitleri’ndeyiz, gece 02.00’ye kadar. İçinde ne var, kaç kalori, masadaki karekodda yazıyor. #korburger #alsancak', 'The grill is on 🔥 Find us on Kıbrıs Şehitleri Street until 2 am. Ingredients and calories are on the QR code at your table. #korburger #alsancak'],
     scenes: [

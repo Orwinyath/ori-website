@@ -52,7 +52,7 @@ ORI_DIL.ekle('ru', 'ortak', {
   'Demo view': 'Что показать',
   'Website': 'Сайт',
   'Control panel': 'Панель управления',
-  'Video ad': 'Рекламный ролик',
+  'Video ad': 'Ролик',
   'Screen size': 'Размер экрана',
   'Computer': 'Компьютер',
   'Phone': 'Телефон',

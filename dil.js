@@ -79,6 +79,7 @@ const ORI_DIL = (() => {
   const yukle = dil => Promise.all(!Object.hasOwn(kitap, dil) ? [] : dosyalar.filter(x => !gelen.has(`${x}.${dil}`)).map(x => new Promise(tamam => {
     const s = document.createElement('script');
     s.src = new URL(`dil/${x}.${dil}.js${surum}`, kok);
+    s.async = false; // sırayla çalışsın: demonun sözlüğü ortak sözlükteki bir cümleyi değiştirebilir
     s.onload = s.onerror = tamam;
     document.head.append(s);
   })));
@@ -109,7 +110,7 @@ const ORI_DIL = (() => {
   }
 
   // Vitrindeki ekran görüntüleri (gorseller/<demo>/vitrin-…-<dil>.webp): burada yazmayan demo İngilizcesiyle görünür
-  const VITRIN = { ru: [], ar: [] };
+  const VITRIN = { ru: ['restoran', 'oto', 'guzellik'], ar: ['restoran', 'oto', 'guzellik'] };
   const vitrin = demo => (VITRIN[kod]?.includes(demo) === false ? 'en' : kod);
 
   // ---------- Dil menüsü ----------

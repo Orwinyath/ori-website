@@ -36,6 +36,8 @@ const ORI = (() => {
   // Saatler 09.30 diye tutulur, Türkçe dışında 09:30 yazılır; "10.00–12.00" satır sonunda ikiye bölünmez
   const vakit = t => L(String(t), String(t).replaceAll('.', ':')).replace('–', '\u2060–\u2060');
   const isim = x => (Array.isArray(x) ? L(...x) : esc(ORI_DIL.ad(x))); // iki dilli ya da düz ad
+  // Listedeki kişi ve yer adları sayfanın diline göre yazılır: adlar(USTALAR, 'ad', 'semt')
+  const adlar = (liste, ...alanlar) => { liste.forEach(x => alanlar.forEach(a => { const asil = x[a]; Object.defineProperty(x, a, { enumerable: true, get: () => ORI_DIL.ad(asil) }); })); return liste; };
   const virgul = () => (ORI_DIL.sagdan ? '،' : ',');
   const virgullu = liste => liste.join(`${virgul()} `); // "süt, yumurta, susam"
 
@@ -152,7 +154,7 @@ const ORI = (() => {
     return `<div class="p-bas"><div><h1>${L('Mesajlar', 'Messages')}</h1><p>${L('WhatsApp’tan yazanlar ve numarasını bırakanlar', 'WhatsApp messages and callback requests')}</p></div></div>
       <div class="y-mesajlar"><ul class="y-kisiler">${s.yazisma.map(y => `<li>${btn('konus', y.no, `<i>${isim(y.ad)[0]}</i><span><b>${isim(y.ad)}</b><small>${son(y)}</small></span><em>${vakit(y.saat)}${y.okundu ? '' : '<u></u>'}</em>`, '', y === a ? 'aria-current="true"' : '')}</li>`).join('')}</ul>
       <section class="kutu y-konusma"><header><b>${isim(a.ad)}</b>${tag(a.form ? L('Siteden numara bıraktı', 'Left a number on the site') : 'WhatsApp', a.form ? 'dikkat' : 'iyi')}</header>
-        ${a.form ? `<dl class="y-bilgi">${a.form.map(([k, v]) => `<div><dt>${isim(k)}</dt><dd>${isim(v)}</dd></div>`).join('')}</dl><div class="y-isler">${a.arandi ? tag(L(`Arandı, ${a.arandi}`, `Called at ${vakit(a.arandi)}`), 'iyi') : btn('arandi', a.no, L('Arandı olarak işaretle', 'Mark as called'), 'p-dugme ana')}${m.is ? (a.isacildi ? tag(L(...m.is.oldu), 'iyi') : btn('mesajIs', a.no, L(...m.is.ad), 'p-dugme')) : ''}</div>` : ''}
+        ${a.form ? `<dl class="y-bilgi">${a.form.map(([k, v]) => `<div><dt>${isim(k)}</dt><dd><bdi>${isim(v)}</bdi></dd></div>`).join('')}</dl><div class="y-isler">${a.arandi ? tag(L(`Arandı, ${a.arandi}`, `Called at ${vakit(a.arandi)}`), 'iyi') : btn('arandi', a.no, L('Arandı olarak işaretle', 'Mark as called'), 'p-dugme ana')}${m.is ? (a.isacildi ? tag(L(...m.is.oldu), 'iyi') : btn('mesajIs', a.no, L(...m.is.ad), 'p-dugme')) : ''}</div>` : ''}
         ${a.m.length ? `<ul class="y-balonlar" data-dip="${a.no}-${a.m.length}">${a.m.map(x => balon(x, true)).join('')}</ul>` : ''}
         ${a.form ? '' : `<div class="y-hizli">${m.cevaplar.map((c, i) => btn('cevapHazir', i, L(...c))).join('')}</div>${yaziKutusu('cevap', L('Cevap yazın', 'Type a reply'))}`}</section></div>`;
   };
@@ -680,6 +682,6 @@ const ORI = (() => {
     if (cfg.yer) setInterval(refresh, 30000); // açık mı bilgisi saat ilerledikçe değişir
     if (anchor) document.getElementById(anchor)?.scrollIntoView();
   });
-  return { basla, L, money, num, day, month, vakit, esc, isim, virgullu, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, yer, refresh: () => refresh() };
+  return { basla, L, money, num, day, month, vakit, esc, isim, adlar, virgullu, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, yer, refresh: () => refresh() };
 })();
-const { L, money, num, day, month, vakit, esc, isim, virgullu, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, yer } = ORI;
+const { L, money, num, day, month, vakit, esc, isim, adlar, virgullu, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, yer } = ORI;

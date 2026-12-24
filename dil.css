@@ -17,9 +17,13 @@
 @keyframes dil-in{from{opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.dil-sec ul{animation:none}}
 
+/* ---------- Rusça ---------- */
+/* Gün ve ay adları küçük harfle gelir; panel başlığının başında büyük olsun. */
+html:lang(ru) .p-bas :is(h1,p)::first-letter{text-transform:uppercase}
+
 /* ---------- Arapça ---------- */
-/* Harfler bitişik yazılır: aralık açmak ya da eğmek kelimeyi bozar. Üst ve alt işaretler için satırlar daha açıktır. */
-html:lang(ar) *{letter-spacing:normal!important;font-style:normal!important;text-transform:none!important}
+/* Harfler bitişik yazılır: aralık açmak ya da eğmek kelimeyi bozar (markaların Latin harfli logosu dışında). Üst ve alt işaretler için satırlar daha açıktır. */
+html:lang(ar) :not([class*=-logo],[class*=-logo] *){letter-spacing:normal!important;font-style:normal!important;text-transform:none!important}
 html:lang(ar) :is(h1,h2,h3,h4){line-height:1.36!important}
 /* Yön gösteren simgeler */
 .yonlu{display:inline-block}[dir=rtl] .yonlu{scale:-1 1}
