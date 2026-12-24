@@ -110,7 +110,7 @@ const ORI_DIL = (() => {
   }
 
   // Vitrindeki ekran görüntüleri (gorseller/<demo>/vitrin-…-<dil>.webp): burada yazmayan demo İngilizcesiyle görünür
-  const VITRIN = { ru: ['restoran', 'oto', 'guzellik', 'klinik', 'spor', 'kurs'], ar: ['restoran', 'oto', 'guzellik', 'klinik', 'spor', 'kurs'] };
+  const VITRIN = { ru: ['restoran', 'oto', 'guzellik', 'klinik', 'spor', 'kurs', 'perakende'], ar: ['restoran', 'oto', 'guzellik', 'klinik', 'spor', 'kurs', 'perakende'] };
   const vitrin = demo => (VITRIN[kod]?.includes(demo) === false ? 'en' : kod);
 
   // ---------- Dil menüsü ----------
