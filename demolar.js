@@ -33,19 +33,7 @@ if (eskiTur && SEKTORLER.some(x => x.id === eskiSektor)) {
 }
 
 const $ = id => document.getElementById(id);
-const oku = k => { try { return localStorage.getItem(k); } catch { return null; } };
-const yaz = (k, v) => { try { localStorage.setItem(k, v); } catch { /* depolama kapalı olabilir */ } };
-
-function ilkDil() {
-  const istek = new URLSearchParams(location.search).get('lang');
-  if (istek === 'tr' || istek === 'en') return istek;
-  const kayitli = oku('ori-lang');
-  if (kayitli === 'tr' || kayitli === 'en') return kayitli;
-  if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/Istanbul') return 'tr';
-  return (navigator.languages || [navigator.language]).some(l => l?.toLowerCase().startsWith('tr')) ? 'tr' : 'en';
-}
-let dil = ilkDil();
-const L = (tr, en) => (dil === 'en' ? en : tr);
+const { L } = ORI_DIL;
 
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
 let durgun = Boolean(azHareket);
@@ -62,8 +50,8 @@ const kart = (x, i) => {
   return `
   <article class="vt vt-${x.id}${i % 2 ? ' ters' : ''}${tel ? ' tel' : ''}" id="${x.id}" aria-labelledby="ad-${x.id}">
     <div class="vt-sahne">
-      <a class="vt-site" href="${sayfa}#site"><img src="${yol}vitrin-${tel ? 'telefon-' : ''}site-${dil}.webp" ${tel ? 'width="585" height="1266"' : 'width="1120" height="700"'} alt="${x.marka}: ${L('web sitesi', 'website')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Web sitesi', 'Website')}</span></a>
-      <a class="vt-panel" href="${sayfa}#panel"><img src="${yol}vitrin-${tel ? 'telefon-' : ''}panel-${dil}.webp" ${tel ? 'width="585" height="1266"' : 'width="1120" height="700"'} alt="${x.marka}: ${L('yönetim paneli', 'control panel')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Yönetim paneli', 'Control panel')}</span></a>
+      <a class="vt-site" href="${sayfa}#site"><img src="${yol}vitrin-${tel ? 'telefon-' : ''}site-${ORI_DIL.vitrin(x.id)}.webp" ${tel ? 'width="585" height="1266"' : 'width="1120" height="700"'} alt="${x.marka}: ${L('web sitesi', 'website')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Web sitesi', 'Website')}</span></a>
+      <a class="vt-panel" href="${sayfa}#panel"><img src="${yol}vitrin-${tel ? 'telefon-' : ''}panel-${ORI_DIL.vitrin(x.id)}.webp" ${tel ? 'width="585" height="1266"' : 'width="1120" height="700"'} alt="${x.marka}: ${L('yönetim paneli', 'control panel')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Yönetim paneli', 'Control panel')}</span></a>
       <a class="vt-film" href="${sayfa}#film" aria-label="${x.marka}: ${film}"><video src="${yol}film-kucuk.mp4" poster="${yol}film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span>${film}</span></a>
     </div>
     <div class="vt-yazi">
@@ -95,8 +83,7 @@ function durDugmesi() {
 }
 
 function ciz() {
-  document.documentElement.lang = dil;
-  oriMenu(dil);
+  oriMenu();
   document.title = L('ori | Sektör demoları', 'ori | Industry demos');
   document.querySelectorAll('[data-en]').forEach(n => {
     n.dataset.tr ??= n.innerHTML;
@@ -106,7 +93,6 @@ function ciz() {
     n.dataset.trAria ??= n.getAttribute('aria-label');
     n.setAttribute('aria-label', L(n.dataset.trAria, n.dataset.enAria));
   });
-  document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === dil)));
   filmGoz.disconnect();
   kartGoz.disconnect();
   const gelenler = new Set([...document.querySelectorAll('.vt.geldi')].map(n => n.id));
@@ -124,17 +110,18 @@ $('ekran').addEventListener('click', e => {
 });
 // Geri tuşuyla dönüldüğünde ya da pencere daraldığında bağlantılar doğru görünüme gitsin
 matchMedia('(max-width:900px)').addEventListener('change', () => ciz());
-document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => {
-  dil = b.dataset.lang;
-  yaz('ori-lang', dil);
-  ciz();
-}));
+document.querySelector('.lang-switch').addEventListener('click', e => {
+  const b = e.target.closest('[data-lang]');
+  if (b) ORI_DIL.sec(b.dataset.lang, ciz);
+});
 $('dur').addEventListener('click', () => {
   durgun = !durgun;
   durDugmesi();
   document.querySelectorAll('.vt video').forEach(oynat);
 });
 
-ciz();
-// Kartlar sonradan çizildiği için #emlak gibi bağlantılara burada gidilir
-if (SEKTORLER.some(x => x.id === location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
+ORI_DIL.hazirsa(() => {
+  ciz();
+  // Kartlar sonradan çizildiği için #emlak gibi bağlantılara burada gidilir
+  if (SEKTORLER.some(x => x.id === location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
+});

@@ -4,8 +4,7 @@
 // Böylece videolar ve kaydırma konumu, sepete ürün eklerken sıfırlanmaz.
 
 const ORI = (() => {
-  const STORAGE_KEY = 'ori-lang';
-  let lang = detectLanguage();
+  const { L } = ORI_DIL; // diller ve sözlükler: ../dil.js
   let cfg, s, view = 'site', toastTimer, shown, still = false;
   // Sayfa kendi içinde, bir telefon ya da bilgisayar çerçevesinde açılmışsa (bkz. "Telefon ve bilgisayar görünümü")
   const inner = new URLSearchParams(location.search).has('ic') && parent !== window;
@@ -16,34 +15,29 @@ const ORI = (() => {
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-  // ---------- Dil, para, tarih ----------
-  function detectLanguage() {
-    const fromUrl = new URLSearchParams(location.search).get('lang');
-    if (fromUrl === 'tr' || fromUrl === 'en') return fromUrl;
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === 'tr' || saved === 'en') return saved;
-    } catch (e) { /* depolama kapalı olabilir */ }
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    if (tz === 'Europe/Istanbul' || tz === 'Asia/Istanbul') return 'tr';
-    return (navigator.languages || [navigator.language || '']).some(l => /^tr\b/i.test(l)) ? 'tr' : 'en';
-  }
-  const L = (tr, en) => (lang === 'en' ? en : tr);
+  // ---------- Hitap, para, tarih ----------
   const hitap = (siz, sen, en) => L(cfg.sen ? sen : siz, en); // cfg.sen: müşterisine “sen” diyen markalar
-  const locale = () => L('tr-TR', 'en-GB');
-  // Fiyatlar TL yazılır; İngilizcede örnek avro tutarı gösterilir (gerçek kur değildir).
-  const money = tl => (lang === 'en' ? `€${Math.round(tl / 50).toLocaleString('en-GB')}` : `₺${Math.round(tl).toLocaleString('tr-TR')}`);
+  const locale = () => ORI_DIL.yerel;
+  // Fiyatlar TL yazılır; öteki dillerde örnek avro tutarı gösterilir (gerçek kur değildir).
+  // Arapçada tutar, iki yönlü metnin içinde dağılmasın diye kendi yönünde yalıtılır (\u2066…\u2069)
+  const money = tl => {
+    const { kod } = ORI_DIL, n = Math.round(kod === 'tr' ? tl : tl / 50).toLocaleString(locale());
+    return { tr: `₺${n}`, ru: `${n}\u00a0€`, ar: `\u2066€${n}\u2069` }[kod] || `€${n}`;
+  };
   const num = n => n.toLocaleString(locale());
   const day = (offset, opts = { day: 'numeric', month: 'short' }) => {
     const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + offset);
-    return d.toLocaleDateString(locale(), opts);
+    const t = d.toLocaleDateString(locale(), opts);
+    return ORI_DIL.sagdan && opts.weekday === 'short' ? t.replace(/^ال/, '') : t; // Arapçada kısa gün adı yok, başındaki ek düşer
   };
   const month = offset => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + offset, 1, 12).toLocaleDateString(locale(), { month: 'short' }); };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  // Saatler 09.30 diye tutulur, İngilizcede 09:30 yazılır; "10.00–12.00" satır sonunda ikiye bölünmez
+  // Saatler 09.30 diye tutulur, Türkçe dışında 09:30 yazılır; "10.00–12.00" satır sonunda ikiye bölünmez
   const vakit = t => L(String(t), String(t).replaceAll('.', ':')).replace('–', '\u2060–\u2060');
-  const isim = x => (Array.isArray(x) ? L(...x) : esc(x)); // iki dilli ya da düz ad
+  const isim = x => (Array.isArray(x) ? L(...x) : esc(ORI_DIL.ad(x))); // iki dilli ya da düz ad
+  const virgul = () => (ORI_DIL.sagdan ? '،' : ',');
+  const virgullu = liste => liste.join(`${virgul()} `); // "süt, yumurta, susam"
 
   // ---------- Parça üreticileri ----------
   const media = name => `../gorseller/${name}`;
@@ -61,9 +55,13 @@ const ORI = (() => {
   const menuBtn = () => btn('menu', '', icon('menu'), 'm-dugme', `aria-label="${L('Menü', 'Menu')}" aria-haspopup="dialog"`);
   const menuLayer = () => ({ type: 'cekmece m-katman', label: L('Menü', 'Menu'), html: `<p class="m-ad">${cfg.brand}</p><nav>${siteMenu.links.join('')}</nav>${siteMenu.main}<p class="m-not">${siteMenu.note}</p>` });
   const part = (name, tag = 'div', cls = '', attrs = '') => `<${tag} class="${cls}" data-part="${name}" ${attrs}></${tag}>`;
-  const icon = (name, cls = '') => `<svg class="ik ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
-  // Kelimeler sırayla belirir, metindeki \n satır başı olur
-  const words = text => { let i = 0; return text.split('\n').map(satir => satir.split(' ').map(w => `<span class="kel"><span style="--i:${i++}">${w}</span></span>`).join(' ')).join('<br>'); };
+  // Yön gösteren simgeler sağdan sola dilde ters çevrilir (bkz. .yonlu, dil.css)
+  const YONLU = ['ok', 'geri', 'gonder'];
+  const icon = (name, cls = '') => `<svg class="ik ${YONLU.includes(name) ? 'yonlu ' : ''}${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+  // Kelimeler sırayla belirir, metindeki \n satır başı olur. Arapça cümlede yan yana duran Latin harfli kelimeler
+  // ("Kor Burger") tek parça kalır, yoksa sıraları ters döner
+  const ARA = /(?<![\p{Script=Latin}\d.,&’-]) | (?![\p{Script=Latin}\d&-])/u;
+  const words = text => { let i = 0; return text.split('\n').map(satir => satir.split(ORI_DIL.sagdan ? ARA : ' ').map(w => `<span class="kel"><span style="--i:${i++}">${w}</span></span>`).join(' ')).join('<br>'); };
 
   const ICONS = {
     ekran: 'M3.5 5h17v11.5h-17zM9 20h6M12 16.5V20', telefon: 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2', buyut: 'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7',
@@ -105,7 +103,7 @@ const ORI = (() => {
   }
   const buyuk = t => t[0].toLocaleUpperCase('tr') + t.slice(1);
   const yer = {
-    ara: (cls = '', label) => `<a class="${cls}" href="tel:+9${cfg.yer.tel.replace(/\D/g, '')}">${icon('tel')}<span>${label || cfg.yer.tel}</span></a>`,
+    ara: (cls = '', label) => `<a class="${cls}" href="tel:+9${cfg.yer.tel.replace(/\D/g, '')}">${icon('tel')}<span>${label || `<bdi dir="ltr">${cfg.yer.tel}</bdi>`}</span></a>`,
     yaz: (cls = '', label, konu = '') => btn('yaz', konu, `${icon('wa')}<span>${label || hitap('WhatsApp’tan yazın', 'WhatsApp’tan yaz', 'Message us on WhatsApp')}</span>`, cls),
     yol: (cls = '', label) => `<a class="${cls}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(cfg.yer.harita)}" target="_blank" rel="noopener">${icon('yol')}<span>${label || L('Yol tarifi', 'Directions')}</span></a>`,
     acik: (cls = '') => part('acik', 'span', `y-acik ${cls}`),
@@ -143,7 +141,7 @@ const ORI = (() => {
   const yaziKutusu = (act, label, hazir = '') => `<form class="y-kutu" data-submit="${act}"><input name="t" maxlength="300" autocomplete="off" value="${esc(hazir)}" placeholder="${label}" aria-label="${label}"><button aria-label="${L('Gönder', 'Send')}">${icon('gonder')}</button></form>`;
   const sohbet = s => {
     const y = s.yazisma.find(x => x.ben && x.m.length), d = acikMi(), m = cfg.mesaj;
-    return { type: 'y-sohbet', label: 'WhatsApp', html: `<header><i>${cfg.brand[0]}</i><p><b>${cfg.brand}</b><small>${d.acik ? L('Genelde birkaç dakikada yazıyoruz', 'We usually reply within minutes') : `${d.kisa}, ${d.ne}`}</small></p></header>
+    return { type: 'y-sohbet', label: 'WhatsApp', html: `<header><i>${cfg.brand[0]}</i><p><b>${cfg.brand}</b><small>${d.acik ? L('Genelde birkaç dakikada yazıyoruz', 'We usually reply within minutes') : virgullu([d.kisa, d.ne])}</small></p></header>
       <ul class="y-balonlar" role="log" data-dip="${y ? y.m.length : 0}"><li class="gelen"><p>${L(...m.merhaba)}</p></li>${y ? y.m.map(x => balon(x, false)).join('') : ''}</ul>
       ${y ? `<p class="y-bak">${hitap('Mesajınız panele düştü.', 'Mesajın panele düştü.', 'Your message is in the control panel.')} <a href="#panel" data-view="panel">${L('Panelde gör', 'Open the panel')}</a></p>` : `<div class="y-hizli">${m.sorular.map((q, i) => btn('yazHazir', i, L(...q))).join('')}</div>`}
       ${yaziKutusu('yazGonder', hitap('Mesaj yazın', 'Mesaj yaz', 'Type a message'), s.layer.konu)}<p class="y-not">${hitap('Örnek sitedir, yazdıklarınız kimseye gitmez.', 'Örnek sitedir, yazdıkların kimseye gitmez.', 'Sample site, nothing you type is sent to anyone.')}</p>` };
@@ -224,7 +222,7 @@ const ORI = (() => {
       <div class="ori-sag">
         <div class="ori-ekran" role="group" aria-label="${L('Ekran boyutu', 'Screen size')}">${[['bilgisayar', 'ekran', L('Bilgisayar', 'Computer')], ['telefon', 'telefon', L('Telefon', 'Phone')]].map(([id, i, name]) => `<button type="button" data-ekran="${id}" aria-label="${name}" title="${L(`${name} görünümü`, `${name} view`)}">${icon(i)}<span>${name}</span></button>`).join('')}</div>
         <button type="button" class="ori-dur" data-still aria-pressed="false"></button>
-        <div class="ori-dil" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div>
+        ${ORI_DIL.menu()}
         <a class="ori-iste" data-cta><span class="uzun">${L('İşletmem için istiyorum', 'I want this for my business')}</span><span class="kisa">${L('Bana da yapın', 'I want this')}</span></a>
       </div>
     </header>
@@ -244,11 +242,9 @@ const ORI = (() => {
 
   function draw() {
     cache.clear();
-    document.documentElement.lang = lang;
-    document.title = `${cfg.brand}: ${L(...cfg.sector)} ${L('demosu', 'demo')} | ori`;
+    document.title = L(`${cfg.brand}: ${cfg.sector[0]} demosu | ori`, `${cfg.brand}: ${cfg.sector[1]} demo | ori`);
     $('#app').innerHTML = frame();
     refresh();
-    $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     watch(document);
     sections.disconnect();
     $$('.m-nav [data-go]').forEach(a => sections.observe(document.getElementById(a.dataset.go)));
@@ -262,7 +258,7 @@ const ORI = (() => {
       return btn('panelTab', id, `<span>${L(...name)}</span>${n ? `<b>${n}</b>` : ''}`, '', s.tab === id ? 'aria-current="page"' : '');
     }).join(''),
     panel: () => cfg.panel.view[s.tab](s),
-    acik: () => { const d = acikMi(); return `<i class="${d.acik ? 'acik' : ''}"></i><span><b>${d.kisa},</b> ${d.ne}</span>`; },
+    acik: () => { const d = acikMi(); return `<i class="${d.acik ? 'acik' : ''}"></i><span><b>${d.kisa}${virgul()}</b> ${d.ne}</span>`; },
     // Geniş ekranda ve telefonda köşede duran WhatsApp düğmesi; telefon çerçevesinde alt çubuk.
     // Çubuğun son düğmesi cfg.mesaj.asil: [bölüm, yazı] ya da [iş, yazı, true]; dördüncüsü takvim yerine kullanılacak simge
     sabit: s => {
@@ -485,7 +481,7 @@ const ORI = (() => {
       box.innerHTML = `<div class="c-yazi"><h1>${phone ? L('Telefonda böyle görünür', 'This is how it looks on a phone') : L('Bilgisayarda böyle görünür', 'This is how it looks on a computer')}</h1>
         <p>${L('İki ekran birbirine bağlı. Müşteriniz sitede ne yaparsa, sizin ekranınızda hemen görünür. Deneyin.', 'The two screens are linked. Whatever your customer does on the site shows up on your screen right away. Try it.')}</p>
         ${phone ? '' : `<p class="c-ipucu">${L('Telefonu yan çevirirseniz ekranlar büyür.', 'Turn your phone sideways for a bigger view.')}</p>`}</div>
-        ${['site', 'panel'].map(id => `<figure class="cihaz" data-id="${id}"><figcaption>${name[id]}${phone ? '' : `<button type="button" data-buyut="${id}" aria-pressed="false">${icon('buyut')}<span>${L('Yakınlaştır', 'Zoom in')}</span></button>`}</figcaption><div class="c-kasa"><div class="c-ekran"><iframe title="${esc(name[id])}" src="${location.pathname.split('/').pop() || `${cfg.id}.html`}?ic=1&lang=${lang}#${id}"></iframe></div></div></figure>`).join('')}`;
+        ${['site', 'panel'].map(id => `<figure class="cihaz" data-id="${id}"><figcaption>${name[id]}${phone ? '' : `<button type="button" data-buyut="${id}" aria-pressed="false">${icon('buyut')}<span>${L('Yakınlaştır', 'Zoom in')}</span></button>`}</figcaption><div class="c-kasa"><div class="c-ekran"><iframe title="${esc(name[id])}" src="${location.pathname.split('/').pop() || `${cfg.id}.html`}?ic=1&lang=${ORI_DIL.kod}#${id}"></iframe></div></div></figure>`).join('')}`;
       this.frames = $$('iframe', box);
     },
     // Çerçeve gerçek ekran ölçüsünde çizilir, sayfaya sığacak kadar küçültülür
@@ -526,12 +522,15 @@ const ORI = (() => {
   });
 
   // ---------- Reklam videosu ----------
-  const SCENE = 2.52; // saniye; film.mp4 altı eşit sahneden oluşur, `diller` listesindeki dillerin kendi dosyası vardır
+  const SCENE = 2.52; // saniye; film.mp4 altı eşit sahneden oluşur
+  // film.diller: içinde yazı görünen videonun hangi dillerde kendi dosyası var. film.sesler: seslendirilen diller.
+  // Listede olmayan dilde İngilizcesi kullanılır
+  const surumu = (diller = []) => [ORI_DIL.kod, 'en'].find(k => diller.includes(k));
   const mmss = t => `0:${String(Math.floor(t)).padStart(2, '0')}`;
   function filmFrame() {
     const f = cfg.film;
     return `<div class="f-sol"><div class="f-sahne marka" data-oran="916" data-sahne="0">
-        <video class="f-video" src="${media(`${cfg.id}/film${f.diller?.includes(lang) ? `-${lang}` : ''}.mp4`)}" poster="${media(`${cfg.id}/film-1.webp`)}" muted playsinline preload="none" aria-hidden="true"></video>
+        <video class="f-video" src="${media(`${cfg.id}/film${ORI_DIL.kod !== 'tr' && surumu(f.diller) ? `-${surumu(f.diller)}` : ''}.mp4`)}" poster="${media(`${cfg.id}/film-1.webp`)}" muted playsinline preload="none" aria-hidden="true"></video>
         <div class="f-golge"></div><div class="f-ilerleme">${f.scenes.map(() => '<i><b></b></i>').join('')}</div>
         <p class="f-logo">${cfg.brand}</p>
         ${f.scenes.map((x, i) => `<div class="f-yazi" data-n="${i}" data-yer="${x.at || 'alt'}"><p>${words(L(...x.text))}</p>${x.small ? `<small>${L(...x.small)}</small>` : ''}${x.cta ? `<b>${L(...x.cta)}</b>` : ''}</div>`).join('')}
@@ -554,7 +553,7 @@ const ORI = (() => {
     setup() {
       this.audio?.pause();
       this.scene = -1; this.video = $('.f-video');
-      this.audio = new Audio(media(`${cfg.id}/ses-${lang}.mp3`)); this.audio.preload = 'none';
+      this.audio = new Audio(media(`${cfg.id}/ses-${surumu(cfg.film.sesler || ['tr', 'en'])}.mp3`)); this.audio.preload = 'none';
       this.video.addEventListener('ended', () => this.stop());
       this.video.addEventListener('waiting', () => this.audio.pause());
       this.video.addEventListener('playing', () => this.listen());
@@ -642,12 +641,9 @@ const ORI = (() => {
         if (s.layer) { s.layer = null; refresh(); }
         document.getElementById(d.go)?.scrollIntoView({ behavior: noMotion() ? 'auto' : 'smooth' });
       }
-      else if (d.lang) {
-        lang = d.lang;
-        try { localStorage.setItem(STORAGE_KEY, lang); } catch (err) { /* yoksay */ }
+      else if (d.lang) ORI_DIL.sec(d.lang, () => {
         const y = scrollY; s.layer = null; film.stop(); draw(); setStill(still); scrollTo({ top: y, behavior: 'instant' });
-        $(`[data-lang="${lang}"]`).focus({ preventScroll: true });
-      }
+      });
       else if ('still' in d) setStill(!still);
       else if (d.ekran) devices.choose(d.ekran);
       else if (d.buyut) devices.zoom(t);
@@ -667,7 +663,7 @@ const ORI = (() => {
     addEventListener('resize', () => { moving(); if (devices.on() === $('#g-cihaz').hidden) showView(false); else devices.fit(); });
   }
 
-  function basla(config) {
+  const basla = config => ORI_DIL.hazirsa(() => {
     cfg = config;
     Object.assign(ICONS, cfg.simge);
     if (cfg.mesaj) {
@@ -683,7 +679,7 @@ const ORI = (() => {
     if (inner) parent.postMessage({ ori: 'hazir' }, '*');
     if (cfg.yer) setInterval(refresh, 30000); // açık mı bilgisi saat ilerledikçe değişir
     if (anchor) document.getElementById(anchor)?.scrollIntoView();
-  }
-  return { basla, L, money, num, day, month, vakit, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, yer, refresh: () => refresh() };
+  });
+  return { basla, L, money, num, day, month, vakit, esc, isim, virgullu, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, yer, refresh: () => refresh() };
 })();
-const { L, money, num, day, month, vakit, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, yer } = ORI;
+const { L, money, num, day, month, vakit, esc, isim, virgullu, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, yer } = ORI;

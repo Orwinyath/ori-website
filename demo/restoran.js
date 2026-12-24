@@ -154,7 +154,6 @@ const DUKKAN = [
   ['Alsancak', 'Kıbrıs Şehitleri Cd. 128', '0232 000 00 00', 14, ''], ['Bornova', 'Süvari Cd. 41, Küçükpark', '0232 000 00 01', 18, 'bornova'],
   ['Karşıyaka', 'Kemalpaşa Cd. 60, Çarşı', '0232 000 00 02', 12, 'karsiyaka'], ['Bodrum', 'Neyzen Tevfik Cd. 174', '0252 000 00 00', 22, 'bodrum']
 ];
-const DILLER = [['tr', 'Türkçe'], ['en', 'English']];
 
 const urun = id => URUNLER.find(u => u.id === id);
 const ad = u => L(...u.ad);
@@ -162,7 +161,8 @@ const yildizsiz = t => t.replaceAll('*', '');
 const malzeme = id => L(MALZEME[id][0], MALZEME[id][1]);
 const kisa = id => yildizsiz(malzeme(id)).split(' (')[0]; // parantezsiz ad
 const fiyat = (s, u) => s.fiyat[u.id] ?? u.p;
-const tl = n => `₺${num(n)}`; // menü Türkiye’de, fiyat her dilde Türk lirası
+const tl = n => (ORI_DIL.sagdan ? `\u2066₺${num(n)}\u2069` : `₺${num(n)}`); // menü Türkiye’de, fiyat her dilde Türk lirası
+const olcu = (n, birim) => `${n} ${L(birim, birim)}`; // birimin Rusçası ve Arapçası sözlükte
 const tarif = (s, u) => s.tarif[u.id] ?? u.al;
 const ond = n => num(Math.round(n * 10) / 10);
 
@@ -190,7 +190,7 @@ function uygun(s, u) {
     if (k === 'aci') { if (u.aci) { if (u.cik.includes('jalapeno')) cikar.add('jalapeno'); else yok.push(L('acı', 'chilli')); } return; }
     const kaynak = al.filter(([id]) => MALZEME[id][3].includes(k)).map(x => x[0]);
     if (!kaynak.length) return;
-    if (kaynak.every(id => u.cik.includes(id))) kaynak.forEach(id => cikar.add(id)); else yok.push(alerjenAdi(k).toLocaleLowerCase(L('tr', 'en')));
+    if (kaynak.every(id => u.cik.includes(id))) kaynak.forEach(id => cikar.add(id)); else yok.push(alerjenAdi(k).toLocaleLowerCase(ORI_DIL.yerel));
   });
   return { yok, cikar: yok.length ? [] : [...cikar] };
 }
@@ -280,39 +280,40 @@ const karekodSvg = yeri => { const k = karekod(menuAdresi(yeri)), n = k.length, 
 const KART_NOTU = () => L('Ürünlerin içindekiler, alerjen ve enerji değeri bilgisine bu karekodla ulaşabilirsiniz. Basılı menü isterseniz garsona söyleyin.', 'Use this QR code for ingredients, allergens and energy values. Ask your waiter if you’d like a printed menu.');
 // Panelde seçilen masanın kartını A6 boyunda, 300 dpi bir resim olarak çizer ve indirir
 async function kartiCiz({ dukkan, masa }) {
-  await Promise.all(['italic 900 100px Sansita', '600 60px Piazzolla', '500 40px Commissioner'].map(f => document.fonts.load(f, 'Kğşı')));
+  const BASLIK = 'Piazzolla, "El Messiri"', GOVDE = 'Commissioner, "IBM Plex Sans Arabic"';
+  await Promise.all([document.fonts.load('italic 900 100px Sansita', 'Kor'), ...['Kğşı', L('Menü burada', 'The menu is here')].flatMap(x => [`600 60px ${BASLIK}`, `500 40px ${GOVDE}`, `400 31px ${GOVDE}`].map(f => document.fonts.load(f, x)))]);
   const w = 1240, h = 1748, t = Object.assign(document.createElement('canvas'), { width: w, height: h }), c = t.getContext('2d');
-  c.fillStyle = '#f4ead9'; c.fillRect(0, 0, w, h); c.fillStyle = '#16110d'; c.textAlign = 'center';
+  c.fillStyle = '#f4ead9'; c.fillRect(0, 0, w, h); c.fillStyle = '#16110d'; c.textAlign = 'center'; c.direction = document.documentElement.dir;
   c.font = 'italic 900 150px Sansita'; c.fillText('Kor Burger', w / 2, 240);
-  c.font = '600 74px Piazzolla'; c.fillText(L('Menü burada', 'The menu is here'), w / 2, 350);
+  c.font = `600 74px ${BASLIK}`; c.fillText(L('Menü burada', 'The menu is here'), w / 2, 350);
   const k = karekod(menuAdresi({ dukkan, masa })), kare = Math.floor(820 / k.length), bas = (w - kare * k.length) / 2;
   k.forEach((r, y) => r.forEach((x, z) => { if (x) c.fillRect(bas + z * kare, 430 + y * kare, kare, kare); }));
-  c.font = '600 60px Piazzolla'; c.fillText(`${DUKKAN[dukkan][0]}, ${L(`Masa ${masa}`, `Table ${masa}`)}`, w / 2, 1370);
+  c.font = `600 60px ${BASLIK}`; c.fillText(virgullu([ORI_DIL.ad(DUKKAN[dukkan][0]), L(`Masa ${masa}`, `Table ${masa}`)]), w / 2, 1370);
   const satirla = (metin, y, font, ara) => { c.font = font; let s = ''; metin.split(' ').forEach(x => { if (c.measureText(`${s} ${x}`).width > 980) { c.fillText(s, w / 2, y); y += ara; s = x; } else s = s ? `${s} ${x}` : x; }); c.fillText(s, w / 2, y); return y + ara; };
-  satirla(KART_NOTU(), satirla(L('Telefonunuzun kamerasını tutun, uygulama gerekmez.', 'Point your phone’s camera at it. No app needed.'), 1452, '500 40px Commissioner', 52) + 24, '400 31px Commissioner', 42);
+  satirla(KART_NOTU(), satirla(L('Telefonunuzun kamerasını tutun, uygulama gerekmez.', 'Point your phone’s camera at it. No app needed.'), 1452, `500 40px ${GOVDE}`, 52) + 24, `400 31px ${GOVDE}`, 42);
   t.toBlob(b => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: `kor-burger-${DUKKAN[dukkan][4] || 'alsancak'}-masa-${masa}.png` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
 }
 // Panelde seçilen zam: [ürün, eski fiyat, yeni fiyat]
 const zamlilar = s => URUNLER.filter(u => s.zam.kat === 'hepsi' || u.kat === s.zam.kat).map(u => { const f = fiyat(s, u), y = f * (1 + s.zam.oran / 100), adim = y < 100 ? 5 : 10; return [u, f, s.zam.oran ? Math.max(adim, Math.round(y / adim) * adim) : f]; });
 
 // ---------- Menü parçaları ----------
-const alerjenYazi = d => (d.al.length ? d.al.map(alerjenAdi).join(', ') : L('Alerjen yok', 'No allergens'));
+const alerjenYazi = d => (d.al.length ? virgullu(d.al.map(alerjenAdi)) : L('Alerjen yok', 'No allergens'));
 const isaretler = u => `${u.aci ? `<i class="kb-aci">${cizim(ACI)}${L('Acı', 'Hot')}</i>` : ''}${u.et || ['tatli', 'icecek'].includes(u.kat) ? '' : `<i class="kb-etsiz">${cizim(YAPRAK)}${L('Etsiz', 'Meat-free')}</i>`}`;
 function kart(s, u) {
   const d = deger(s, u), bitti = s.bitti.includes(u.id), { yok, cikar } = uygun(s, u);
   return `<li class="kb-urun ${u.buyuk ? 'one' : ''} ${bitti || yok.length ? 'soluk' : ''}">${btn('urunAc', u.id, `<span class="kb-foto">${img(`restoran/${u.id}`, '', '')}${bitti ? `<b>${L('Bugün bitti', 'Sold out today')}</b>` : ''}</span>
     <span class="kb-yazi"><span class="kb-baslik"><i>${u.no}</i><b>${ad(u)}</b><strong>${tl(fiyat(s, u))}</strong></span>
       <span class="kb-ic">${L(...u.d)}</span>
-      <span class="kb-deger"><em>${num(d.kcal)} kcal</em>${isaretler(u)}</span>
-      ${yok.length ? `<span class="kb-uyari">${L('İçinde var:', 'Contains')} ${yok.join(', ')}</span>` : cikar.length ? `<span class="kb-uyari olur">${L('Koymadan yapabiliriz:', 'We can leave out:')} ${cikar.map(kisa).join(', ')}</span>` : `<span class="kb-alerjen">${alerjenYazi(d)}</span>`}</span>`)}</li>`;
+      <span class="kb-deger"><em>${olcu(num(d.kcal), 'kcal')}</em>${isaretler(u)}</span>
+      ${yok.length ? `<span class="kb-uyari">${L('İçinde var:', 'Contains')} ${virgullu(yok)}</span>` : cikar.length ? `<span class="kb-uyari olur">${L('Koymadan yapabiliriz:', 'We can leave out:')} ${virgullu(cikar.map(kisa))}</span>` : `<span class="kb-alerjen">${alerjenYazi(d)}</span>`}</span>`)}</li>`;
 }
-const buyukBas = t => t.replace(/^(\*?)(.)/, (_, y, h) => y + h.toLocaleUpperCase(L('tr', 'en')));
-const icindekiler = al => `${buyukBas(al.filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(([id]) => malzeme(id)).join(', '))}.`.replace(/\*([^*]+)\*/g, '<b>$1</b>');
+const buyukBas = t => t.replace(/^(\*?)(.)/, (_, y, h) => y + h.toLocaleUpperCase(ORI_DIL.yerel));
+const icindekiler = al => `${buyukBas(virgullu(al.filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(([id]) => malzeme(id))))}.`.replace(/\*([^*]+)\*/g, '<b>$1</b>');
 const ETIKET = [[1, 'Yağ', 'Fat'], [2, 'Doymuş yağ', 'of which saturates', 1], [3, 'Karbonhidrat', 'Carbohydrate'], [4, 'Şekerler', 'of which sugars', 1], [5, 'Lif', 'Fibre'], [0, 'Protein', 'Protein'], [6, 'Tuz', 'Salt']];
 const etiket = d => { const y = 100 / (d.gr || 1), pay = Math.round(d.kcal / 20); return `<div class="kb-etiket"><table><caption>${L('Besin değerleri', 'Nutrition')}</caption>
-  <thead><tr><td></td><th scope="col">${L('100 gramda', 'Per 100 g')}</th><th scope="col">${L('Porsiyonda', 'Per portion')}<small>${num(d.gr)} g</small></th></tr></thead>
-  <tbody><tr class="ana"><th scope="row">${L('Enerji', 'Energy')}</th><td>${num(Math.round(d.kj * y))} kJ<br>${num(Math.round(d.kcal * y))} kcal</td><td>${num(d.kj)} kJ<br>${num(d.kcal)} kcal</td></tr>
-  ${ETIKET.map(([i, a, b, alt]) => `<tr class="${alt ? 'alt' : ''}"><th scope="row">${L(a, b)}</th><td>${ond(d.t[i] * y)} g</td><td>${ond(d.t[i])} g</td></tr>`).join('')}</tbody></table>
+  <thead><tr><td></td><th scope="col">${L('100 gramda', 'Per 100 g')}</th><th scope="col">${L('Porsiyonda', 'Per portion')}<small>${olcu(num(d.gr), 'g')}</small></th></tr></thead>
+  <tbody><tr class="ana"><th scope="row">${L('Enerji', 'Energy')}</th><td>${olcu(num(Math.round(d.kj * y)), 'kJ')}<br>${olcu(num(Math.round(d.kcal * y)), 'kcal')}</td><td>${olcu(num(d.kj), 'kJ')}<br>${olcu(num(d.kcal), 'kcal')}</td></tr>
+  ${ETIKET.map(([i, a, b, alt]) => `<tr class="${alt ? 'alt' : ''}"><th scope="row">${L(a, b)}</th><td>${olcu(ond(d.t[i] * y), 'g')}</td><td>${olcu(ond(d.t[i]), 'g')}</td></tr>`).join('')}</tbody></table>
   <p><i style="--pay:${Math.min(100, pay)}%"></i>${L(`Yetişkin bir kişinin günlük 2.000 kalorisinin %${pay} kadarı`, `${pay}% of an adult’s 2,000 calories a day`)}</p></div>`; };
 const kapakTarihi = s => day(-s.guncel, { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -335,12 +336,12 @@ ORI.basla({
     <section class="kb-kapak" id="kb-kapak">
       <picture><source media="(max-width:700px)" srcset="../gorseller/restoran/giris-tel.webp"><img src="../gorseller/restoran/giris.webp" alt="${L('Izgarada alevlerin üstünde pişen etler ve maşayı tutan usta', 'Meat cooking over open flames, the cook’s hands holding tongs')}" fetchpriority="high"></picture>
       <div class="kap"><div class="kb-karsi">
-        <p class="kb-masa">${icon('konum')}${DUKKAN[s.dukkan][0]}, ${L(`Masa ${s.masa}`, `table ${s.masa}`)}</p>
+        <p class="kb-masa">${icon('konum')}${virgullu([isim(DUKKAN[s.dukkan][0]), L(`Masa ${s.masa}`, `table ${s.masa}`)])}</p>
         <h1 class="kb-logo">Kor Burger</h1>
         <p class="kb-tanit">${L('Kömürde burger, köfte ve et. 2016’dan beri Kıbrıs Şehitleri’ndeyiz.', 'Burgers, köfte and steak over charcoal. On Kıbrıs Şehitleri Street since 2016.')}</p>
         ${yer.acik()}
         <div class="kb-basla">${go('kb-burger', `${L('Menüye bakın', 'See the menu')}${icon('ok')}`, 'kb-dugme')}
-          <div class="kb-diller" role="group" aria-label="${L('Menü dili', 'Menu language')}">${DILLER.map(([k, x]) => `<button type="button" data-lang="${k}" lang="${k}">${x}</button>`).join('')}</div></div>
+          <div class="kb-diller" role="group" aria-label="${L('Menü dili', 'Menu language')}">${Object.entries(ORI_DIL.diller).map(([k, [x]]) => `<button type="button" data-lang="${k}" lang="${k}" aria-pressed="${k === ORI_DIL.kod}">${x}</button>`).join('')}</div></div>
         ${part('tarih', 'p', 'kb-kucuk')}
       </div>
       <aside class="kb-ayak"><div class="kb-kart"><b class="kb-logo">Kor Burger</b><p>${L('Menü burada', 'The menu is here')}</p>${karekodSvg(s)}<small>${L('Telefonunuzun kamerasını tutun, uygulama gerekmez.', 'Point your phone’s camera at it. No app needed.')}</small><span>${L(`Masa ${s.masa}`, `Table ${s.masa}`)}</span></div><i></i></aside></div>
@@ -372,7 +373,7 @@ ORI.basla({
       <figure class="kb-cihan">${img('restoran/cihan', L('Cihan Usta mutfak tezgâhından gülümsüyor, önünde burger tabakları', 'Cihan smiling through the kitchen hatch, burgers in front'))}<figcaption>${L('Cihan Aydın, öğle kalabalığından önce', 'Cihan Aydın, just before the lunch rush')}</figcaption></figure>
       <div class="kb-oyku"><h2>${L('Izgaranın başında Cihan var', 'Cihan runs the grill')}</h2>
         <p>${L('Kor’u 2016’da Kıbrıs Şehitleri’nde altı masayla açtık. Et Karabağlar’daki kasabımızdan geliyor, döş ve kaburga karışık. Kıymayı her sabah kendimiz çekiyoruz, akşam biterse o gün bitmiştir.', 'We opened Kor in 2016 with six tables on Kıbrıs Şehitleri Street. The beef comes from our butcher in Karabağlar, a mix of brisket and rib. We mince it ourselves every morning, and when it runs out, that’s it for the day.')}</p>
-        <blockquote><p>${L('2021’de Bodrum’u yeni açmıştık, kıymayı yetiştiremedim. Bir hafta hazır donmuş köfte aldım. Üçüncü gün Gümbet’ten bir müşteri aradı: “Cihan, bu senin köften değil.” Ertesi hafta o mutfağa da kıyma makinesi koydum.', 'We’d just opened in Bodrum in 2021 and I couldn’t mince enough beef. I bought frozen patties for a week. On the third day a customer rang from Gümbet: “Cihan, this isn’t your patty.” The week after, I put a mincer in that kitchen too.')}</p><footer>Cihan Aydın</footer></blockquote>
+        <blockquote><p>${L('2021’de Bodrum’u yeni açmıştık, kıymayı yetiştiremedim. Bir hafta hazır donmuş köfte aldım. Üçüncü gün Gümbet’ten bir müşteri aradı: “Cihan, bu senin köften değil.” Ertesi hafta o mutfağa da kıyma makinesi koydum.', 'We’d just opened in Bodrum in 2021 and I couldn’t mince enough beef. I bought frozen patties for a week. On the third day a customer rang from Gümbet: “Cihan, this isn’t your patty.” The week after, I put a mincer in that kitchen too.')}</p><footer>${isim('Cihan Aydın')}</footer></blockquote>
       </div>
       <figure class="kb-ece">${img('restoran/ece', L('Ece Yalın akşam servisinde masaların arasında', 'Ece Yalın among the tables during evening service'))}<figcaption>${L('Ece Yalın masalara bakıyor, cheesecake’i de o yapıyor', 'Ece Yalın looks after the tables and bakes the cheesecake')}</figcaption></figure>
       <div class="kb-evde"><h3>${L('Masadayken', 'While you’re here')}</h3><dl>
@@ -382,13 +383,13 @@ ORI.basla({
         <div><dt>${L('Köpekle', 'With a dog')}</dt><dd>${L('Dışarıdaki masalarda. Su kabını biz getiriyoruz.', 'At the outside tables. We’ll bring the water bowl.')}</dd></div></dl></div>
     </div></section>
 
-    <section class="kb-dukkanlar" id="kb-dukkan"><div class="kap"><h2>${L('Dört dükkânımız var', 'We have four shops')}</h2><p>${L('Hepsi her gün 11.00’den 02.00’ye kadar açık.', 'All open every day from 11:00 to 02:00.')}</p><ul>${DUKKAN.map(([ad_, adres, tel]) => `<li><h3>${ad_}</h3><p>${adres}</p><a href="tel:+9${tel.replace(/\D/g, '')}"><bdi>${tel}</bdi></a><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${adres} ${ad_}`)}" target="_blank" rel="noopener">${L('Yol tarifi', 'Directions')}</a></li>`).join('')}</ul></div></section>
+    <section class="kb-dukkanlar" id="kb-dukkan"><div class="kap"><h2>${L('Dört dükkânımız var', 'We have four shops')}</h2><p>${L('Hepsi her gün 11.00’den 02.00’ye kadar açık.', 'All open every day from 11:00 to 02:00.')}</p><ul>${DUKKAN.map(([ad_, adres, tel]) => `<li><h3>${isim(ad_)}</h3><p><bdi>${adres}</bdi></p><a href="tel:+9${tel.replace(/\D/g, '')}"><bdi>${tel}</bdi></a><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${adres} ${ad_}`)}" target="_blank" rel="noopener">${L('Yol tarifi', 'Directions')}</a></li>`).join('')}</ul></div></section>
     <footer class="kb-son"><div class="kap"><b class="kb-logo">Kor Burger</b><p>${L('Alsancak, Bornova, Karşıyaka, Bodrum', 'Alsancak, Bornova, Karşıyaka, Bodrum')}</p>${go('kb-kapak', L('Başa dön', 'Back to top'))}</div></footer>`,
 
   parts: {
     tarih: s => L(`Fiyat güncelleme tarihi: ${kapakTarihi(s)}`, `Prices updated on ${kapakTarihi(s)}`),
     eleme: s => btn('elemeAc', '', `${cizim(SUZ)}<span>${s.yemem.length ? L(`Yemediklerim (${s.yemem.length})`, `I don’t eat (${s.yemem.length})`) : L('Yemediğim bir şey var', 'There’s something I don’t eat')}</span>`, s.yemem.length ? 'var' : ''),
-    secim: s => (s.yemem.length ? `<p>${L(`<b>${uyanlar(s).length} ürün</b> size uyuyor.`, `Dishes that suit you: <b>${uyanlar(s).length}</b>.`)} ${L(`${buyukBas(s.yemem.map(yemezAdi).join(', ').toLocaleLowerCase('tr'))} içerenler soluk.`, `Those with ${s.yemem.map(yemezAdi).join(', ').toLowerCase()} are dimmed.`)}</p>${btn('elemeSil', '', L('Hepsini göster', 'Show all'))}` : ''),
+    secim: s => (s.yemem.length ? `<p>${L(`<b>${uyanlar(s).length} ürün</b> size uyuyor.`, `Dishes that suit you: <b>${uyanlar(s).length}</b>.`)} ${L(`${buyukBas(virgullu(s.yemem.map(yemezAdi)).toLocaleLowerCase('tr'))} içerenler soluk.`, `Those with ${virgullu(s.yemem.map(yemezAdi)).toLocaleLowerCase(ORI_DIL.yerel)} are dimmed.`)}</p>${btn('elemeSil', '', L('Hepsini göster', 'Show all'))}` : ''),
     ...Object.fromEntries(KATEGORI.map(([id]) => [`k_${id}`, s => satista(s).filter(u => u.kat === id).map(u => kart(s, u)).join('')]))
   },
 
@@ -414,8 +415,8 @@ ORI.basla({
           <div class="kb-anlat">
           <p class="kb-hangi">${L(kat[1], kat[2])}</p>
           <h2><i>${u.no}</i>${ad(u)}</h2>
-          <p class="kb-fiyat"><strong>${tl(fiyat(s, u))}</strong><span>${num(d.kcal)} kcal</span>${isaretler(u)}</p>
-          ${bitti ? `<p class="kb-uyari">${L('Bugün bitti. Yarın öğlene yine var.', 'Sold out today. Back at lunchtime tomorrow.')}</p>` : yok.length ? `<p class="kb-uyari">${L('İçinde var:', 'Contains')} ${yok.join(', ')}</p>` : cikar.length ? `<p class="kb-uyari olur">${L('Size uyması için koymayacağımız:', 'To suit you we’d leave out:')} ${cikar.map(kisa).join(', ')}</p>` : ''}
+          <p class="kb-fiyat"><strong>${tl(fiyat(s, u))}</strong><span>${olcu(num(d.kcal), 'kcal')}</span>${isaretler(u)}</p>
+          ${bitti ? `<p class="kb-uyari">${L('Bugün bitti. Yarın öğlene yine var.', 'Sold out today. Back at lunchtime tomorrow.')}</p>` : yok.length ? `<p class="kb-uyari">${L('İçinde var:', 'Contains')} ${virgullu(yok)}</p>` : cikar.length ? `<p class="kb-uyari olur">${L('Size uyması için koymayacağımız:', 'To suit you we’d leave out:')} ${virgullu(cikar.map(kisa))}</p>` : ''}
           <p class="kb-soz">${L(...u.s)}</p>
           <h3>${L('İçindekiler', 'Ingredients')}</h3><p class="kb-icindekiler">${icindekiler(tarif(s, u))}</p>
           <h3>${L('Alerjenler', 'Allergens')}</h3>${d.al.length ? `<ul class="kb-alerjenler">${d.al.map(k => `<li>${cizim(ALERJEN.find(a => a[0] === k)[3])}${alerjenAdi(k)}</li>`).join('')}</ul>` : `<p>${L('Bildirimi zorunlu alerjenlerden hiçbiri yok.', 'None of the allergens we have to declare.')}</p>`}
@@ -474,13 +475,13 @@ ORI.basla({
         return `<div class="p-bas"><div><h1>${L('Menü', 'Menu')}</h1><p>${L('Biten ürünü kapatın, fiyatı yazın, tarifi değiştirin.', 'Switch off what’s sold out, type a price, change a recipe.')}</p></div></div>
           ${kpi([[L('Satışta', 'On sale'), `${satista(s).length - s.bitti.length}`, L(`${s.bitti.length} ürün bugün bitti`, `${s.bitti.length} sold out today`)], [L('İçindekiler ve alerjen', 'Ingredients and allergens'), `${dolu} / ${satista(s).length}`, L('Hepsi tamam', 'All complete')], [L('Enerji değeri', 'Energy values'), `${dolu} / ${satista(s).length}`, L('Tariften hesaplanıyor', 'Worked out from the recipe')], [L('Kapaktaki tarih', 'Date on the cover'), day(-s.guncel), L('Fiyat değişince yenileniyor', 'Renewed when a price changes')]])}
           <div class="kb-sekme" role="group">${KATEGORI.map(([id, tr, en]) => btn('pkat', id, L(tr, en), '', `aria-pressed="${s.pkat === id}"`)).join('')}</div>
-          <div class="kb-ikipano"><ul class="kutu kb-satirlar">${URUNLER.filter(x => x.kat === s.pkat).map(x => { const b = s.bitti.includes(x.id); return `<li class="${b ? 'kapali' : ''}" ${x === u ? 'aria-current="true"' : ''}>${img(`restoran/${x.id}`)}<p><b>${x.no}. ${ad(x)}</b><small>${num(deger(s, x).kcal)} kcal, ${alerjenYazi(deger(s, x))}</small></p>
+          <div class="kb-ikipano"><ul class="kutu kb-satirlar">${URUNLER.filter(x => x.kat === s.pkat).map(x => { const b = s.bitti.includes(x.id); return `<li class="${b ? 'kapali' : ''}" ${x === u ? 'aria-current="true"' : ''}>${img(`restoran/${x.id}`)}<p><b>${x.no}. ${ad(x)}</b><small>${virgullu([olcu(num(deger(s, x).kcal), 'kcal'), alerjenYazi(deger(s, x))])}</small></p>
             <label class="kb-fiyatyaz"><span>₺</span><input type="number" min="1" step="5" inputmode="numeric" data-bind="fiyatYaz" data-arg="${x.id}" value="${fiyat(s, x)}" aria-label="${L(`${ad(x)} fiyatı`, `Price of ${ad(x)}`)}"></label>
             ${btn('bittiMi', x.id, `<i></i>${b ? L('Bitti', 'Off') : L('Var', 'On')}`, 'kb-anahtar', `role="switch" aria-checked="${!b}"`)}${btn('duzenle', x.id, L('Tarif', 'Recipe'), 'p-dugme', x === u ? 'aria-pressed="true"' : '')}</li>`; }).join('')}</ul>
-          <section class="kutu kb-duzen"><header>${img(`restoran/${u.id}`)}<div><h2>${ad(u)}</h2><p>${L(`Bir porsiyon ${num(d.gr)} g`, `One portion is ${num(d.gr)} g`)}</p></div><strong>${num(d.kcal)}<small>kcal</small></strong></header>
-            <ul>${t.map(([id, g]) => `<li><span>${buyukBas(kisa(id))}${MALZEME[id][3] ? `<small>${[...MALZEME[id][3]].map(alerjenAdi).join(', ')}</small>` : ''}</span><label><input type="number" min="0" step="5" inputmode="numeric" data-bind="gram" data-arg="${id}" value="${g}" aria-label="${kisa(id)}, ${L('gram', 'grams')}">g</label>${btn('malzemeSil', id, icon('kapat'), '', `aria-label="${L(`${kisa(id)} malzemesini çıkar`, `Remove ${kisa(id)}`)}"`)}</li>`).join('')}</ul>
-            <select data-bind="malzemeEkle" aria-label="${L('Malzeme ekle', 'Add an ingredient')}"><option value="">${L('Malzeme ekle', 'Add an ingredient')}</option>${Object.keys(MALZEME).filter(id => !t.some(x => x[0] === id)).map(id => [id, buyukBas(kisa(id))]).sort((a, b) => a[1].localeCompare(b[1])).map(([id, x]) => `<option value="${id}">${x}</option>`).join('')}</select>
-            <dl class="kb-ozet">${[[L('Protein', 'Protein'), 0], [L('Yağ', 'Fat'), 1], [L('Karbonhidrat', 'Carbs'), 3], [L('Tuz', 'Salt'), 6]].map(([k, i]) => `<div><dt>${k}</dt><dd>${ond(d.t[i])} g</dd></div>`).join('')}</dl>
+          <section class="kutu kb-duzen"><header>${img(`restoran/${u.id}`)}<div><h2>${ad(u)}</h2><p>${L(`Bir porsiyon ${num(d.gr)} g`, `One portion is ${num(d.gr)} g`)}</p></div><strong>${num(d.kcal)}<small>${L('kcal', 'kcal')}</small></strong></header>
+            <ul>${t.map(([id, g]) => `<li><span>${buyukBas(kisa(id))}${MALZEME[id][3] ? `<small>${virgullu([...MALZEME[id][3]].map(alerjenAdi))}</small>` : ''}</span><label><input type="number" min="0" step="5" inputmode="numeric" data-bind="gram" data-arg="${id}" value="${g}" aria-label="${virgullu([kisa(id), L('gram', 'grams')])}">${L('g', 'g')}</label>${btn('malzemeSil', id, icon('kapat'), '', `aria-label="${L(`${kisa(id)} malzemesini çıkar`, `Remove ${kisa(id)}`)}"`)}</li>`).join('')}</ul>
+            <select data-bind="malzemeEkle" aria-label="${L('Malzeme ekle', 'Add an ingredient')}"><option value="">${L('Malzeme ekle', 'Add an ingredient')}</option>${Object.keys(MALZEME).filter(id => !t.some(x => x[0] === id)).map(id => [id, buyukBas(kisa(id))]).sort((a, b) => a[1].localeCompare(b[1], ORI_DIL.yerel)).map(([id, x]) => `<option value="${id}">${x}</option>`).join('')}</select>
+            <dl class="kb-ozet">${[[L('Protein', 'Protein'), 0], [L('Yağ', 'Fat'), 1], [L('Karbonhidrat', 'Carbs'), 3], [L('Tuz', 'Salt'), 6]].map(([k, i]) => `<div><dt>${k}</dt><dd>${olcu(ond(d.t[i]), 'g')}</dd></div>`).join('')}</dl>
             <p class="kb-pal">${L('Menüde yazan alerjenler', 'Allergens shown on the menu')}: <b>${alerjenYazi(d)}</b></p>
             ${s.tarif[u.id] ? btn('tarifGeri', '', L('İlk tarife dön', 'Back to the first recipe'), 'p-dugme') : `<p class="kb-pnot">${L('Gramı değiştirin, kalori ve alerjenler menüde kendiliğinden değişsin.', 'Change the grams and the calories and allergens on the menu follow.')}</p>`}</section></div>`;
       },
@@ -495,16 +496,16 @@ ORI.basla({
       kod: s => {
         const { dukkan, masa } = s.kod, [ad_, , , kac] = DUKKAN[dukkan];
         return `<div class="p-bas"><div><h1>${L('Karekodlar', 'QR codes')}</h1><p>${L('Her masanın kendi kodu var. Menü değişince kod aynı kalıyor.', 'Every table has its own code. The code stays the same when the menu changes.')}</p></div></div>
-          <div class="kb-ikipano kodlar"><section class="kutu"><h2>${L('Dükkân', 'Shop')}</h2><div class="kb-sekme" role="group">${DUKKAN.map(([x], i) => btn('kodDukkan', i, x, '', `aria-pressed="${i === dukkan}"`)).join('')}</div>
+          <div class="kb-ikipano kodlar"><section class="kutu"><h2>${L('Dükkân', 'Shop')}</h2><div class="kb-sekme" role="group">${DUKKAN.map(([x], i) => btn('kodDukkan', i, isim(x), '', `aria-pressed="${i === dukkan}"`)).join('')}</div>
             <h2>${L('Masa', 'Table')}</h2><ul class="kb-masalar">${Array.from({ length: kac }, (_, i) => `<li>${btn('kodMasa', i + 1, i + 1, '', `aria-pressed="${i + 1 === masa}"`)}</li>`).join('')}</ul>
             <p class="kb-pnot">${L('Bu kod gerçekten çalışıyor. Telefonunuzun kamerasını tutun, menü açılsın.', 'This code really works. Point your phone at it and the menu opens.')}</p></section>
-          <section class="kb-onizle"><div class="kb-kart"><b class="kb-logo">Kor Burger</b><p>${L('Menü burada', 'The menu is here')}</p>${karekodSvg(s.kod)}<small>${L('Telefonunuzun kamerasını tutun, uygulama gerekmez.', 'Point your phone’s camera at it. No app needed.')}</small><span>${ad_}, ${L(`Masa ${masa}`, `Table ${masa}`)}</span><em>${KART_NOTU()}</em></div>
+          <section class="kb-onizle"><div class="kb-kart"><b class="kb-logo">Kor Burger</b><p>${L('Menü burada', 'The menu is here')}</p>${karekodSvg(s.kod)}<small>${L('Telefonunuzun kamerasını tutun, uygulama gerekmez.', 'Point your phone’s camera at it. No app needed.')}</small><span>${virgullu([isim(ad_), L(`Masa ${masa}`, `Table ${masa}`)])}</span><em>${KART_NOTU()}</em></div>
             ${btn('kartIndir', '', L('Baskıya hazır indir', 'Download for printing'), 'p-dugme ana')}</section></div>`;
       },
       rakam: s => {
         const toplam = s.okutma, sirala = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 6);
         return `<div class="p-bas"><div><h1>${L('Rakamlar', 'Numbers')}</h1><p>${L('Bugün Alsancak’ta menüye bakanlar', 'Who looked at the menu in Alsancak today')}</p></div></div>
-          ${kpi([[L('Karekod okutan', 'Scans'), num(toplam), L('Dün bu saatte 161', '161 by this time yesterday')], [L('Bakma süresi', 'Time on the menu'), L('3 dk 10 sn', '3 min 10 s'), L('Ortalama', 'On average')], [L('Başka dilde açan', 'In another language'), '%27', L('Telefonun diline göre açılıyor', 'It opens in the phone’s language')], [L('Yemediğini seçen', 'Used the filter'), num(Object.values(s.elenen).reduce((a, b) => a + b, 0)), L('En çok süt', 'Mostly milk')]])}
+          ${kpi([[L('Karekod okutan', 'Scans'), num(toplam), L('Dün bu saatte 161', '161 by this time yesterday')], [L('Bakma süresi', 'Time on the menu'), L('3 dk 10 sn', '3 min 10 s'), L('Ortalama', 'On average')], [L('Başka dilde açan', 'In another language'), L('%27', '27%'), L('Telefonun diline göre açılıyor', 'It opens in the phone’s language')], [L('Yemediğini seçen', 'Used the filter'), num(Object.values(s.elenen).reduce((a, b) => a + b, 0)), L('En çok süt', 'Mostly milk')]])}
           <div class="p-izgara"><div class="yari">${bars(L('Saatlere göre okutma', 'Scans through the day'), s.saat.map((n, i) => [`${11 + i}`, n]))}</div>
           <div class="yari">${ranks(L('En çok bakılan ürünler', 'Most viewed dishes'), sirala(s.bakilan).map(([id, n]) => [ad(urun(id)), n]))}</div>
           <div class="yari">${ranks(L('Misafirlerin telefon dili', 'Guests’ phone languages'), [[L('Türkçe', 'Turkish'), 134], [L('İngilizce', 'English'), 24], [L('Rusça', 'Russian'), 15], [L('Arapça', 'Arabic'), 11]])}</div>
