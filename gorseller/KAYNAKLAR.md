@@ -156,13 +156,18 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `oto/isik.webp` | [Fotoğraf 6870312](https://www.pexels.com/photo/6870312/) | sayfasında |
 | `oto/murat.webp` | [Fotoğraf 8986129](https://www.pexels.com/photo/8986129/) | sayfasında |
 | `oto/motor.webp` | [Fotoğraf 8478228](https://www.pexels.com/photo/8478228/) | sayfasında |
-| `spor/reformer.webp` | [Fotoğraf 8769163](https://www.pexels.com/photo/8769163/) | sayfasında |
-| `spor/salon1.webp` | [Fotoğraf 25596679](https://www.pexels.com/photo/25596679/) | sayfasında |
-| `spor/salon2.webp` | [Fotoğraf 25596683](https://www.pexels.com/photo/25596683/) | sayfasında |
-| `spor/salon5.webp` | [Fotoğraf 25599839](https://www.pexels.com/photo/25599839/) | sayfasında |
-| `spor/karanlik.webp` | [Fotoğraf 11036673](https://www.pexels.com/photo/11036673/) | sayfasında |
 | `spor/yoga.webp` | [Fotoğraf 8436464](https://www.pexels.com/photo/8436464/) | sayfasında |
-| `spor/egitmen2.webp` | [Fotoğraf 6339344](https://www.pexels.com/photo/6339344/) | sayfasında |
+| `spor/derya-onur.webp` | [Fotoğraf 6111616](https://www.pexels.com/photo/6111616/) | sayfasında |
+| `spor/derya.webp` | [Fotoğraf 6111594](https://www.pexels.com/photo/6111594/) | sayfasında |
+| `spor/emir.webp` | [Fotoğraf 8436554](https://www.pexels.com/photo/8436554/) | sayfasında |
+| `spor/nehir.webp` | [Fotoğraf 8436557](https://www.pexels.com/photo/8436557/) | sayfasında |
+| `spor/nehir-sohbet.webp` | [Fotoğraf 8436557](https://www.pexels.com/photo/8436557/) | sayfasında |
+| `spor/altmis.webp` | [Fotoğraf 8436555](https://www.pexels.com/photo/8436555/) | sayfasında |
+| `spor/matlar.webp` | [Fotoğraf 8436574](https://www.pexels.com/photo/8436574/) | sayfasında |
+| `spor/birebir.webp` | [Fotoğraf 6111620](https://www.pexels.com/photo/6111620/) | sayfasında |
+| `spor/berk.webp` | [Fotoğraf 8436562](https://www.pexels.com/photo/8436562/) | sayfasında |
+| `spor/uclu.webp` | [Fotoğraf 8436544](https://www.pexels.com/photo/8436544/) | sayfasında |
+| `spor/derya-not.webp` | [Fotoğraf 6111610](https://www.pexels.com/photo/6111610/) | sayfasında |
 | `kurs/konusma.webp` | [Fotoğraf 6503100](https://www.pexels.com/photo/6503100/) | sayfasında |
 | `kurs/ders.webp` | [Fotoğraf 6503155](https://www.pexels.com/photo/6503155/) | sayfasında |
 | `kurs/ogretmen1.webp` | [Fotoğraf 4920887](https://www.pexels.com/photo/4920887/) | sayfasında |
@@ -177,9 +182,7 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `oto/acilis.mp4`, `oto/acilis-ilk.webp` | [Video 8987066](https://www.pexels.com/video/8987066/) | sayfasında |
 | `oto/fren-v.mp4`, `oto/fren-v-ilk.webp` | [Video 6870344](https://www.pexels.com/video/6870344/) | sayfasında |
 | `spor/acilis.mp4`, `spor/acilis-ilk.webp` | [Video 8480553](https://www.pexels.com/video/8480553/) | sayfasında |
-| `spor/salon-v.mp4`, `spor/salon-v-ilk.webp` | [Video 35576710](https://www.pexels.com/video/35576710/) | sayfasında |
 | `spor/ders.mp4`, `spor/ders-ilk.webp` | [Video 6023223](https://www.pexels.com/video/6023223/) | sayfasında |
-| `spor/nefes.mp4`, `spor/nefes-ilk.webp` | [Video 6111088](https://www.pexels.com/video/6111088/) | sayfasında |
 | `kurs/acilis.mp4`, `kurs/acilis-ilk.webp` | [Video 6672618](https://www.pexels.com/video/6672618/) | sayfasında |
 | `kurs/sohbet.mp4`, `kurs/sohbet-ilk.webp` | [Video 8199379](https://www.pexels.com/video/8199379/) | sayfasında |
 | `dugun/acilis.mp4`, `dugun/acilis-ilk.webp` | [Video 32009248](https://www.pexels.com/video/32009248/) | sayfasında |

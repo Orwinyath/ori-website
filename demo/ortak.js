@@ -29,6 +29,7 @@ const ORI = (() => {
     return (navigator.languages || [navigator.language || '']).some(l => /^tr\b/i.test(l)) ? 'tr' : 'en';
   }
   const L = (tr, en) => (lang === 'en' ? en : tr);
+  const hitap = (siz, sen, en) => L(cfg.sen ? sen : siz, en); // cfg.sen: müşterisine “sen” diyen markalar
   const locale = () => L('tr-TR', 'en-GB');
   // Fiyatlar TL yazılır; İngilizcede örnek avro tutarı gösterilir (gerçek kur değildir).
   const money = tl => (lang === 'en' ? `€${Math.round(tl / 50).toLocaleString('en-GB')}` : `₺${Math.round(tl).toLocaleString('tr-TR')}`);
@@ -104,9 +105,10 @@ const ORI = (() => {
   const buyuk = t => t[0].toLocaleUpperCase('tr') + t.slice(1);
   const yer = {
     ara: (cls = '', label) => `<a class="${cls}" href="tel:+9${cfg.yer.tel.replace(/\D/g, '')}">${icon('tel')}<span>${label || cfg.yer.tel}</span></a>`,
-    yaz: (cls = '', label, konu = '') => btn('yaz', konu, `${icon('wa')}<span>${label || L('WhatsApp’tan yazın', 'Message us on WhatsApp')}</span>`, cls),
+    yaz: (cls = '', label, konu = '') => btn('yaz', konu, `${icon('wa')}<span>${label || hitap('WhatsApp’tan yazın', 'WhatsApp’tan yaz', 'Message us on WhatsApp')}</span>`, cls),
     yol: (cls = '', label) => `<a class="${cls}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(cfg.yer.harita)}" target="_blank" rel="noopener">${icon('yol')}<span>${label || L('Yol tarifi', 'Directions')}</span></a>`,
     acik: (cls = '') => part('acik', 'span', `y-acik ${cls}`),
+    simdi: () => istanbul().saat, // '09.05' gibi, saat listeleriyle doğrudan karşılaştırılır
     // Üst şerit: adres, açık mı bilgisi ve isteğe bağlı bir bağlantı
     serit: (sag = '') => `<div class="y-serit"><div class="kap"><a class="y-adres" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cfg.yer.harita)}" target="_blank" rel="noopener">${icon('konum')}<span>${L(...cfg.yer.adres)}</span></a>${yer.acik()}${sag}</div></div>`,
     // Aynı saatte açılıp kapanan ardışık günler tek satırda yazılır, bugünün satırı işaretlenir
@@ -141,8 +143,8 @@ const ORI = (() => {
     const y = s.yazisma.find(x => x.ben && x.m.length), d = acikMi(), m = cfg.mesaj;
     return { type: 'y-sohbet', label: 'WhatsApp', html: `<header><i>${cfg.brand[0]}</i><p><b>${cfg.brand}</b><small>${d.acik ? L('Genelde birkaç dakikada yazıyoruz', 'We usually reply within minutes') : `${d.kisa}, ${d.ne}`}</small></p></header>
       <ul class="y-balonlar" role="log" data-dip="${y ? y.m.length : 0}"><li class="gelen"><p>${L(...m.merhaba)}</p></li>${y ? y.m.map(x => balon(x, false)).join('') : ''}</ul>
-      ${y ? `<p class="y-bak">${L('Mesajınız panele düştü.', 'Your message is in the control panel.')} <a href="#panel" data-view="panel">${L('Panelde gör', 'Open the panel')}</a></p>` : `<div class="y-hizli">${m.sorular.map((q, i) => btn('yazHazir', i, L(...q))).join('')}</div>`}
-      ${yaziKutusu('yazGonder', L('Mesaj yazın', 'Type a message'), s.layer.konu)}<p class="y-not">${L('Örnek sitedir, yazdıklarınız kimseye gitmez.', 'Sample site, nothing you type is sent to anyone.')}</p>` };
+      ${y ? `<p class="y-bak">${hitap('Mesajınız panele düştü.', 'Mesajın panele düştü.', 'Your message is in the control panel.')} <a href="#panel" data-view="panel">${L('Panelde gör', 'Open the panel')}</a></p>` : `<div class="y-hizli">${m.sorular.map((q, i) => btn('yazHazir', i, L(...q))).join('')}</div>`}
+      ${yaziKutusu('yazGonder', hitap('Mesaj yazın', 'Mesaj yaz', 'Type a message'), s.layer.konu)}<p class="y-not">${hitap('Örnek sitedir, yazdıklarınız kimseye gitmez.', 'Örnek sitedir, yazdıkların kimseye gitmez.', 'Sample site, nothing you type is sent to anyone.')}</p>` };
   };
   const mesajlar = s => {
     const a = s.yazisma.find(y => y.no === s.konu) || s.yazisma[0], m = cfg.mesaj;
@@ -163,7 +165,7 @@ const ORI = (() => {
     // İlk mesaja kendiliğinden kısa bir cevap gider, gerisini işletme panelden yazar
     if (y.m.length === 1) setTimeout(() => {
       const simdi = s.yazisma.find(x => x.no === 'site');
-      if (simdi?.m.length === 1) { simdi.m = [...simdi.m, { b: 1, oto: 1, saat, t: acikMi().acik ? ['Mesajınız geldi, birazdan yazıyoruz.', 'Got your message, we’ll write back shortly.'] : ['Şu an kapalıyız, açınca ilk iş size yazıyoruz.', 'We’re closed right now. We’ll write back as soon as we open.'] }]; refresh(); }
+      if (simdi?.m.length === 1) { simdi.m = [...simdi.m, { b: 1, oto: 1, saat, t: acikMi().acik ? [cfg.sen ? 'Mesajın geldi, birazdan yazıyoruz.' : 'Mesajınız geldi, birazdan yazıyoruz.', 'Got your message, we’ll write back shortly.'] : [`Şu an kapalıyız, açınca ilk iş ${cfg.sen ? 'sana' : 'size'} yazıyoruz.`, 'We’re closed right now. We’ll write back as soon as we open.'] }]; refresh(); }
     }, 1400);
     return { panel: 'mesaj' };
   }
@@ -188,7 +190,7 @@ const ORI = (() => {
       enUste(s, { no: `form-${s.yazisma.length}`, ben: true, ad: deger(ad), m: [], form: diger.map(a => [a[4] || a[1], deger(a)]), saat, okundu: false });
       s.arasin = true;
       setTimeout(() => $('.y-geriara')?.scrollIntoView({ block: 'center' }), 50); // form kısalınca sayfa kaymasın
-      return { toast: L('Numaranızı aldık', 'We’ve got your number'), panel: 'mesaj' };
+      return { toast: hitap('Numaranızı aldık', 'Numaranı aldık', 'We’ve got your number'), panel: 'mesaj' };
     },
     geriaraYeni(s) { s.arasin = false; },
     soruAc(s, i) { s.soru = s.soru === +i ? -1 : +i; }
@@ -264,15 +266,15 @@ const ORI = (() => {
     sabit: s => {
       const { asil } = cfg.mesaj, [hedef, yazi, islem] = asil || [], ad = asil && `${icon('takvim')}<span>${L(...yazi)}</span>`;
       const yeni = s.cevapVar ? `<b class="y-rozet">${s.cevapVar}</b>` : '';
-      return `${btn('yaz', '', `${icon('wa')}${yeni}`, 'y-yuzen', `aria-label="${L('WhatsApp’tan yazın', 'Message us on WhatsApp')}"`)}<nav class="y-cubuk" aria-label="${L('Hızlı erişim', 'Quick actions')}">${yer.ara('', L('Ara', 'Call'))}${btn('yaz', '', `${icon('wa')}<span>WhatsApp</span>${yeni}`)}${yer.yol()}${asil ? (islem ? btn(hedef, '', ad) : go(hedef, ad)) : ''}</nav>`;
+      return `${btn('yaz', '', `${icon('wa')}${yeni}`, 'y-yuzen', `aria-label="${hitap('WhatsApp’tan yazın', 'WhatsApp’tan yaz', 'Message us on WhatsApp')}"`)}<nav class="y-cubuk" aria-label="${L('Hızlı erişim', 'Quick actions')}">${yer.ara('', L('Ara', 'Call'))}${btn('yaz', '', `${icon('wa')}<span>WhatsApp</span>${yeni}`)}${yer.yol()}${asil ? (islem ? btn(hedef, '', ad) : go(hedef, ad)) : ''}</nav>`;
     },
     // Sık sorulanlar: cfg.sorular = [[[soru tr, en], [cevap tr, en]], ...]
     sorular: s => `<ul class="y-sorular">${cfg.sorular.map(([soru, cevap], i) => `<li class="${s.soru === i ? 'acik' : ''}">${btn('soruAc', i, `${L(...soru)}<i></i>`, '', `aria-expanded="${s.soru === i}"`)}<div><p>${L(...cevap)}</p></div></li>`).join('')}</ul>`,
     // Geri arama formu; boş bırakılan alana örnek değer yazılır ki deneyen kişi numara vermek zorunda kalmasın
     geriara: s => {
       const f = cfg.geriara, d = acikMi();
-      if (s.arasin) return `<div class="y-form"><h3>${L('Numaranızı aldık', 'We’ve got your number')}</h3><p>${d.acik ? L(...f.acik) : L(...f.kapali)}</p>${btn('geriaraYeni', '', L('Başka bir numara bırak', 'Leave another number'), 'y-bag')}</div>`;
-      return `<form class="y-form" data-submit="geriara">${f.alan.map(([id, ad, ornek, tur]) => `<label class="${tur === 'uzun' ? 'uzun' : ''}">${L(...ad)}${tur === 'uzun' ? `<textarea name="${id}" rows="3" placeholder="${isim(ornek)}"></textarea>` : `<input name="${id}" type="${tur || 'text'}" placeholder="${isim(ornek)}" autocomplete="${{ ad: 'name', tel: 'tel' }[id] || 'off'}">`}</label>`).join('')}<button>${L(...f.dugme)}</button><small>${L('Örnek sitedir, numaranız kimseye gitmez.', 'Sample site, your number isn’t sent to anyone.')}</small></form>`;
+      if (s.arasin) return `<div class="y-form"><h3>${hitap('Numaranızı aldık', 'Numaranı aldık', 'We’ve got your number')}</h3><p>${d.acik ? L(...f.acik) : L(...f.kapali)}</p>${btn('geriaraYeni', '', L('Başka bir numara bırak', 'Leave another number'), 'y-bag')}</div>`;
+      return `<form class="y-form" data-submit="geriara">${f.alan.map(([id, ad, ornek, tur]) => `<label class="${tur === 'uzun' ? 'uzun' : ''}">${L(...ad)}${tur === 'uzun' ? `<textarea name="${id}" rows="3" placeholder="${isim(ornek)}"></textarea>` : `<input name="${id}" type="${tur || 'text'}" placeholder="${isim(ornek)}" autocomplete="${{ ad: 'name', tel: 'tel' }[id] || 'off'}">`}</label>`).join('')}<button>${L(...f.dugme)}</button><small>${hitap('Örnek sitedir, numaranız kimseye gitmez.', 'Örnek sitedir, numaran kimseye gitmez.', 'Sample site, your number isn’t sent to anyone.')}</small></form>`;
     }
   };
 
