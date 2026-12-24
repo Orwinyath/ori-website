@@ -54,7 +54,7 @@ const sen = s => s.arac.find(a => a.no === s.izle);
 ORI.basla({
   id: 'oto', brand: 'Rölanti', sector: ['Oto servis', 'Car service'],
   init: () => ({
-    f: { sinif: 'orta', isler: ['bakim'], gun: GUNLER[0], saat: '10.30' }, tamam: null, izle: 412, sonNo: 415, soru: 0, isik: 'motor', ciro: 318400,
+    f: { sinif: 'orta', isler: ['bakim'], gun: GUNLER[0], saat: '10.30' }, tamam: null, izle: 412, sonNo: 415, isik: 'motor', ciro: 318400,
     arac: [
       { no: 412, plaka: '34 RLN 07', araba: 'Renault Megane', kim: ['Selin A.', 'Selin A.'], isler: ['bakim'], tutar: 5750, asama: 2, usta: 'Hakan', gun: 0, saat: '09.00', ek: { ad: ['Ön fren balatası bitmek üzere', 'Front brake pads nearly worn out'], p: 4300, durum: 'soruldu', foto: 'oto/is-fren' } },
       { no: 409, plaka: '34 KTM 218', araba: 'Hyundai i20', kim: ['Orhan T.', 'Orhan T.'], isler: ['aku'], tutar: 4200, asama: 3, usta: 'Murat', gun: 0, saat: '09.00' },
@@ -95,6 +95,16 @@ ORI.basla({
     dugme: ['Beni arayın', 'Call me back'], acik: ['Genelde yarım saat içinde arıyoruz.', 'We usually call within half an hour.'], kapali: ['Dükkân şu an kapalı, açınca ilk iş sizi arıyoruz.', 'The garage is closed right now. We’ll call you as soon as we open.']
   },
 
+  sorular: [
+    [['Telefonda fiyat verir misiniz?', 'Can you give me a price over the phone?'], ['Bakım, balata, akü, lastik için evet. Marka ve yılı söylemeniz yetiyor. Ses, titreme, arıza lambası gibi şeylerde arabayı görmeden söylediğimiz fiyat tutmuyor, o yüzden önce bakmak istiyoruz.', 'For servicing, pads, batteries and tyres, yes. We just need the make and year. With noises, vibrations or warning lights, any price we guess turns out wrong, so we’d rather look first.']],
+    [['Randevusuz gelebilir miyim?', 'Can I come without booking?'], ['Gelebilirsiniz. Akü, lastik gibi kısa işleri araya alıyoruz. Bakım için randevu alın, yoksa öğleden sonraya kalabiliyor.', 'You can. We fit short jobs like batteries and tyres in between. For a service it’s better to book, otherwise it may slip to the afternoon.']],
+    [['Arabam yolda kaldı, ne yapayım?', 'My car has broken down. What should I do?'], ['Önce sigortanıza bakın, çoğu kaskoda yol yardım var, çekici bedava geliyor. Yoksa bizi arayın, anlaştığımız çekici var. Kadıköy içi 1.500 lira civarında, akşamları biraz artıyor.', 'Check your insurance first. Most policies include roadside help and the tow is free. If not, call us, we have a tow truck we work with. Within Kadıköy it’s around €30, a bit more in the evening.']],
+    [['Kendi parçamı getirebilir miyim?', 'Can I bring my own parts?'], ['Getirebilirsiniz. O zaman sadece işçilik alıyoruz, garanti de sadece işçiliği kapsıyor.', 'You can. We’ll just charge for labour, and the guarantee covers labour only.']],
+    [['Aracımın garantisi bozulur mu?', 'Will this affect my car’s warranty?'], ['Üreticinin istediği yağı ve parçayı kullanıyoruz, ne yaptıysak faturaya tek tek yazıyoruz. Yine de garanti kitapçığınıza bir bakın.', 'We use the oil and parts your manufacturer asks for and list everything we did on the invoice. Still, have a look at your warranty booklet.']],
+    [['Elektrikli arabaya bakıyor musunuz?', 'Do you work on electric cars?'], ['Fren, lastik, klima ve alt takımına bakıyoruz. Bataryasına ve motoruna dokunmuyoruz, onun için yetkili servise gitmeniz gerekiyor.', 'We do brakes, tyres, air-con and suspension. We don’t touch the battery or the motor. For those you’ll need the dealer.']],
+    [['Beklemem gerekiyor mu?', 'Do I have to wait?'], ['Gerekmiyor, anahtarı bırakıp gidebilirsiniz. Araba bitince mesaj atıyoruz. Beklemek isterseniz iki koltuk, bir televizyon ve çay var.', 'No, just leave the key. We’ll message you when it’s done. If you’d rather wait, there are two armchairs, a TV and tea.']]
+  ],
+
   site: () => `
     ${yer.serit(go('rl-aracim', L('Aracım serviste, ne durumda?', 'My car’s with you. How’s it going?')))}
     <header class="rl-ust"><a href="#rl-giris" data-go="rl-giris" class="rl-logo">${LOGO}<span>Rölanti<small>${L('Oto servis', 'Car service')}</small></span></a>${menu([go('rl-hizmet', L('Yaptığımız işler', 'What we do')), go('rl-fiyat', L('Fiyatlar', 'Prices')), go('rl-aracim', L('Aracım ne durumda?', 'How’s my car?')), go('rl-servis', L('Dükkân', 'The garage')), go('rl-iletisim', L('İletişim', 'Contact'))], go('rl-fiyat', L('Randevu al', 'Book a slot'), 'rl-dugme'), `${yer.ara('rl-buyuktel')}<br>${L('Hafta içi 08.30–18.30, cumartesi 09.00–15.00', 'Mon–Fri 08:30–18:30, Sat 09:00–15:00')}`)}${yer.ara('rl-tel')}${go('rl-fiyat', L('Randevu al', 'Book a slot'), 'rl-dugme')}${menuBtn()}</header>
@@ -123,10 +133,11 @@ ORI.basla({
 
     <section class="rl-soru kap" id="rl-soru"><div><h2 data-gel>${L('Telefonda en çok sorulanlar', 'What people ask us on the phone')}</h2><p>${L('Burada yoksa arayın ya da yazın.', 'If it’s not here, call or message us.')}</p>${yer.ara('rl-buyuktel')}</div>${part('sorular')}</section>
 
-    <section class="rl-iletisim" id="rl-iletisim"><div class="kap"><div class="rl-nerede"><h2 data-gel>${L('Müze Gazhane ile aynı caddedeyiz', 'On the same street as Müze Gazhane')}</h2><p>${L(...['Kurbağalıdere Caddesi, Hasanpaşa, Kadıköy', 'Kurbağalıdere Caddesi, Hasanpaşa, Kadıköy'])}</p>
-      <ul class="rl-levha"><li><i>M</i><span>${L('<b>Metrobüs ve Marmaray:</b> Söğütlüçeşme’de inin, yürüyerek 15 dakika', '<b>Metrobus and Marmaray:</b> get off at Söğütlüçeşme, 15 minutes on foot')}</span></li><li><i>P</i><span>${L('<b>Park:</b> Sokakta yer bulmak zor. Dükkânın önüne çekin, içeri biz alırız', '<b>Parking:</b> hard to find on the street. Pull up outside and we’ll take it in')}</span></li></ul>
-      ${yer.saatler()}<div class="rl-cagri">${yer.yol('rl-dugme')}${yer.yaz('rl-dugme cizgi')}</div></div>
-      <div class="rl-ara" id="rl-ara"><h2>${L('Biz sizi arayalım', 'We’ll call you')}</h2><p>${L('Numaranızı ve arabanın derdini yazın. Dükkân açıkken genelde yarım saat içinde arıyoruz.', 'Leave your number and tell us what the car is doing. When we’re open we usually call within half an hour.')}</p>${yer.geriara()}</div></div></section>
+    ${yer.bolum({
+      id: 'rl-iletisim', dugme: ['rl-dugme', 'rl-dugme cizgi'], baslik: L('Müze Gazhane ile aynı caddedeyiz', 'On the same street as Müze Gazhane'), yazi: 'Kurbağalıdere Caddesi, Hasanpaşa, Kadıköy',
+      yollar: [['M', L('<b>Metrobüs ve Marmaray:</b> Söğütlüçeşme’de inin, yürüyerek 15 dakika', '<b>Metrobus and Marmaray:</b> get off at Söğütlüçeşme, 15 minutes on foot')], ['P', L('<b>Park:</b> Sokakta yer bulmak zor. Dükkânın önüne çekin, içeri biz alırız', '<b>Parking:</b> hard to find on the street. Pull up outside and we’ll take it in')]],
+      form: [L('Biz sizi arayalım', 'We’ll call you'), L('Numaranızı ve arabanın derdini yazın. Dükkân açıkken genelde yarım saat içinde arıyoruz.', 'Leave your number and tell us what the car is doing. When we’re open we usually call within half an hour.')]
+    })}
     </main>
     ${yer.alt(L('Hasanpaşa’da iki liftli mahalle servisi. Bakım, fren, akü, lastik, klima, arıza tespiti.', 'A two-lift neighbourhood garage in Hasanpaşa. Servicing, brakes, batteries, tyres, air-con and fault finding.'), [[L('İşler', 'Jobs'), HIZMET.slice(0, 6).map((h, i) => btn('hizmet', i, L(...h.ad)))], [L('Bu sayfada', 'On this page'), [go('rl-fiyat', L('Fiyatlar ve randevu', 'Prices and booking')), go('rl-isik', L('Hangi ışık yandı?', 'Which light is on?')), go('rl-aracim', L('Aracım ne durumda?', 'How’s my car?')), go('rl-soru', L('Sorular', 'Questions'))]], [L('Dükkân', 'The garage'), [yer.ara(), yer.yaz('', 'WhatsApp'), yer.yol(), L('Hafta içi 08.30–18.30', 'Mon–Fri 08:30–18:30'), L('Cumartesi 09.00–15.00', 'Sat 09:00–15:00')]]], 'Kurbağalıdere Cd., Hasanpaşa, Kadıköy')}`,
 
@@ -153,28 +164,19 @@ ORI.basla({
         <ol>${ASAMA.map((x, i) => `<li class="${i < a.asama ? 'bitti' : ''}" ${i === a.asama ? 'aria-current="step"' : ''}><i>${i < a.asama ? icon('onay') : i + 1}</i>${L(...x)}</li>`).join('')}</ol>
         ${ek ? `<article class="rl-ek ${ek.durum}">${img(ek.foto, L('Ustanın gönderdiği fotoğraf', 'Photo sent by the mechanic'))}<div><h3>${L(...ek.ad)}</h3><p>${ek.durum === 'soruldu' ? L('Balata 2 mm kalmış. 3–4 bin kilometre daha gider, sonra diske zarar verir. Bugün değiştirirsek araba yine akşama hazır olur.', 'The pads are down to 2 mm. They’ll last another 3,000–4,000 km, then start damaging the disc. If we do it today your car is still ready this evening.') : ek.durum === 'onay' ? L('Onayladınız. Hakan Usta bugün değiştiriyor.', 'You approved this. Hakan is doing it today.') : L('Peki, şimdilik dokunmuyoruz. Bir sonraki bakımda yine bakarız.', 'Okay, we’ll leave it for now and look again at your next service.')}</p>${ek.durum === 'soruldu' ? `<div class="rl-ekbtn">${btn('ekOnay', '', L(`${money(ek.p)}, tamam yapın`, `${money(ek.p)}, go ahead`), 'rl-dugme')}${btn('ekRed', '', L('Şimdi değil', 'Not now'), 'rl-bag')}</div>` : ''}</div></article>` : ''}
         <p class="rl-ttop"><span>${a.asama === 3 ? L('Hazır, 18.30’a kadar alabilirsiniz', 'Ready to collect until 18:30') : a.gun ? `${day(a.gun, { weekday: 'long', day: 'numeric', month: 'long' })}, ${vakit(a.saat)}` : L('Bugün 17.30 gibi hazır olur', 'Should be ready around 17:30 today')}</span><b>${money(isTop(a))}</b></p></div>`;
-    },
-    sorular: s => `<ul class="rl-sorular">${[
-      [L('Telefonda fiyat verir misiniz?', 'Can you give me a price over the phone?'), L('Bakım, balata, akü, lastik için evet. Marka ve yılı söylemeniz yetiyor. Ses, titreme, arıza lambası gibi şeylerde arabayı görmeden söylediğimiz fiyat tutmuyor, o yüzden önce bakmak istiyoruz.', 'For servicing, pads, batteries and tyres, yes. We just need the make and year. With noises, vibrations or warning lights, any price we guess turns out wrong, so we’d rather look first.')],
-      [L('Randevusuz gelebilir miyim?', 'Can I come without booking?'), L('Gelebilirsiniz. Akü, lastik gibi kısa işleri araya alıyoruz. Bakım için randevu alın, yoksa öğleden sonraya kalabiliyor.', 'You can. We fit short jobs like batteries and tyres in between. For a service it’s better to book, otherwise it may slip to the afternoon.')],
-      [L('Arabam yolda kaldı, ne yapayım?', 'My car has broken down. What should I do?'), L('Önce sigortanıza bakın, çoğu kaskoda yol yardım var, çekici bedava geliyor. Yoksa bizi arayın, anlaştığımız çekici var. Kadıköy içi 1.500 lira civarında, akşamları biraz artıyor.', 'Check your insurance first. Most policies include roadside help and the tow is free. If not, call us, we have a tow truck we work with. Within Kadıköy it’s around €30, a bit more in the evening.')],
-      [L('Kendi parçamı getirebilir miyim?', 'Can I bring my own parts?'), L('Getirebilirsiniz. O zaman sadece işçilik alıyoruz, garanti de sadece işçiliği kapsıyor.', 'You can. We’ll just charge for labour, and the guarantee covers labour only.')],
-      [L('Aracımın garantisi bozulur mu?', 'Will this affect my car’s warranty?'), L('Üreticinin istediği yağı ve parçayı kullanıyoruz, ne yaptıysak faturaya tek tek yazıyoruz. Yine de garanti kitapçığınıza bir bakın.', 'We use the oil and parts your manufacturer asks for and list everything we did on the invoice. Still, have a look at your warranty booklet.')],
-      [L('Elektrikli arabaya bakıyor musunuz?', 'Do you work on electric cars?'), L('Fren, lastik, klima ve alt takımına bakıyoruz. Bataryasına ve motoruna dokunmuyoruz, onun için yetkili servise gitmeniz gerekiyor.', 'We do brakes, tyres, air-con and suspension. We don’t touch the battery or the motor. For those you’ll need the dealer.')],
-      [L('Beklemem gerekiyor mu?', 'Do I have to wait?'), L('Gerekmiyor, anahtarı bırakıp gidebilirsiniz. Araba bitince mesaj atıyoruz. Beklemek isterseniz iki koltuk, bir televizyon ve çay var.', 'No, just leave the key. We’ll message you when it’s done. If you’d rather wait, there are two armchairs, a TV and tea.')]
-    ].map(([q, c], i) => `<li class="${s.soru === i ? 'acik' : ''}">${btn('soru', i, `${q}<i></i>`, '', `aria-expanded="${s.soru === i}"`)}<div><p>${c}</p></div></li>`).join('')}</ul>`
+    }
   },
   layers: {},
 
   act: {
-    sinif(s, id) { s.f.sinif = id; s.tamam = null; }, gun(s, g) { s.f.gun = +g; if (!s.f.saat || kapali(s, s.f.saat)) s.f.saat = SAATLER.find(t => !kapali(s, t)) || ''; }, saat(s, t) { s.f.saat = t; }, yeniden(s) { s.tamam = null; }, soru(s, i) { s.soru = s.soru === +i ? -1 : +i; },
+    sinif(s, id) { s.f.sinif = id; s.tamam = null; }, gun(s, g) { s.f.gun = +g; if (!s.f.saat || kapali(s, s.f.saat)) s.f.saat = SAATLER.find(t => !kapali(s, t)) || ''; }, saat(s, t) { s.f.saat = t; }, yeniden(s) { s.tamam = null; },
     isik(s, id) { s.isik = id; },
     isikRandevu(s, id) { s.tamam = null; s.f.isler = [id === 'basinc' ? 'lastik' : 'ariza']; git('rl-fiyat'); },
     // Fiyatı belli iş randevu bölümüne, ötekiler geri arama formuna gider
     hizmet(s, i) {
       const h = HIZMET[i];
       if (h.is) { s.tamam = null; s.f.isler = [h.is]; git('rl-fiyat'); return; }
-      s.arasin = false; git('rl-ara');
+      s.arasin = false; git('rl-iletisim-form');
       setTimeout(() => { const kutu = document.querySelector('.y-form [name=dert]'); if (kutu && !kutu.value) kutu.value = `${L(...h.ad)}: `; kutu?.focus({ preventScroll: true }); }, 700);
     },
     is(s, id) { const l = s.f.isler; s.tamam = null; if (l.includes(id)) l.splice(l.indexOf(id), 1); else l.push(id); },

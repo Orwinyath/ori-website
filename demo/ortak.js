@@ -122,7 +122,14 @@ const ORI = (() => {
     },
     // Alt bilgi: yazi işletmenin kendi cümlesi, sutunlar [başlık, [bağlantılar]] listesi
     alt: (yazi, sutunlar, son = '') => `<footer class="y-alt"><div class="kap y-sutunlar"><div><p class="y-ad">${cfg.brand}</p><p>${yazi}</p></div>${sutunlar.map(([baslik, liste]) => `<div><h3>${baslik}</h3><ul>${liste.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div><p class="y-son kap">© ${new Date().getFullYear()} ${cfg.brand}${son ? `. ${son}` : ''}</p></footer>`,
-    geriara: () => part('geriara', 'div', 'y-geriara')
+    geriara: () => part('geriara', 'div', 'y-geriara'),
+    // Nasıl gelinir satırları: [levha harfi ya da simge adı, metin]
+    yollar: liste => `<ul class="y-yollar">${liste.map(([i, metin]) => `<li><i>${ICONS[i] ? icon(i) : i}</i><span>${metin}</span></li>`).join('')}</ul>`,
+    // İletişim bölümü: bir yanda adres, yol ve saatler, öbür yanda "biz sizi arayalım" formu.
+    // dugme: yol tarifi ve WhatsApp düğmelerinin sınıfları, foto: araya giren fotoğraf (isteğe bağlı)
+    bolum: ({ id, baslik, yazi, yollar, dugme: [ilk, ikinci] = ['', ''], form: [formBaslik, formYazi], foto = '', cls = '' }) => `<section class="y-iletisim ${cls}" id="${id}"><div class="kap">
+      <div class="y-nerede"><h2 data-gel>${baslik}</h2><p>${yazi}</p>${yollar ? yer.yollar(yollar) : ''}${yer.saatler()}<div class="y-dugmeler">${yer.yol(ilk)}${yer.yaz(ikinci)}</div></div>${foto}
+      <div class="y-arayin" id="${id}-form"><h2>${formBaslik}</h2><p>${formYazi}</p>${yer.geriara()}</div></div></section>`
   };
 
   // ---------- Mesajlar ----------
@@ -183,7 +190,8 @@ const ORI = (() => {
       setTimeout(() => $('.y-geriara')?.scrollIntoView({ block: 'center' }), 50); // form kısalınca sayfa kaymasın
       return { toast: L('Numaranızı aldık', 'We’ve got your number'), panel: 'mesaj' };
     },
-    geriaraYeni(s) { s.arasin = false; }
+    geriaraYeni(s) { s.arasin = false; },
+    soruAc(s, i) { s.soru = s.soru === +i ? -1 : +i; }
   };
 
   // Yönetim paneli parçaları
@@ -256,6 +264,8 @@ const ORI = (() => {
       const yeni = s.cevapVar ? `<b class="y-rozet">${s.cevapVar}</b>` : '';
       return `${btn('yaz', '', `${icon('wa')}${yeni}`, 'y-yuzen', `aria-label="${L('WhatsApp’tan yazın', 'Message us on WhatsApp')}"`)}<nav class="y-cubuk" aria-label="${L('Hızlı erişim', 'Quick actions')}">${yer.ara('', L('Ara', 'Call'))}${btn('yaz', '', `${icon('wa')}<span>WhatsApp</span>${yeni}`)}${yer.yol()}${cfg.mesaj.asil ? go(cfg.mesaj.asil[0], `${icon('takvim')}<span>${L(...cfg.mesaj.asil[1])}</span>`) : ''}</nav>`;
     },
+    // Sık sorulanlar: cfg.sorular = [[[soru tr, en], [cevap tr, en]], ...]
+    sorular: s => `<ul class="y-sorular">${cfg.sorular.map(([soru, cevap], i) => `<li class="${s.soru === i ? 'acik' : ''}">${btn('soruAc', i, `${L(...soru)}<i></i>`, '', `aria-expanded="${s.soru === i}"`)}<div><p>${L(...cevap)}</p></div></li>`).join('')}</ul>`,
     // Geri arama formu; boş bırakılan alana örnek değer yazılır ki deneyen kişi numara vermek zorunda kalmasın
     geriara: s => {
       const f = cfg.geriara, d = acikMi();
@@ -650,7 +660,7 @@ const ORI = (() => {
       cfg.panel.tabs.splice(1, 0, ['mesaj', ['Mesajlar', 'Messages'], x => x.yazisma.filter(y => !y.okundu).length]);
       cfg.panel.view.mesaj = mesajlar;
     }
-    s = { ...cfg.init(), tab: cfg.panel.tabs[0][0], layer: null, fresh: false, yazisma: cfg.mesaj ? cfg.mesaj.gelen() : [] };
+    s = { soru: 0, ...cfg.init(), tab: cfg.panel.tabs[0][0], layer: null, fresh: false, yazisma: cfg.mesaj ? cfg.mesaj.gelen() : [] };
     last = shared();
     const anchor = readHash();
     bind();
