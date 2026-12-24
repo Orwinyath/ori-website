@@ -37,7 +37,6 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `klinik/cocuk-muayene.webp` | [Fotoğraf 12917374](https://www.pexels.com/photo/12917374/) | sayfasında |
 | `klinik/rontgen-anlat.webp` | [Fotoğraf 5355709](https://www.pexels.com/photo/5355709/) | sayfasında |
 | `klinik/sohbet.webp` | [Fotoğraf 5622018](https://www.pexels.com/photo/5622018/) | sayfasında |
-| `restoran-patates.webp` | [Fotoğraf 39851023](https://www.pexels.com/photo/39851023/) | Jahra Tasfia Reza |
 | `restoran/kor.webp` | [Fotoğraf 4080534](https://www.pexels.com/photo/4080534/) | sayfasında |
 | `restoran/uclu.webp` | [Fotoğraf 24595902](https://www.pexels.com/photo/24595902/) | sayfasında |
 | `restoran/klasik.webp` | [Fotoğraf 30500742](https://www.pexels.com/photo/30500742/) | sayfasında |
@@ -46,18 +45,35 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `restoran/brios.webp` | [Fotoğraf 38660122](https://www.pexels.com/photo/38660122/) | sayfasında |
 | `restoran/citir.webp` | [Fotoğraf 16605109](https://www.pexels.com/photo/16605109/) | sayfasında |
 | `restoran/sogan.webp` | [Fotoğraf 40646651](https://www.pexels.com/photo/40646651/) | sayfasında |
-| `restoran/vanilya.webp` | [Fotoğraf 28525197](https://www.pexels.com/photo/28525197/) | sayfasında |
 | `restoran/cikolata.webp` | [Fotoğraf 14373648](https://www.pexels.com/photo/14373648/) | sayfasında |
-| `restoran/limonata.webp` | [Fotoğraf 4134388](https://www.pexels.com/photo/4134388/) | ibrahim-hakki-ucman |
+| `restoran/limonata.webp` | [Fotoğraf 4134388](https://www.pexels.com/photo/4134388/) | sayfasında |
 | `restoran/cihan.webp` | [Fotoğraf 19420186](https://www.pexels.com/photo/19420186/) | sayfasında |
-| `restoran/cihan-pas.webp` | [Fotoğraf 19420199](https://www.pexels.com/photo/19420199/) | sayfasında |
-| `restoran/ozan.webp` | [Fotoğraf 4393655](https://www.pexels.com/photo/4393655/) | sayfasında |
-| `restoran/ozan-kutu.webp` | [Fotoğraf 4393660](https://www.pexels.com/photo/4393660/) | sayfasında |
-| `restoran/deniz.webp` | [Fotoğraf 4393658](https://www.pexels.com/photo/4393658/) | sayfasında |
-| `restoran/deniz-kapi.webp` | [Fotoğraf 4393430](https://www.pexels.com/photo/4393430/) | sayfasında |
-| `restoran/deniz-yol.webp` | [Fotoğraf 4392885](https://www.pexels.com/photo/4392885/) | sayfasında |
 | `restoran/ece.webp` | [Fotoğraf 19420183](https://www.pexels.com/photo/19420183/) | sayfasında |
-| `restoran/ver.webp` | [Fotoğraf 5920741](https://www.pexels.com/photo/5920741/) | sayfasında |
+| `restoran/duman.webp` | [Fotoğraf 28902884](https://www.pexels.com/photo/28902884/) | sayfasında |
+| `restoran/mantar.webp` | [Fotoğraf 21820166](https://www.pexels.com/photo/21820166/) | sayfasında |
+| `restoran/kofte.webp` | [Fotoğraf 36782550](https://www.pexels.com/photo/36782550/) | sayfasında |
+| `restoran/antrikot.webp` | [Fotoğraf 36782567](https://www.pexels.com/photo/36782567/) | sayfasında |
+| `restoran/komur.webp` | [Fotoğraf 36782585](https://www.pexels.com/photo/36782585/) | sayfasında |
+| `restoran/kanat.webp` | [Fotoğraf 36782573](https://www.pexels.com/photo/36782573/) | sayfasında |
+| `restoran/peynir.webp` | [Fotoğraf 9650081](https://www.pexels.com/photo/9650081/) | sayfasında |
+| `restoran/nachos.webp` | [Fotoğraf 9650080](https://www.pexels.com/photo/9650080/) | sayfasında |
+| `restoran/sezar.webp` | [Fotoğraf 28618643](https://www.pexels.com/photo/28618643/) | sayfasında |
+| `restoran/coban.webp` | [Fotoğraf 36782543](https://www.pexels.com/photo/36782543/) | sayfasında |
+| `restoran/patates.webp` | [Fotoğraf 39851023](https://www.pexels.com/photo/39851023/) | sayfasında |
+| `restoran/tatli.webp` | [Fotoğraf 30541217](https://www.pexels.com/photo/30541217/) | sayfasında |
+| `restoran/kunefe.webp` | [Fotoğraf 36782578](https://www.pexels.com/photo/36782578/) | sayfasında |
+| `restoran/sutlac.webp` | [Fotoğraf 36782571](https://www.pexels.com/photo/36782571/) | sayfasında |
+| `restoran/sufle.webp` | [Fotoğraf 39641641](https://www.pexels.com/photo/39641641/) | sayfasında |
+| `restoran/cheesecake.webp` | [Fotoğraf 24206900](https://www.pexels.com/photo/24206900/) | sayfasında |
+| `restoran/cilek.webp` | [Fotoğraf 28902889](https://www.pexels.com/photo/28902889/) | sayfasında |
+| `restoran/ayran.webp` | [Fotoğraf 28525197](https://www.pexels.com/photo/28525197/) | sayfasında |
+| `restoran/kola.webp` | [Fotoğraf 8879617](https://www.pexels.com/photo/8879617/) | sayfasında |
+| `restoran/soda.webp` | [Fotoğraf 28167844](https://www.pexels.com/photo/28167844/) | sayfasında |
+| `restoran/cay.webp` | [Fotoğraf 1493080](https://www.pexels.com/photo/1493080/) | sayfasında |
+| `restoran/kahve.webp` | [Fotoğraf 30145999](https://www.pexels.com/photo/30145999/) | sayfasında |
+| `restoran/giris.webp` | [Fotoğraf 36782569](https://www.pexels.com/photo/36782569/) | sayfasında |
+| `restoran/giris-tel.webp` | [Fotoğraf 36782569](https://www.pexels.com/photo/36782569/) | sayfasında |
+| `restoran/ates.webp` | [Fotoğraf 36782591](https://www.pexels.com/photo/36782591/) | sayfasında |
 | `guzellik/kizil.webp` | [Fotoğraf 28994563](https://www.pexels.com/photo/28994563/) | thefullonmonet |
 | `guzellik/platin.webp` | [Fotoğraf 11066905](https://www.pexels.com/photo/11066905/) | sayfasında |
 | `guzellik/bakir.webp` | [Fotoğraf 13871679](https://www.pexels.com/photo/13871679/) | sayfasında |
@@ -143,7 +159,6 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `guzellik/makas.webp` | [Fotoğraf 3992870](https://www.pexels.com/photo/3992870/) | sayfasında |
 | `guzellik/moda.webp` | [Fotoğraf 3992853](https://www.pexels.com/photo/3992853/) | sayfasında |
 | `guzellik/is-kesim.webp` | [Fotoğraf 3992875](https://www.pexels.com/photo/3992875/) | sayfasında |
-| `restoran/izgara.mp4`, `restoran/izgara-ilk.webp` | [Video 34556296](https://www.pexels.com/video/34556296/) | sayfasında |
 | `guzellik/kesim.mp4`, `guzellik/kesim-ilk.webp` | [Video 6502872](https://www.pexels.com/video/6502872/) | sayfasında |
 | `guzellik/isik.mp4`, `guzellik/isik-ilk.webp` | [Video 8956148](https://www.pexels.com/video/8956148/) | sayfasında |
 | `perakende/cark.mp4`, `perakende/cark-ilk.webp` | [Video 28000739](https://www.pexels.com/video/28000739/) | sayfasında |
@@ -151,7 +166,7 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `klinik/muayene.mp4`, `klinik/muayene-ilk.webp` | [Video 7803281](https://www.pexels.com/video/7803281/) | sayfasında |
 | `emlak/salon.mp4`, `emlak/salon-ilk.webp` | [Video 10135156](https://www.pexels.com/video/10135156/) | sayfasında |
 | `emlak/gezinti.mp4`, `emlak/gezinti-ilk.webp` | [Video 35308496](https://www.pexels.com/video/35308496/) | sayfasında |
-| `restoran/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 34556308](https://www.pexels.com/video/34556308/), [Video 34556296](https://www.pexels.com/video/34556296/), [Video 19121680](https://www.pexels.com/video/19121680/), [Video 8477404](https://www.pexels.com/video/8477404/), [Video 8588704](https://www.pexels.com/video/8588704/), [Video 35636124](https://www.pexels.com/video/35636124/) | sayfalarında |
+| `restoran/film.mp4`, `film-en.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` (telefondaki menü kendi sayfamızdan) | [Video 34556308](https://www.pexels.com/video/34556308/), [Video 34556296](https://www.pexels.com/video/34556296/), [Video 19121680](https://www.pexels.com/video/19121680/), [Video 8477404](https://www.pexels.com/video/8477404/), [Video 8588704](https://www.pexels.com/video/8588704/), [Video 35636124](https://www.pexels.com/video/35636124/) | sayfalarında |
 | `guzellik/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 3996968](https://www.pexels.com/video/3996968/), [Video 6502872](https://www.pexels.com/video/6502872/), [Video 3997176](https://www.pexels.com/video/3997176/), [Video 6501913](https://www.pexels.com/video/6501913/), [Video 8956148](https://www.pexels.com/video/8956148/), [Video 7281027](https://www.pexels.com/video/7281027/) | sayfalarında |
 | `perakende/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 28000739](https://www.pexels.com/video/28000739/), [Video 9363591](https://www.pexels.com/video/9363591/), [Video 9733033](https://www.pexels.com/video/9733033/), [Video 6610397](https://www.pexels.com/video/6610397/), `perakende/tepsi.webp`, [Fotoğraf 7674567](https://www.pexels.com/photo/7674567/) | sayfalarında |
 | `klinik/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 6763242](https://www.pexels.com/video/6763242/), [Video 7803460](https://www.pexels.com/video/7803460/), [Video 7803489](https://www.pexels.com/video/7803489/), [Video 6630462](https://www.pexels.com/video/6630462/), [Video 4489274](https://www.pexels.com/video/4489274/), [Fotoğraf 3812740](https://www.pexels.com/photo/3812740/) | sayfalarında |

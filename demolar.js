@@ -1,7 +1,7 @@
 // Demo vitrini: her kart, sektörün kendi sayfasındaki siteye, panele ve filme açılır.
 const SEKTORLER = [
   { id: 'restoran', marka: 'Kor Burger', ad: ['Restoran', 'Restaurants'],
-    metin: ['Müşteri telefondan sipariş veriyor, fiş mutfaktaki ekrana düşüyor. Biten ürünü kapatınca siteden de kalkıyor.', 'Customers order on their phone and the ticket shows up in the kitchen. Mark an item sold out and it comes off the site too.'] },
+    metin: ['Müşteri masadaki karekodu okutuyor, yemeğin içinde ne olduğunu ve kaç kalori olduğunu görüyor. Fiyatı ve biten ürünü telefonunuzdan değiştiriyorsunuz, menüyü yeniden bastırmıyorsunuz.', 'Guests scan the code on the table and see what’s in a dish and how many calories it has. You change prices and mark dishes sold out from your phone, with nothing to reprint.'] },
   { id: 'guzellik', marka: 'Ayna', ad: ['Güzellik', 'Beauty'],
     metin: ['Müşteri kuaförünü ve saatini kendisi seçiyor, randevu deftere düşüyor. Bir gün önce hatırlatma mesajı gidiyor.', 'Clients pick their stylist and time themselves, and it goes in the appointment book. A reminder goes out the day before.'] },
   { id: 'perakende', marka: 'Raf', ad: ['Mağaza', 'Retail'],

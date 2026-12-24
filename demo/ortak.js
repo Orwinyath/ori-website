@@ -388,7 +388,15 @@ const ORI = (() => {
     $$('video[data-loop]', root).forEach(n => seen.observe(n));
   }
   // Okunan bölüm üst menüde işaretlenir
-  const sections = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => $(`.m-nav [data-go="${target.id}"]`)?.toggleAttribute('aria-current', isIntersecting)), { rootMargin: '-40% 0px -59% 0px' });
+  const sections = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
+    const a = $(`.m-nav [data-go="${target.id}"]`), m = a?.closest('.m-nav');
+    a?.toggleAttribute('aria-current', isIntersecting);
+    // Yana kayan menüde açık bölümün adı ortaya gelir
+    if (isIntersecting && m && m.scrollWidth > m.clientWidth + 1) {
+      const x = a.getBoundingClientRect(), y = m.getBoundingClientRect();
+      m.scrollBy({ left: x.left + x.width / 2 - y.left - y.width / 2, behavior: noMotion() ? 'auto' : 'smooth' });
+    }
+  }), { rootMargin: '-40% 0px -59% 0px' });
   let ticking = false;
   function moving() {
     if (ticking) return;
@@ -518,12 +526,12 @@ const ORI = (() => {
   });
 
   // ---------- Reklam videosu ----------
-  const SCENE = 2.52; // saniye; film.mp4 altı eşit sahneden oluşur
+  const SCENE = 2.52; // saniye; film.mp4 altı eşit sahneden oluşur, `diller` listesindeki dillerin kendi dosyası vardır
   const mmss = t => `0:${String(Math.floor(t)).padStart(2, '0')}`;
   function filmFrame() {
     const f = cfg.film;
     return `<div class="f-sol"><div class="f-sahne marka" data-oran="916" data-sahne="0">
-        <video class="f-video" src="${media(`${cfg.id}/film.mp4`)}" poster="${media(`${cfg.id}/film-1.webp`)}" muted playsinline preload="none" aria-hidden="true"></video>
+        <video class="f-video" src="${media(`${cfg.id}/film${f.diller?.includes(lang) ? `-${lang}` : ''}.mp4`)}" poster="${media(`${cfg.id}/film-1.webp`)}" muted playsinline preload="none" aria-hidden="true"></video>
         <div class="f-golge"></div><div class="f-ilerleme">${f.scenes.map(() => '<i><b></b></i>').join('')}</div>
         <p class="f-logo">${cfg.brand}</p>
         ${f.scenes.map((x, i) => `<div class="f-yazi" data-n="${i}" data-yer="${x.at || 'alt'}"><p>${words(L(...x.text))}</p>${x.small ? `<small>${L(...x.small)}</small>` : ''}${x.cta ? `<b>${L(...x.cta)}</b>` : ''}</div>`).join('')}
