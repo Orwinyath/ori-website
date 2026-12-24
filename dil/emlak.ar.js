@@ -327,7 +327,7 @@ ORI_DIL.ekle('ar', 'emlak', {
   'There’s a lift': 'يوجد مصعد',
   '<b>{}</b> to': 'من <b>{1}</b>',
   'Got it. {} will call to set a day. The visit takes half an hour.': 'وصلنا رقمك. سيصلك اتصال من {1} لتحديد يوم، والزيارة تأخذ نصف ساعة.',
-  'Come and see it': 'تعالوا وعاينوه',
+  'Come and see': 'تعالوا وعاينوه',
   'Without seeing it, that’s as close as we can get. The visit is free. Sample site, your number isn’t saved.': 'من دون رؤيته لا نستطيع أن نقول أدقّ من هذا. المعاينة مجانية. هذا موقع نموذجي، ولا يُحفظ رقمك.',
   'Our last sales in {}': 'آخر ما بعناه في {1}',
   'Month': 'الشهر',

@@ -149,13 +149,13 @@ ORI.basla({
       }
     },
     gelen: () => [
-      { no: 'k1', ad: 'Sevda Y.', firma: ['Kuyubaşı Gazoz', 'Kuyubaşı Drinks'], il: 'Balıkesir', kalem: [{ id: 'sitrik', a: 1, n: 1 }, { id: 'benzoat', a: 0, n: 2 }], saat: '10.05', m: [], form: [[['Telefon', 'Phone'], '0532 000 00 00'], [['Firma', 'Company'], ['Kuyubaşı Gazoz, Balıkesir', 'Kuyubaşı Drinks, Balıkesir']], [['Ne lazım', 'What they need'], ['1 palet sitrik, 2 çuval benzoat', '1 pallet of citric acid, 2 bags of benzoate']]] },
+      { no: 'k1', ad: 'Sevda Y.', firma: ['Kuyubaşı Gazoz', 'Kuyubaşı Drinks'], il: 'Balıkesir', kalem: [{ id: 'sitrik', a: 1, n: 1 }, { id: 'benzoat', a: 0, n: 2 }], saat: '10.05', m: [], form: [[['Telefon', 'Phone'], '0532 000 00 00'], [['Firma', 'Company'], ['Kuyubaşı Gazoz, Balıkesir', 'Kuyubaşı Drinks, Balıkesir']], [['Ne lazım', 'What they need'], ['1 palet sitrik, 2 çuval benzoat', '1 pallet citric, 2 bags benzoate']]] },
       { no: 'k2', ad: 'Halit A.', saat: '09.41', m: [{ t: ['Kostik bugün gelir mi? Kazan boş, ustalar bekliyor.', 'Will the caustic come today? The vat’s empty and everyone’s waiting.'], saat: '09.38' }, { b: 1, t: ['Gelir. Rıza paleti hazırladı, 13.30’da Kenan’la çıkıyor.', 'It will. Rıza has the pallet ready and it leaves with Kenan at 13:30.'], saat: '09.41' }], okundu: true },
       { no: 'k3', ad: 'Ayla K.', saat: '09.12', m: [{ t: ['Geçen ay aldığım sitrik taş gibi olmuş. Bozuk mu bu?', 'The citric acid I bought last month has gone rock hard. Is it off?'], saat: '09.12' }] }
     ]
   },
   geriara: {
-    alan: [['ad', ['Adınız', 'Your name'], 'Sevda Y.'], ['tel', ['Telefonunuz', 'Your phone'], '0532 000 00 00', 'tel', ['Telefon', 'Phone']], ['firma', ['Firmanız ve şehriniz', 'Company and city'], ['Kuyubaşı Gazoz, Balıkesir', 'Kuyubaşı Drinks, Balıkesir'], 'text', ['Firma', 'Company']], ['ne', ['Ne lazım, kaç kilo?', 'What do you need, and how much?'], ['1 palet sitrik, 2 çuval benzoat', '1 pallet of citric acid, 2 bags of benzoate'], 'text', ['Ne lazım', 'What they need']]],
+    alan: [['ad', ['Adınız', 'Your name'], 'Sevda Y.'], ['tel', ['Telefonunuz', 'Your phone'], '0532 000 00 00', 'tel', ['Telefon', 'Phone']], ['firma', ['Firmanız ve şehriniz', 'Company and city'], ['Kuyubaşı Gazoz, Balıkesir', 'Kuyubaşı Drinks, Balıkesir'], 'text', ['Firma', 'Company']], ['ne', ['Ne lazım, kaç kilo?', 'What do you need, and how much?'], ['Gliserin, 2 bidon', 'Glycerine, 2 canisters'], 'text', ['Ne lazım', 'What they need']]],
     dugme: ['Beni arayın', 'Call me'], acik: ['Bugün arıyoruz. Dahili 12 görünürse Nesrin’dir.', 'We’ll call today. If you see extension 12, it’s Nesrin.'], kapali: ['İlk iş günü 08.30’dan sonra arıyoruz.', 'We’ll call after 08:30 on the next working day.']
   },
   sorular: [

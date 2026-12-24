@@ -139,7 +139,7 @@ ORI_DIL.ekle('ar', 'kimya', {
   'Company': 'الشركة',
   'Kuyubaşı Drinks, Balıkesir': 'كويوباشي للمشروبات، بالكسير',
   'What they need': 'المطلوب',
-  '1 pallet of citric acid, 2 bags of benzoate': 'طبلية حمض ستريك، كيسا بنزوات',
+  '1 pallet citric, 2 bags benzoate': 'طبلية حمض ستريك، كيسا بنزوات',
   'Will the caustic come today? The vat’s empty and everyone’s waiting.': 'هل تصل الصودا الكاوية اليوم؟ القدر فارغ والجميع ينتظر.',
   'It will. Rıza has the pallet ready and it leaves with Kenan at 13:30.': 'نعم. الطبلية جاهزة عند رضا، وتخرج مع كنان في 13:30.',
   'The citric acid I bought last month has gone rock hard. Is it off?': 'حمض الستريك من الشهر الماضي صار كالحجر. هل فسد؟',
@@ -449,5 +449,6 @@ ORI_DIL.ekle('ar', 'kimya', {
   'Kenan': 'كنان',
   'Sevda Y.': 'سيفدا ي.',
   'Halit A.': 'خالد أ.',
-  'Ayla K.': 'آيلا ك.'
+  'Ayla K.': 'آيلا ك.',
+  'Glycerine, 2 canisters': 'غليسرين، جركنان'
 }, 'Noto+Sans+Arabic:wdth,wght@62.5,800&family=Lalezar&family=Rakkas&family=Aref+Ruqaa');

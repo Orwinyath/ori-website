@@ -87,7 +87,7 @@ ORI_DIL.ekle('ru', 'uretim', {
   'For where': 'Для чего',
   'Çarşı Herbalist, Edremit': 'Çarşı Aktar, Эдремит',
   'What they need': 'Что нужно',
-  '1 case of laurel, 1 case of olive oil': '1 коробка лаврового, 1 коробка оливкового',
+  '1 case laurel, 1 case olive': '1 коробка лаврового, 1 коробка оливкового',
   'The soap has gone white on top. Is it mould?': 'Мыло сверху побелело, это плесень?',
   'It isn’t mould, it happens in dry air. It washes off the first time, so go ahead and use it.': 'Не плесень, так бывает от сухого воздуха. Сойдёт при первом же мытье, пользуйтесь спокойно.',
   'If we come on Saturday with the kids, can we see the cauldron?': 'Если приедем в субботу с детьми, можно посмотреть на котёл?',
@@ -421,5 +421,6 @@ ORI_DIL.ekle('ru', 'uretim', {
   'Datça': 'Датча',
   'Akyaka': 'Акьяка',
   'Olive Branch': 'Олива',
-  'Cunda @CUNDA': 'ДЖУНДА'
+  'Cunda @CUNDA': 'ДЖУНДА',
+  'Laurel soap, 2 cases': 'Лавровое мыло, 2 коробки'
 });

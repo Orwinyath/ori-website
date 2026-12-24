@@ -137,9 +137,9 @@ ORI_DIL.ekle('ru', 'kimya', {
   'Added to the quotes board': 'Добавлено на доску запросов',
   'Phone': 'Телефон',
   'Company': 'Компания',
-  'Kuyubaşı Drinks, Balıkesir': 'Куюбаши Лимонад, Балыкесир',
+  'Kuyubaşı Drinks, Balıkesir': 'Куюбаши, Балыкесир',
   'What they need': 'Что нужно',
-  '1 pallet of citric acid, 2 bags of benzoate': 'Лимонная кислота, 1 паллета',
+  '1 pallet citric, 2 bags benzoate': '1 паллета лимонной кислоты, 2 мешка бензоата',
   'Will the caustic come today? The vat’s empty and everyone’s waiting.': 'Каустик сегодня приедет? Котёл пустой, все ждут.',
   'It will. Rıza has the pallet ready and it leaves with Kenan at 13:30.': 'Приедет. Паллета у Рызы готова, в 13:30 уезжает с Кенаном.',
   'The citric acid I bought last month has gone rock hard. Is it off?': 'Лимонная кислота с прошлого месяца стала как камень. Она испортилась?',
@@ -450,5 +450,6 @@ ORI_DIL.ekle('ru', 'kimya', {
   'Kenan': 'Кенан',
   'Sevda Y.': 'Севда Й.',
   'Halit A.': 'Халит А.',
-  'Ayla K.': 'Айла К.'
+  'Ayla K.': 'Айла К.',
+  'Glycerine, 2 canisters': 'Глицерин, 2 канистры'
 }, 'Oswald:wght@500;700&family=Caveat:wght@700&family=Bad+Script');

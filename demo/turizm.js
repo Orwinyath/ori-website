@@ -148,7 +148,7 @@ ORI.basla({
     ]; }
   },
   geriara: {
-    alan: [['ad', ['Adınız', 'Your name'], 'Derya K.'], ['tel', ['Telefonunuz', 'Your phone'], '0535 000 00 00', 'tel', ['Telefon', 'Phone']], ['zaman', ['Ne zaman gelmek istiyorsunuz?', 'When would you like to come?'], ['Haziranın ikinci haftası, üç gece', 'The second week of June, three nights'], 'text', ['Ne zaman', 'When']], ['kac', ['Kaç kişisiniz?', 'How many of you?'], ['İki yetişkin, bir çocuk (5)', 'Two adults and a five-year-old'], 'text', ['Kaç kişi', 'How many']]],
+    alan: [['ad', ['Adınız', 'Your name'], 'Derya K.'], ['tel', ['Telefonunuz', 'Your phone'], '0535 000 00 00', 'tel', ['Telefon', 'Phone']], ['zaman', ['Ne zaman gelmek istiyorsunuz?', 'When would you like to come?'], ['Haziranın ikinci haftası, üç gece', 'Mid-June, three nights'], 'text', ['Ne zaman', 'When']], ['kac', ['Kaç kişisiniz?', 'How many of you?'], ['İki yetişkin, bir çocuk (5)', 'Two adults and a five-year-old'], 'text', ['Kaç kişi', 'How many']]],
     dugme: ['Beni arayın', 'Call me'], acik: ['Bugün içinde arıyoruz, çoğunlukla bir saat sürmüyor.', 'We’ll call today, usually within the hour.'], kapali: ['Yattık, sabah 08.00’den sonra arıyoruz.', 'We’ve gone to bed. We’ll call after 08:00.']
   },
   sorular: [

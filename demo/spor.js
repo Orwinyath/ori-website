@@ -32,6 +32,7 @@ const bosYer = d => 6 - Object.keys(d.yer).length;
 const gecti = d => d.gun === 0 && d.saat <= yer.simdi();
 // Rusçada gün adları küçük harfle yazılır; başlıkta büyük harfle başlasın.
 const basHarf = x => x[0].toLocaleUpperCase(ORI_DIL.yerel) + x.slice(1);
+const UZUN_GUN = { en: [1], ru: [0, 1] }; // o dilde kutuya sığmayan “bugün” ve “yarın” yerine günün kısaltması
 const gunAd = (g, uzun) => (g === 0 ? L('Bugün', 'Today') : g === 1 ? L('Yarın', 'Tomorrow') : day(g, { weekday: uzun ? 'long' : 'short' }));
 const sayi = n => L(`${n} ders`, `${n} ${n === 1 ? 'class' : 'classes'}`);
 const yerYazi = n => L(`${n} yer var`, `${n} ${n === 1 ? 'spot' : 'spots'} left`);
@@ -158,7 +159,7 @@ ORI.basla({
       const gunun = g => s.ders.filter(d => d.gun === g && (s.tur === 'hepsi' || d.tur === s.tur));
       return `<div class="es-pbas"><h2>${L('Bu haftanın dersleri', 'This week’s classes')}</h2><div class="es-filtre">${[['hepsi', L('Hepsi', 'All')], ...['reformer', 'mat', 'yoga', 'altmis'].map(t => [t, L(...DERS[t].ad)])].map(([id, n]) => btn('tur', id, n, '', `aria-pressed="${s.tur === id}"`)).join('')}</div></div>
       ${s.benim.length ? `<div class="es-benim">${s.benim.map(b => { const d = s.ders.find(x => x.id === b.ders); return `<p>${icon('onay')}<span><b>${virgullu([`${gunAd(d.gun, true)} ${vakit(d.saat)}`, L(...dr(d).ad)])}</b> ${L(`${b.yer} numaralı yer senin`, `spot ${b.yer} is yours`)}</span>${btn('iptal', b.ders, L('İptal et', 'Cancel'))}</p>`; }).join('')}</div>` : ''}
-      <div class="es-gunler">${[0, 1, 2, 3, 4, 5].map(g => btn('gun', g, `${g === 1 && ORI_DIL.kod === 'en' ? day(1, { weekday: 'short' }) : gunAd(g)}<b>${day(g, { day: 'numeric' })}</b>`, '', `aria-pressed="${s.gun === g}"`)).join('')}</div>
+      <div class="es-gunler">${[0, 1, 2, 3, 4, 5].map(g => btn('gun', g, `${UZUN_GUN[ORI_DIL.kod]?.includes(g) ? day(g, { weekday: 'short' }) : gunAd(g)}<b>${day(g, { day: 'numeric' })}</b>`, '', `aria-pressed="${s.gun === g}"`)).join('')}</div>
       <div class="es-hafta">${[0, 1, 2, 3, 4, 5].map(g => `<section class="${s.gun === g ? 'secili' : ''}"><h3>${basHarf(gunAd(g, true))}<small>${day(g)}</small></h3><ul>${gunun(g).map(kart).join('') || `<li class="es-yok">${L('Ders yok', 'No classes')}</li>`}</ul></section>`).join('')}</div>`;
     },
     paket: s => `<div class="es-paketler"><article class="ilk"><h3>${L('İlk ders', 'First class')}</h3><p class="es-fiyat">${L('Ücretsiz', 'Free')}</p><p>${L('Kart istemiyoruz', 'No card needed')}</p>${go('es-hangi', L('Ders seç', 'Pick a class'), 'es-dugme')}</article>${PAKET.map(([id, tr, en, n, p]) => `<article><h3>${L(tr, en)}</h3><p class="es-fiyat">${money(p)}</p><p>${n > 1 ? L(`Ders başı ${money(p / n)}`, `${money(p / n)} per class`) : L('Arada bir gelen için', 'If you only drop in')}</p>${btn('paketAl', id, L('Satın al', 'Buy'), 'es-dugme')}</article>`).join('')}</div>`

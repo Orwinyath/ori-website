@@ -124,13 +124,13 @@ ORI.basla({
       }
     },
     gelen: () => [
-      { no: 'k1', ad: 'Hülya Ç.', firma: ['Çarşı Aktar', 'Çarşı Herbalist'], il: 'Edremit', satir: [{ k: 'k', id: 'defne', n: 1 }, { k: 'k', id: 'zeytin', n: 1 }], saat: '10.20', m: [], form: [[['Telefon', 'Phone'], '0532 000 00 00'], [['Nerede kullanacak', 'For where'], ['Çarşı Aktar, Edremit', 'Çarşı Herbalist, Edremit']], [['Ne lazım', 'What they need'], ['1 koli defne, 1 koli zeytinyağlı', '1 case of laurel, 1 case of olive oil']]] },
+      { no: 'k1', ad: 'Hülya Ç.', firma: ['Çarşı Aktar', 'Çarşı Herbalist'], il: 'Edremit', satir: [{ k: 'k', id: 'defne', n: 1 }, { k: 'k', id: 'zeytin', n: 1 }], saat: '10.20', m: [], form: [[['Telefon', 'Phone'], '0532 000 00 00'], [['Nerede kullanacak', 'For where'], ['Çarşı Aktar, Edremit', 'Çarşı Herbalist, Edremit']], [['Ne lazım', 'What they need'], ['1 koli defne, 1 koli zeytinyağlı', '1 case laurel, 1 case olive']]] },
       { no: 'k2', ad: 'Nihat D.', saat: '09.52', m: [{ t: ['Sabunun üstü beyazlamış, küf mü bu?', 'The soap has gone white on top. Is it mould?'], saat: '09.48' }, { b: 1, t: ['Küf değil, kuru havada olur. İlk yıkamada gider, rahat kullanın.', 'It isn’t mould, it happens in dry air. It washes off the first time, so go ahead and use it.'], saat: '09.52' }], okundu: true },
       { no: 'k3', ad: 'Ferda S.', saat: '09.16', m: [{ t: ['Cumartesi çocuklarla gelsek kazanı görebilir miyiz?', 'If we come on Saturday with the kids, can we see the cauldron?'], saat: '09.16' }] }
     ]
   },
   geriara: {
-    alan: [['ad', ['Adınız', 'Your name'], 'Hülya Ç.'], ['tel', ['Telefonunuz', 'Your phone'], '0532 000 00 00', 'tel', ['Telefon', 'Phone']], ['yer', ['Eviniz için mi, dükkânınız için mi?', 'For your home or your shop?'], ['Çarşı Aktar, Edremit', 'Çarşı Herbalist, Edremit'], 'text', ['Nerede kullanacak', 'For where']], ['ne', ['Ne lazım?', 'What do you need?'], ['1 koli defne, 1 koli zeytinyağlı', '1 case of laurel, 1 case of olive oil'], 'text', ['Ne lazım', 'What they need']]],
+    alan: [['ad', ['Adınız', 'Your name'], 'Hülya Ç.'], ['tel', ['Telefonunuz', 'Your phone'], '0532 000 00 00', 'tel', ['Telefon', 'Phone']], ['yer', ['Eviniz için mi, dükkânınız için mi?', 'For your home or your shop?'], ['Çarşı Aktar, Edremit', 'Çarşı Herbalist, Edremit'], 'text', ['Nerede kullanacak', 'For where']], ['ne', ['Ne lazım?', 'What do you need?'], ['Defne sabunu, 2 koli', 'Laurel soap, 2 cases'], 'text', ['Ne lazım', 'What they need']]],
     dugme: ['Beni arayın', 'Call me'], acik: ['Bugün arıyoruz. Arka planda kazan sesi duyarsanız şaşırmayın.', 'We’ll call today. Don’t mind the noise, that’s the cauldron.'], kapali: ['İlk iş günü 08.30’dan sonra arıyoruz.', 'We’ll call after 08:30 on the next working day.']
   },
   sorular: [

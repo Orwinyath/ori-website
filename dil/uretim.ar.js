@@ -87,7 +87,7 @@ ORI_DIL.ekle('ar', 'uretim', {
   'For where': 'لأين',
   'Çarşı Herbalist, Edremit': '\u2066Çarşı Aktar\u2069، إدرميت',
   'What they need': 'المطلوب',
-  '1 case of laurel, 1 case of olive oil': 'صندوق غار وصندوق زيت زيتون',
+  '1 case laurel, 1 case olive': 'صندوق غار وصندوق زيت زيتون',
   'The soap has gone white on top. Is it mould?': 'ابيضّ سطح الصابون، هل هذا عفن؟',
   'It isn’t mould, it happens in dry air. It washes off the first time, so go ahead and use it.': 'ليس عفنًا، هذا يحدث في الهواء الجاف. يزول من أول غسلة، استعمله وأنت مطمئن.',
   'If we come on Saturday with the kids, can we see the cauldron?': 'إذا جئنا يوم السبت مع الأولاد، هل نستطيع رؤية القِدر؟',
@@ -426,5 +426,6 @@ ORI_DIL.ekle('ar', 'uretim', {
   'Datça': 'داتشا',
   'Akyaka': 'أكياكا',
   'Olive Branch': 'غصن الزيتون',
-  'Cunda @CUNDA': 'جوندا'
+  'Cunda @CUNDA': 'جوندا',
+  'Laurel soap, 2 cases': 'صابون غار، صندوقان'
 });

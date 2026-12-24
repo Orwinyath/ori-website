@@ -127,7 +127,7 @@ ORI_DIL.ekle('ar', 'turizm', {
   'Your name': 'اسمك',
   'Your phone': 'هاتفك',
   'When would you like to come?': 'متى تريد أن تأتي؟',
-  'The second week of June, three nights': 'الأسبوع الثاني من يونيو، ثلاث ليالٍ',
+  'Mid-June, three nights': 'الأسبوع الثاني من يونيو، ثلاث ليالٍ',
   'How many of you?': 'كم عددكم؟',
   'Two adults and a five-year-old': 'بالغان وطفل عمره 5 سنوات',
   'Call me': 'اتصلوا بي',

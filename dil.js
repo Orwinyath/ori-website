@@ -36,9 +36,17 @@ const ORI_DIL = (() => {
   const BICIM = { ru: ['one', 'few', 'many'], ar: ['one', 'two', 'few', 'many', 'other'] };
   const bos = () => ({ tam: new Map(), kalip: [], hazir: new Map(), cogul: null });
   const kitap = { ru: bos(), ar: bos() }, gelen = new Set(), eksik = new Set();
+  // Rusçada kısa edat ve bağlaçlar satır sonunda yalnız kalmaz, bölünmez boşlukla sonraki kelimeye bağlanır.
+  // İki kelimelik etiketlere dokunulmaz, dar kutuda ikiye bölünebilsinler.
+  const KISA = new Set('в во к ко с со о об у и а на по от до за из не ни но'.split(' '));
+  const bagla = metin => {
+    const kelimeler = metin.split(' ');
+    return kelimeler.length < 3 ? metin : kelimeler.reduce((bas, kelime) => bas + (KISA.has(bas.replace(/^[^]*[\s>«(]/, '').toLowerCase()) ? '\u00a0' : ' ') + kelime);
+  };
   function ekle(dil, ad, metinler, yazilar) {
     const k = kitap[dil];
-    Object.entries(metinler).forEach(([en, metin]) => {
+    Object.entries(metinler).forEach(([en, ceviri]) => {
+      const metin = dil === 'ru' ? bagla(ceviri) : ceviri;
       if (!en.includes('{}')) { k.tam.set(en, metin); return; }
       const sabit = en.split('{}');
       k.kalip.push({ metin, uzun: sabit.join('').length, re: new RegExp(`^${sabit.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('([^]*?)')}$`) });

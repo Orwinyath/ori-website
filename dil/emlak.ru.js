@@ -327,7 +327,7 @@ ORI_DIL.ekle('ru', 'emlak', {
   'There’s a lift': 'Есть лифт',
   '<b>{}</b> to': 'от <b>{1}</b>',
   'Got it. {} will call to set a day. The visit takes half an hour.': 'Номер получили. {1} позвонит и договорится о дне, осмотр занимает полчаса.',
-  'Come and see it': 'Приезжайте',
+  'Come and see': 'Приезжайте',
   'Without seeing it, that’s as close as we can get. The visit is free. Sample site, your number isn’t saved.': 'Не видя квартиры, точнее не скажем. Приезд бесплатный. Это пример сайта, номер не сохраняется.',
   'Our last sales in {}': 'Наши продажи: {1}',
   'Month': 'Месяц',
