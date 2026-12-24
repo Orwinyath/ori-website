@@ -18,13 +18,10 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `restoran/limonata.webp` | [Fotoğraf 4134388](https://www.pexels.com/photo/4134388/) | ibrahim-hakki-ucman |
 | `restoran/ikili.webp` | [Fotoğraf 1199960](https://www.pexels.com/photo/1199960/) | sayfasında |
 | `guzellik/kizil.webp` | [Fotoğraf 28994563](https://www.pexels.com/photo/28994563/) | thefullonmonet |
-| `guzellik/dalga.webp` | [Fotoğraf 32055831](https://www.pexels.com/photo/32055831/) | mozzapics |
 | `guzellik/platin.webp` | [Fotoğraf 11066905](https://www.pexels.com/photo/11066905/) | sayfasında |
 | `guzellik/bakir.webp` | [Fotoğraf 13871679](https://www.pexels.com/photo/13871679/) | sayfasında |
 | `guzellik/duz.webp` | [Fotoğraf 1645901](https://www.pexels.com/photo/1645901/) | sayfasında |
 | `guzellik/bukle.webp` | [Fotoğraf 20046793](https://www.pexels.com/photo/20046793/) | sayfasında |
-| `guzellik/salon.webp` | [Fotoğraf 7195805](https://www.pexels.com/photo/7195805/) | Artbovich |
-| `guzellik/kesim.webp` | [Fotoğraf 3356170](https://www.pexels.com/photo/3356170/) | sayfasında |
 | `guzellik/fon.webp` | [Fotoğraf 10028673](https://www.pexels.com/photo/10028673/) | sayfasında |
 | `guzellik/tarak.webp` | [Fotoğraf 23349912](https://www.pexels.com/photo/23349912/) | sayfasında |
 | `perakende/sofra.webp` | [Fotoğraf 7674567](https://www.pexels.com/photo/7674567/) | Pavel Danilyuk |
@@ -82,11 +79,20 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `turizm/koyust.webp` | [Fotoğraf 39608252](https://www.pexels.com/photo/39608252/) | sayfasında |
 | `turizm/tas.webp` | [Fotoğraf 11106518](https://www.pexels.com/photo/11106518/) | hasret-kk |
 | `turizm/begonvil.webp` | [Fotoğraf 37874268](https://www.pexels.com/photo/37874268/) | emreayata |
-| `guzellik/ilgin.webp` | [Fotoğraf 13871679](https://www.pexels.com/photo/13871679/) | sayfasında |
+| `guzellik/ilgin.webp` | [Fotoğraf 8468132](https://www.pexels.com/photo/8468132/) | sayfasında |
+| `guzellik/defne-ayna.webp` | [Fotoğraf 33867529](https://www.pexels.com/photo/33867529/) | sayfasında |
+| `guzellik/defne.webp` | [Fotoğraf 33867521](https://www.pexels.com/photo/33867521/) | sayfasında |
+| `guzellik/defne-salon.webp` | [Fotoğraf 33867516](https://www.pexels.com/photo/33867516/) | sayfasında |
+| `guzellik/bahar.webp` | [Fotoğraf 3992856](https://www.pexels.com/photo/3992856/) | sayfasında |
+| `guzellik/gorusme.webp` | [Fotoğraf 3992863](https://www.pexels.com/photo/3992863/) | sayfasında |
+| `guzellik/folyo.webp` | [Fotoğraf 8468127](https://www.pexels.com/photo/8468127/) | sayfasında |
+| `guzellik/boya.webp` | [Fotoğraf 8468125](https://www.pexels.com/photo/8468125/) | sayfasında |
+| `guzellik/makas.webp` | [Fotoğraf 3992870](https://www.pexels.com/photo/3992870/) | sayfasında |
+| `guzellik/moda.webp` | [Fotoğraf 3992853](https://www.pexels.com/photo/3992853/) | sayfasında |
+| `guzellik/is-kesim.webp` | [Fotoğraf 3992875](https://www.pexels.com/photo/3992875/) | sayfasında |
 | `restoran/ates.mp4`, `restoran/ates-ilk.webp` | [Video 35636124](https://www.pexels.com/video/35636124/) | sayfasında |
 | `restoran/izgara.mp4`, `restoran/izgara-ilk.webp` | [Video 34556296](https://www.pexels.com/video/34556296/) | sayfasında |
 | `restoran/sos.mp4`, `restoran/sos-ilk.webp` | [Video 8477404](https://www.pexels.com/video/8477404/) | sayfasında |
-| `guzellik/savurma.mp4`, `guzellik/savurma-ilk.webp` | [Video 7281027](https://www.pexels.com/video/7281027/) | sayfasında |
 | `guzellik/kesim.mp4`, `guzellik/kesim-ilk.webp` | [Video 6502872](https://www.pexels.com/video/6502872/) | sayfasında |
 | `guzellik/isik.mp4`, `guzellik/isik-ilk.webp` | [Video 8956148](https://www.pexels.com/video/8956148/) | sayfasında |
 | `perakende/cark.mp4`, `perakende/cark-ilk.webp` | [Video 28000739](https://www.pexels.com/video/28000739/) | sayfasında |

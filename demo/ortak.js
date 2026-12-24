@@ -259,10 +259,12 @@ const ORI = (() => {
     }).join(''),
     panel: () => cfg.panel.view[s.tab](s),
     acik: () => { const d = acikMi(); return `<i class="${d.acik ? 'acik' : ''}"></i><span><b>${d.kisa},</b> ${d.ne}</span>`; },
-    // Geniş ekranda ve telefonda köşede duran WhatsApp düğmesi; telefon çerçevesinde alt çubuk
+    // Geniş ekranda ve telefonda köşede duran WhatsApp düğmesi; telefon çerçevesinde alt çubuk.
+    // Çubuğun son düğmesi cfg.mesaj.asil: [bölüm, yazı] ya da [iş, yazı, true]
     sabit: s => {
+      const { asil } = cfg.mesaj, [hedef, yazi, islem] = asil || [], ad = asil && `${icon('takvim')}<span>${L(...yazi)}</span>`;
       const yeni = s.cevapVar ? `<b class="y-rozet">${s.cevapVar}</b>` : '';
-      return `${btn('yaz', '', `${icon('wa')}${yeni}`, 'y-yuzen', `aria-label="${L('WhatsApp’tan yazın', 'Message us on WhatsApp')}"`)}<nav class="y-cubuk" aria-label="${L('Hızlı erişim', 'Quick actions')}">${yer.ara('', L('Ara', 'Call'))}${btn('yaz', '', `${icon('wa')}<span>WhatsApp</span>${yeni}`)}${yer.yol()}${cfg.mesaj.asil ? go(cfg.mesaj.asil[0], `${icon('takvim')}<span>${L(...cfg.mesaj.asil[1])}</span>`) : ''}</nav>`;
+      return `${btn('yaz', '', `${icon('wa')}${yeni}`, 'y-yuzen', `aria-label="${L('WhatsApp’tan yazın', 'Message us on WhatsApp')}"`)}<nav class="y-cubuk" aria-label="${L('Hızlı erişim', 'Quick actions')}">${yer.ara('', L('Ara', 'Call'))}${btn('yaz', '', `${icon('wa')}<span>WhatsApp</span>${yeni}`)}${yer.yol()}${asil ? (islem ? btn(hedef, '', ad) : go(hedef, ad)) : ''}</nav>`;
     },
     // Sık sorulanlar: cfg.sorular = [[[soru tr, en], [cevap tr, en]], ...]
     sorular: s => `<ul class="y-sorular">${cfg.sorular.map(([soru, cevap], i) => `<li class="${s.soru === i ? 'acik' : ''}">${btn('soruAc', i, `${L(...soru)}<i></i>`, '', `aria-expanded="${s.soru === i}"`)}<div><p>${L(...cevap)}</p></div></li>`).join('')}</ul>`,
