@@ -109,6 +109,7 @@ const ORI = (() => {
     yol: (cls = '', label) => `<a class="${cls}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(cfg.yer.harita)}" target="_blank" rel="noopener">${icon('yol')}<span>${label || L('Yol tarifi', 'Directions')}</span></a>`,
     acik: (cls = '') => part('acik', 'span', `y-acik ${cls}`),
     simdi: () => istanbul().saat, // '09.05' gibi, saat listeleriyle doğrudan karşılaştırılır
+    durum: acikMi, // { acik, kisa, ne }: işletme şu an açık mı
     // Üst şerit: adres, açık mı bilgisi ve isteğe bağlı bir bağlantı
     serit: (sag = '') => `<div class="y-serit"><div class="kap"><a class="y-adres" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cfg.yer.harita)}" target="_blank" rel="noopener">${icon('konum')}<span>${L(...cfg.yer.adres)}</span></a>${yer.acik()}${sag}</div></div>`,
     // Aynı saatte açılıp kapanan ardışık günler tek satırda yazılır, bugünün satırı işaretlenir
@@ -262,9 +263,9 @@ const ORI = (() => {
     panel: () => cfg.panel.view[s.tab](s),
     acik: () => { const d = acikMi(); return `<i class="${d.acik ? 'acik' : ''}"></i><span><b>${d.kisa},</b> ${d.ne}</span>`; },
     // Geniş ekranda ve telefonda köşede duran WhatsApp düğmesi; telefon çerçevesinde alt çubuk.
-    // Çubuğun son düğmesi cfg.mesaj.asil: [bölüm, yazı] ya da [iş, yazı, true]
+    // Çubuğun son düğmesi cfg.mesaj.asil: [bölüm, yazı] ya da [iş, yazı, true]; dördüncüsü takvim yerine kullanılacak simge
     sabit: s => {
-      const { asil } = cfg.mesaj, [hedef, yazi, islem] = asil || [], ad = asil && `${icon('takvim')}<span>${L(...yazi)}</span>`;
+      const { asil } = cfg.mesaj, [hedef, yazi, islem, simge = 'takvim'] = asil || [], ad = asil && `${icon(simge)}<span>${L(...yazi)}</span>`;
       const yeni = s.cevapVar ? `<b class="y-rozet">${s.cevapVar}</b>` : '';
       return `${btn('yaz', '', `${icon('wa')}${yeni}`, 'y-yuzen', `aria-label="${hitap('WhatsApp’tan yazın', 'WhatsApp’tan yaz', 'Message us on WhatsApp')}"`)}<nav class="y-cubuk" aria-label="${L('Hızlı erişim', 'Quick actions')}">${yer.ara('', L('Ara', 'Call'))}${btn('yaz', '', `${icon('wa')}<span>WhatsApp</span>${yeni}`)}${yer.yol()}${asil ? (islem ? btn(hedef, '', ad) : go(hedef, ad)) : ''}</nav>`;
     },

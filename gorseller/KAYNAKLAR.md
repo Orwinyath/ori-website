@@ -23,7 +23,15 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `restoran/vanilya.webp` | [Fotoğraf 28525197](https://www.pexels.com/photo/28525197/) | sayfasında |
 | `restoran/cikolata.webp` | [Fotoğraf 14373648](https://www.pexels.com/photo/14373648/) | sayfasında |
 | `restoran/limonata.webp` | [Fotoğraf 4134388](https://www.pexels.com/photo/4134388/) | ibrahim-hakki-ucman |
-| `restoran/ikili.webp` | [Fotoğraf 1199960](https://www.pexels.com/photo/1199960/) | sayfasında |
+| `restoran/cihan.webp` | [Fotoğraf 19420186](https://www.pexels.com/photo/19420186/) | sayfasında |
+| `restoran/cihan-pas.webp` | [Fotoğraf 19420199](https://www.pexels.com/photo/19420199/) | sayfasında |
+| `restoran/ozan.webp` | [Fotoğraf 4393655](https://www.pexels.com/photo/4393655/) | sayfasında |
+| `restoran/ozan-kutu.webp` | [Fotoğraf 4393660](https://www.pexels.com/photo/4393660/) | sayfasında |
+| `restoran/deniz.webp` | [Fotoğraf 4393658](https://www.pexels.com/photo/4393658/) | sayfasında |
+| `restoran/deniz-kapi.webp` | [Fotoğraf 4393430](https://www.pexels.com/photo/4393430/) | sayfasında |
+| `restoran/deniz-yol.webp` | [Fotoğraf 4392885](https://www.pexels.com/photo/4392885/) | sayfasında |
+| `restoran/ece.webp` | [Fotoğraf 19420183](https://www.pexels.com/photo/19420183/) | sayfasında |
+| `restoran/ver.webp` | [Fotoğraf 5920741](https://www.pexels.com/photo/5920741/) | sayfasında |
 | `guzellik/kizil.webp` | [Fotoğraf 28994563](https://www.pexels.com/photo/28994563/) | thefullonmonet |
 | `guzellik/platin.webp` | [Fotoğraf 11066905](https://www.pexels.com/photo/11066905/) | sayfasında |
 | `guzellik/bakir.webp` | [Fotoğraf 13871679](https://www.pexels.com/photo/13871679/) | sayfasında |
@@ -88,9 +96,7 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `guzellik/makas.webp` | [Fotoğraf 3992870](https://www.pexels.com/photo/3992870/) | sayfasında |
 | `guzellik/moda.webp` | [Fotoğraf 3992853](https://www.pexels.com/photo/3992853/) | sayfasında |
 | `guzellik/is-kesim.webp` | [Fotoğraf 3992875](https://www.pexels.com/photo/3992875/) | sayfasında |
-| `restoran/ates.mp4`, `restoran/ates-ilk.webp` | [Video 35636124](https://www.pexels.com/video/35636124/) | sayfasında |
 | `restoran/izgara.mp4`, `restoran/izgara-ilk.webp` | [Video 34556296](https://www.pexels.com/video/34556296/) | sayfasında |
-| `restoran/sos.mp4`, `restoran/sos-ilk.webp` | [Video 8477404](https://www.pexels.com/video/8477404/) | sayfasında |
 | `guzellik/kesim.mp4`, `guzellik/kesim-ilk.webp` | [Video 6502872](https://www.pexels.com/video/6502872/) | sayfasında |
 | `guzellik/isik.mp4`, `guzellik/isik-ilk.webp` | [Video 8956148](https://www.pexels.com/video/8956148/) | sayfasında |
 | `perakende/cark.mp4`, `perakende/cark-ilk.webp` | [Video 28000739](https://www.pexels.com/video/28000739/) | sayfasında |
