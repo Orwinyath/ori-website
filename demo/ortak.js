@@ -69,7 +69,121 @@ const ORI = (() => {
     sesli: 'M5 9.5v5h3.5L13 18V6L8.5 9.5zM16 9.2a4 4 0 0 1 0 5.6M18.5 6.8a7.5 7.5 0 0 1 0 10.4', onay: 'M5 12.5l4.5 4.5L19 7.5', saat: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18', konum: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5',
     oynat: 'M8 5.5v13l10.5-6.5z', dur: 'M8.5 6v12M15.5 6v12', kisi: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6',
     kalp: 'M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20z', tel: 'M6 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3c0 1-.8 2-2 2C10.8 20 4 13.2 4 5.5c0-1.2 1-2 2-2z',
+    wa: 'M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5zM9.3 8.2c-.7.3-1 .9-.9 1.6.4 2.7 3.1 5.4 5.8 5.8.7.1 1.3-.2 1.6-.9l-1.9-1.5-1 .7a6 6 0 0 1-2.8-2.8l.7-1z',
+    yol: 'M12 3l9 9-9 9-9-9zM9.2 14.6v-3h5M12.2 9.4l2.2 2.2-2.2 2.2', takvim: 'M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8', gonder: 'M20.5 3.5L3.5 10.2l6.8 3.5 3.5 6.8zM10.3 13.7l4.2-4.2',
     ara: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5', yildiz: 'M12 4l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 16.3 7 19.2l1.2-5.6L4 9.8l5.6-.6z', ses: 'M5 9.5v5h3.5L13 18V6L8.5 9.5zM16 9l5 6M21 9l-5 6'
+  };
+
+  // ---------- İşletmeye ulaşma ----------
+  // Telefon, adres ve saatler cfg.yer içinde bir kez yazılır; üst şerit, iletişim bölümü, alt bilgi ve panel oradan okur.
+  // cfg.yer = { tel, adres: [tr, en], harita, saat: { 1: ['08.30', '18.30'], ... } }   0 pazar; yazılmayan gün kapalı, 'hep' ise gece gündüz açık
+  const GUNLER = [['pazar', 'Sunday'], ['pazartesi', 'Monday'], ['salı', 'Tuesday'], ['çarşamba', 'Wednesday'], ['perşembe', 'Thursday'], ['cuma', 'Friday'], ['cumartesi', 'Saturday']];
+  const dakika = t => { const [h, m] = t.split('.'); return h * 60 + +m; };
+  // İşletme Türkiye'de: ziyaretçinin saati ne olursa olsun İstanbul saatine bakılır
+  function istanbul() {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { gun: GUNLER.findIndex(g => g[1] === p.weekday), dk: p.hour * 60 + +p.minute, saat: `${p.hour}.${p.minute}` };
+  }
+  // Saatin okunuşuna göre ek: 18.30’a, 20.00’ye, 08.30’da, 15.00’te
+  const EKLER = { 1: 'e de', 2: 'ye de', 3: 'e te', 4: 'e te', 5: 'e te', 6: 'ya da', 7: 'ye de', 8: 'e de', 9: 'a da', 10: 'a da', 20: 'ye de', 30: 'a da', 40: 'a ta', 50: 'ye de' };
+  const saatEk = (t, n) => { const [h, m] = t.split('.').map(Number), x = m || h; return `${t}’${(EKLER[x % 10 || x] || 'a da').split(' ')[n]}`; };
+  function acikMi() {
+    const z = istanbul(), { saat } = cfg.yer;
+    if (saat === 'hep') return { acik: true, kisa: L('Şu an açığız', 'We’re open'), ne: L('gece gündüz buradayız', 'day and night') };
+    const aralik = g => {
+      const a = saat[(z.gun + g + 7) % 7];
+      if (!a) return null;
+      const bas = g * 1440 + dakika(a[0]), son = g * 1440 + dakika(a[1]);
+      return { a, bas, son: son > bas ? son : son + 1440 };
+    };
+    const simdi = [-1, 0].map(aralik).find(x => x && x.bas <= z.dk && z.dk < x.son);
+    if (simdi) return { acik: true, kisa: L('Şu an açığız', 'We’re open'), ne: L(`${saatEk(simdi.a[1], 0)} kadar buradayız`, `until ${vakit(simdi.a[1])}`) };
+    const g = [0, 1, 2, 3, 4, 5, 6, 7].find(n => aralik(n)?.bas > z.dk), t = aralik(g).a[0], ad = GUNLER[(z.gun + g) % 7];
+    return { acik: false, kisa: L('Şu an kapalıyız', 'We’re closed'), ne: L(`${['bugün', 'yarın'][g] || ad[0]} ${saatEk(t, 1)} açıyoruz`, `open ${['today', 'tomorrow'][g] || ad[1]} at ${vakit(t)}`) };
+  }
+  const buyuk = t => t[0].toLocaleUpperCase('tr') + t.slice(1);
+  const yer = {
+    ara: (cls = '', label) => `<a class="${cls}" href="tel:+9${cfg.yer.tel.replace(/\D/g, '')}">${icon('tel')}<span>${label || cfg.yer.tel}</span></a>`,
+    yaz: (cls = '', label, konu = '') => btn('yaz', konu, `${icon('wa')}<span>${label || L('WhatsApp’tan yazın', 'Message us on WhatsApp')}</span>`, cls),
+    yol: (cls = '', label) => `<a class="${cls}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(cfg.yer.harita)}" target="_blank" rel="noopener">${icon('yol')}<span>${label || L('Yol tarifi', 'Directions')}</span></a>`,
+    acik: (cls = '') => part('acik', 'span', `y-acik ${cls}`),
+    // Üst şerit: adres, açık mı bilgisi ve isteğe bağlı bir bağlantı
+    serit: (sag = '') => `<div class="y-serit"><div class="kap"><a class="y-adres" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cfg.yer.harita)}" target="_blank" rel="noopener">${icon('konum')}<span>${L(...cfg.yer.adres)}</span></a>${yer.acik()}${sag}</div></div>`,
+    // Aynı saatte açılıp kapanan ardışık günler tek satırda yazılır, bugünün satırı işaretlenir
+    saatler() {
+      const { saat } = cfg.yer, bugun = istanbul().gun;
+      const satir = [1, 2, 3, 4, 5, 6, 0].reduce((l, g) => {
+        const t = saat === 'hep' ? '00.00–24.00' : saat[g]?.join('–') || '', son = l.at(-1);
+        if (son?.t === t) son.g.push(g); else l.push({ t, g: [g] });
+        return l;
+      }, []);
+      const ad = g => L(buyuk(GUNLER[g][0]), GUNLER[g][1]);
+      return `<dl class="y-saatler">${satir.map(({ t, g }) => `<div ${g.includes(bugun) ? 'aria-current="date"' : ''}><dt>${g.length === 7 ? L('Her gün', 'Every day') : `${ad(g[0])}${g.length > 1 ? `${g.length > 2 ? ' – ' : L(' ve ', ' and ')}${ad(g.at(-1))}` : ''}`}</dt><dd>${t ? vakit(t) : L('Kapalı', 'Closed')}</dd></div>`).join('')}</dl>`;
+    },
+    // Alt bilgi: yazi işletmenin kendi cümlesi, sutunlar [başlık, [bağlantılar]] listesi
+    alt: (yazi, sutunlar, son = '') => `<footer class="y-alt"><div class="kap y-sutunlar"><div><p class="y-ad">${cfg.brand}</p><p>${yazi}</p></div>${sutunlar.map(([baslik, liste]) => `<div><h3>${baslik}</h3><ul>${liste.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div><p class="y-son kap">© ${new Date().getFullYear()} ${cfg.brand}${son ? `. ${son}` : ''}</p></footer>`,
+    geriara: () => part('geriara', 'div', 'y-geriara')
+  };
+
+  // ---------- Mesajlar ----------
+  // Sitedeki WhatsApp penceresi, "biz sizi arayalım" formu ve paneldeki Mesajlar sekmesi aynı listeyi kullanır: s.yazisma
+  // Yazışma: { no, ad, m: [{ b: işletme mi, t, saat, oto }], form: [[başlık, değer]...], okundu, arandi, ben: siteden yazan }
+  const balon = (m, benimki) => `<li class="${!!m.b === benimki ? 'giden' : 'gelen'}"><p>${isim(m.t)}</p><small>${m.oto ? L('Otomatik cevap · ', 'Automatic reply · ') : ''}${vakit(m.saat)}</small></li>`;
+  const yaziKutusu = (act, label, hazir = '') => `<form class="y-kutu" data-submit="${act}"><input name="t" maxlength="300" autocomplete="off" value="${esc(hazir)}" placeholder="${label}" aria-label="${label}"><button aria-label="${L('Gönder', 'Send')}">${icon('gonder')}</button></form>`;
+  const sohbet = s => {
+    const y = s.yazisma.find(x => x.ben && x.m.length), d = acikMi(), m = cfg.mesaj;
+    return { type: 'y-sohbet', label: 'WhatsApp', html: `<header><i>${cfg.brand[0]}</i><p><b>${cfg.brand}</b><small>${d.acik ? L('Genelde birkaç dakikada yazıyoruz', 'We usually reply within minutes') : `${d.kisa}, ${d.ne}`}</small></p></header>
+      <ul class="y-balonlar" role="log" data-dip="${y ? y.m.length : 0}"><li class="gelen"><p>${L(...m.merhaba)}</p></li>${y ? y.m.map(x => balon(x, false)).join('') : ''}</ul>
+      ${y ? `<p class="y-bak">${L('Mesajınız panele düştü.', 'Your message is in the control panel.')} <a href="#panel" data-view="panel">${L('Panelde gör', 'Open the panel')}</a></p>` : `<div class="y-hizli">${m.sorular.map((q, i) => btn('yazHazir', i, L(...q))).join('')}</div>`}
+      ${yaziKutusu('yazGonder', L('Mesaj yazın', 'Type a message'), s.layer.konu)}<p class="y-not">${L('Örnek sitedir, yazdıklarınız kimseye gitmez.', 'Sample site, nothing you type is sent to anyone.')}</p>` };
+  };
+  const mesajlar = s => {
+    const a = s.yazisma.find(y => y.no === s.konu) || s.yazisma[0], m = cfg.mesaj;
+    const son = y => (y.m.length ? isim(y.m.at(-1).t) : L('Aranmak istiyor', 'Wants a call back'));
+    return `<div class="p-bas"><div><h1>${L('Mesajlar', 'Messages')}</h1><p>${L('WhatsApp’tan yazanlar ve numarasını bırakanlar', 'WhatsApp messages and callback requests')}</p></div></div>
+      <div class="y-mesajlar"><ul class="y-kisiler">${s.yazisma.map(y => `<li>${btn('konus', y.no, `<i>${isim(y.ad)[0]}</i><span><b>${isim(y.ad)}</b><small>${son(y)}</small></span><em>${vakit(y.saat)}${y.okundu ? '' : '<u></u>'}</em>`, '', y === a ? 'aria-current="true"' : '')}</li>`).join('')}</ul>
+      <section class="kutu y-konusma"><header><b>${isim(a.ad)}</b>${tag(a.form ? L('Siteden numara bıraktı', 'Left a number on the site') : 'WhatsApp', a.form ? 'dikkat' : 'iyi')}</header>
+        ${a.form ? `<dl class="y-bilgi">${a.form.map(([k, v]) => `<div><dt>${isim(k)}</dt><dd>${isim(v)}</dd></div>`).join('')}</dl><div class="y-isler">${a.arandi ? tag(L(`Arandı, ${a.arandi}`, `Called at ${vakit(a.arandi)}`), 'iyi') : btn('arandi', a.no, L('Arandı olarak işaretle', 'Mark as called'), 'p-dugme ana')}${m.is ? (a.isacildi ? tag(L(...m.is.oldu), 'iyi') : btn('mesajIs', a.no, L(...m.is.ad), 'p-dugme')) : ''}</div>` : ''}
+        ${a.m.length ? `<ul class="y-balonlar" data-dip="${a.no}-${a.m.length}">${a.m.map(x => balon(x, true)).join('')}</ul>` : ''}
+        ${a.form ? '' : `<div class="y-hizli">${m.cevaplar.map((c, i) => btn('cevapHazir', i, L(...c))).join('')}</div>${yaziKutusu('cevap', L('Cevap yazın', 'Type a reply'))}`}</section></div>`;
+  };
+  const enUste = (s, y) => { s.yazisma = [y, ...s.yazisma.filter(x => x !== y)]; s.konu = y.no; };
+  function mesajYaz(s, t) {
+    const { saat } = istanbul();
+    const y = s.yazisma.find(x => x.ben && !x.form) || { no: 'site', ben: true, ad: ['Yeni müşteri', 'New customer'], m: [] };
+    y.m = [...y.m, { t, saat }]; y.saat = saat; y.okundu = false;
+    enUste(s, y);
+    // İlk mesaja kendiliğinden kısa bir cevap gider, gerisini işletme panelden yazar
+    if (y.m.length === 1) setTimeout(() => {
+      const simdi = s.yazisma.find(x => x.no === 'site');
+      if (simdi?.m.length === 1) { simdi.m = [...simdi.m, { b: 1, oto: 1, saat, t: acikMi().acik ? ['Mesajınız geldi, birazdan yazıyoruz.', 'Got your message, we’ll write back shortly.'] : ['Şu an kapalıyız, açınca ilk iş size yazıyoruz.', 'We’re closed right now. We’ll write back as soon as we open.'] }]; refresh(); }
+    }, 1400);
+    return { panel: 'mesaj' };
+  }
+  function cevapla(s, t) {
+    const y = s.yazisma.find(x => x.no === s.konu) || s.yazisma[0], { saat } = istanbul();
+    y.m = [...y.m, { b: 1, t, saat }]; y.saat = saat; y.okundu = true;
+    if (y.ben) s.cevapVar = (s.cevapVar || 0) + 1;
+    return { toast: L('Cevap gitti', 'Reply sent') };
+  }
+  const ortakIs = {
+    yaz(s, konu) { s.cevapVar = 0; s.layer = { name: 'yaz', konu }; }, // konu yazı kutusuna hazır gelir
+    yazHazir: (s, i) => mesajYaz(s, cfg.mesaj.sorular[i]),
+    yazGonder(s, v, form) { const t = v.t.trim(); if (t) { s.layer.konu = ''; form.reset(); return mesajYaz(s, t); } },
+    konus(s, no) { s.konu = no; s.yazisma.find(y => y.no === no).okundu = true; },
+    cevapHazir: (s, i) => cevapla(s, cfg.mesaj.cevaplar[i]),
+    cevap(s, v, form) { const t = v.t.trim(); if (t) { form.reset(); return cevapla(s, t); } },
+    arandi(s, no) { const y = s.yazisma.find(x => x.no === no); y.arandi = istanbul().saat; y.okundu = true; },
+    mesajIs(s, no) { const y = s.yazisma.find(x => x.no === no); y.isacildi = true; y.okundu = true; return cfg.mesaj.is.yap(s, y); },
+    geriara(s, v) {
+      const { saat } = istanbul(), deger = ([id, , ornek]) => v[id].trim().replace(/:$/, '') || ornek;
+      const [ad, ...diger] = cfg.geriara.alan;
+      enUste(s, { no: `form-${s.yazisma.length}`, ben: true, ad: deger(ad), m: [], form: diger.map(a => [a[4] || a[1], deger(a)]), saat, okundu: false });
+      s.arasin = true;
+      setTimeout(() => $('.y-geriara')?.scrollIntoView({ block: 'center' }), 50); // form kısalınca sayfa kaymasın
+      return { toast: L('Numaranızı aldık', 'We’ve got your number'), panel: 'mesaj' };
+    },
+    geriaraYeni(s) { s.arasin = false; }
   };
 
   // Yönetim paneli parçaları
@@ -103,7 +217,7 @@ const ORI = (() => {
       </div>
     </header>
     <div class="marka gorunum" id="g-site">${cfg.site(s)}
-      <p class="kurgu">${L(`${cfg.brand}, ori’nin hazırladığı örnek bir markadır. İsimler, fiyatlar, yorumlar ve rakamlar kurgusaldır; fotoğraflardaki kişiler modeldir.`, `${cfg.brand} is a sample brand made by ori. Names, prices, reviews and figures are fictional; the people in the photos are models.`)}</p></div>
+      <p class="kurgu">${L(`${cfg.brand}, ori’nin hazırladığı örnek bir markadır. İsimler, fiyatlar, yorumlar ve rakamlar kurgusaldır; fotoğraflardaki kişiler modeldir.`, `${cfg.brand} is a sample brand made by ori. Names, prices, reviews and figures are fictional; the people in the photos are models.`)}</p>${cfg.mesaj ? part('sabit', 'div', 'y-sabit') : ''}</div>
     <main class="panel gorunum" id="g-panel" hidden>${panelFrame()}</main>
     <main class="cihazlar gorunum" id="g-cihaz" hidden></main>
     <main class="film gorunum" id="g-film" hidden>${filmFrame()}</main>
@@ -135,7 +249,19 @@ const ORI = (() => {
       const n = count?.(s);
       return btn('panelTab', id, `<span>${L(...name)}</span>${n ? `<b>${n}</b>` : ''}`, '', s.tab === id ? 'aria-current="page"' : '');
     }).join(''),
-    panel: () => cfg.panel.view[s.tab](s)
+    panel: () => cfg.panel.view[s.tab](s),
+    acik: () => { const d = acikMi(); return `<i class="${d.acik ? 'acik' : ''}"></i><span><b>${d.kisa},</b> ${d.ne}</span>`; },
+    // Geniş ekranda ve telefonda köşede duran WhatsApp düğmesi; telefon çerçevesinde alt çubuk
+    sabit: s => {
+      const yeni = s.cevapVar ? `<b class="y-rozet">${s.cevapVar}</b>` : '';
+      return `${btn('yaz', '', `${icon('wa')}${yeni}`, 'y-yuzen', `aria-label="${L('WhatsApp’tan yazın', 'Message us on WhatsApp')}"`)}<nav class="y-cubuk" aria-label="${L('Hızlı erişim', 'Quick actions')}">${yer.ara('', L('Ara', 'Call'))}${btn('yaz', '', `${icon('wa')}<span>WhatsApp</span>${yeni}`)}${yer.yol()}${cfg.mesaj.asil ? go(cfg.mesaj.asil[0], `${icon('takvim')}<span>${L(...cfg.mesaj.asil[1])}</span>`) : ''}</nav>`;
+    },
+    // Geri arama formu; boş bırakılan alana örnek değer yazılır ki deneyen kişi numara vermek zorunda kalmasın
+    geriara: s => {
+      const f = cfg.geriara, d = acikMi();
+      if (s.arasin) return `<div class="y-form"><h3>${L('Numaranızı aldık', 'We’ve got your number')}</h3><p>${d.acik ? L(...f.acik) : L(...f.kapali)}</p>${btn('geriaraYeni', '', L('Başka bir numara bırak', 'Leave another number'), 'y-bag')}</div>`;
+      return `<form class="y-form" data-submit="geriara">${f.alan.map(([id, ad, ornek, tur]) => `<label class="${tur === 'uzun' ? 'uzun' : ''}">${L(...ad)}${tur === 'uzun' ? `<textarea name="${id}" rows="3" placeholder="${isim(ornek)}"></textarea>` : `<input name="${id}" type="${tur || 'text'}" placeholder="${isim(ornek)}" autocomplete="${{ ad: 'name', tel: 'tel' }[id] || 'off'}">`}</label>`).join('')}<button>${L(...f.dugme)}</button><small>${L('Örnek sitedir, numaranız kimseye gitmez.', 'Sample site, your number isn’t sent to anyone.')}</small></form>`;
+    }
   };
 
   // Yalnızca değişen düğümleri günceller: sürüklenen kaydırıcı, oynayan video ve odak yerinde kalır
@@ -157,7 +283,7 @@ const ORI = (() => {
   }
 
   function refresh() {
-    const layer = s.layer && (s.layer.name === 'menu' ? menuLayer() : cfg.layers[s.layer.name](s, s.layer));
+    const layer = s.layer && ({ menu: menuLayer, yaz: sohbet }[s.layer.name] || cfg.layers[s.layer.name])(s, s.layer);
     const dialog = $('#katman');
     if (layer) dialog.className = `marka katman ${layer.type}`;
     $$('[data-part]').forEach(node => {
@@ -186,6 +312,8 @@ const ORI = (() => {
     document.documentElement.classList.toggle('kilit', !!layer);
     const fresh = $('.ori-yeni');
     if (fresh) fresh.hidden = !s.fresh;
+    // Yeni mesaj gelince yazışma en alta kayar
+    $$('[data-dip]').forEach(n => { if (n.ori !== n.dataset.dip) { n.ori = n.dataset.dip; n.scrollTop = n.scrollHeight; } });
     tell();
   }
 
@@ -252,6 +380,7 @@ const ORI = (() => {
     requestAnimationFrame(() => {
       ticking = false;
       document.body.classList.toggle('kaydi', scrollY > 40);
+      document.body.classList.toggle('uzak', scrollY > innerHeight * .6);
       const height = innerHeight;
       $$('[data-kay]').forEach(n => {
         if (noMotion()) { n.style.translate = ''; return; }
@@ -293,7 +422,8 @@ const ORI = (() => {
     const next = JSON.parse(json);
     Object.keys(s).forEach(k => { if (!(k in next) && !['tab', 'layer', 'fresh'].includes(k)) delete s[k]; });
     Object.assign(s, next);
-    if (fresh) s.tab = cfg.panel.tabs[0][0];
+    if (fresh) s.tab = fresh;
+    if (s.layer?.name === 'yaz') s.cevapVar = 0;
     last = shared();
     refresh();
   }
@@ -466,8 +596,10 @@ const ORI = (() => {
     else if (name === 'menu') s.layer = { name: 'menu' };
     else if (name === 'panelTab') s.tab = arg;
     else {
-      const result = cfg.act[name](s, arg, node);
-      if (result?.toast) { if (result.panel) { s.fresh = true; s.tab = cfg.panel.tabs[0][0]; } refresh(); toast(result.toast, result.panel); }
+      const result = (cfg.act[name] || ortakIs[name])(s, arg, node);
+      // panel: true ilk sekmeyi, sekme adı o sekmeyi açar
+      if (result?.panel) s.fresh = s.tab = result.panel === true ? cfg.panel.tabs[0][0] : result.panel;
+      if (result?.toast) { refresh(); toast(result.toast, result.panel); }
     }
     refresh();
     if (name === 'panelTab' && innerWidth < 900) scrollTo({ top: 0, behavior: 'instant' });
@@ -513,15 +645,21 @@ const ORI = (() => {
 
   function basla(config) {
     cfg = config;
-    s = { ...cfg.init(), tab: cfg.panel.tabs[0][0], layer: null, fresh: false };
+    Object.assign(ICONS, cfg.simge);
+    if (cfg.mesaj) {
+      cfg.panel.tabs.splice(1, 0, ['mesaj', ['Mesajlar', 'Messages'], x => x.yazisma.filter(y => !y.okundu).length]);
+      cfg.panel.view.mesaj = mesajlar;
+    }
+    s = { ...cfg.init(), tab: cfg.panel.tabs[0][0], layer: null, fresh: false, yazisma: cfg.mesaj ? cfg.mesaj.gelen() : [] };
     last = shared();
     const anchor = readHash();
     bind();
     draw();
     setStill(false);
     if (inner) parent.postMessage({ ori: 'hazir' }, '*');
+    if (cfg.yer) setInterval(refresh, 30000); // açık mı bilgisi saat ilerledikçe değişir
     if (anchor) document.getElementById(anchor)?.scrollIntoView();
   }
-  return { basla, L, money, num, day, month, vakit, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, refresh: () => refresh() };
+  return { basla, L, money, num, day, month, vakit, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, yer, refresh: () => refresh() };
 })();
-const { L, money, num, day, month, vakit, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks } = ORI;
+const { L, money, num, day, month, vakit, esc, isim, img, loop, btn, go, menu, menuBtn, part, icon, words, kpi, tag, bars, ranks, yer } = ORI;

@@ -1,6 +1,6 @@
 # Görsel kaynakları
 
-Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştırıldı. [Pexels lisansı](https://www.pexels.com/license/) ticari kullanıma ve düzenlemeye izin verir, isim belirtmek zorunlu değildir. Görüntülerdeki kişi veya markaların bir ürünü onayladığı izlenimi verilemez; dosyalar değiştirilmeden satılamaz. Kontrol tarihi: 23 Aralık 2026.
+Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştırıldı. [Pexels lisansı](https://www.pexels.com/license/) ticari kullanıma ve düzenlemeye izin verir, isim belirtmek zorunlu değildir. Görüntülerdeki kişi veya markaların bir ürünü onayladığı izlenimi verilemez; dosyalar değiştirilmeden satılamaz. Kontrol tarihi: 24 Aralık 2026.
 
 | Dosya | Kaynak | Çeken |
 |---|---|---|
@@ -140,14 +140,19 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `kimya/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 30282132](https://www.pexels.com/video/30282132/), [Video 31751344](https://www.pexels.com/video/31751344/), [Video 10598760](https://www.pexels.com/video/10598760/), [Video 8490213](https://www.pexels.com/video/8490213/), [Video 16971219](https://www.pexels.com/video/16971219/), `kimya/varil.webp` | sayfalarında |
 | `uretim/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 25745549](https://www.pexels.com/video/25745549/), [Video 5420470](https://www.pexels.com/video/5420470/), [Video 7815793](https://www.pexels.com/video/7815793/), [Video 7250832](https://www.pexels.com/video/7250832/), [Video 7815843](https://www.pexels.com/video/7815843/), `uretim/set.webp` | sayfalarında |
 | `oto/usta.webp` | [Fotoğraf 6870324](https://www.pexels.com/photo/6870324/) | sayfasında |
-| `oto/yag.webp` | [Fotoğraf 13065693](https://www.pexels.com/photo/13065693/) | sayfasında |
+| `oto/kapak.webp` | [Fotoğraf 6870303](https://www.pexels.com/photo/6870303/) | sayfasında |
+| `oto/is-bakim.webp` | [Fotoğraf 6870297](https://www.pexels.com/photo/6870297/) | sayfasında |
+| `oto/is-fren.webp` | [Fotoğraf 6870299](https://www.pexels.com/photo/6870299/) | sayfasında |
+| `oto/is-ariza.webp` | [Fotoğraf 6870317](https://www.pexels.com/photo/6870317/) | sayfasında |
+| `oto/is-aku.webp` | [Fotoğraf 13065692](https://www.pexels.com/photo/13065692/) | sayfasında |
+| `oto/is-alt.webp` | [Fotoğraf 8986101](https://www.pexels.com/photo/8986101/) | sayfasında |
+| `oto/is-lastik.webp` | [Fotoğraf 6870330](https://www.pexels.com/photo/6870330/) | sayfasında |
+| `oto/is-klima.webp` | [Fotoğraf 6870305](https://www.pexels.com/photo/6870305/) | sayfasında |
+| `oto/is-egzoz.webp` | [Fotoğraf 8985613](https://www.pexels.com/photo/8985613/) | sayfasında |
+| `oto/is-motor.webp` | [Fotoğraf 8985457](https://www.pexels.com/photo/8985457/) | sayfasında |
+| `oto/isik.webp` | [Fotoğraf 6870312](https://www.pexels.com/photo/6870312/) | sayfasında |
+| `oto/murat.webp` | [Fotoğraf 8986129](https://www.pexels.com/photo/8986129/) | sayfasında |
 | `oto/motor.webp` | [Fotoğraf 8478228](https://www.pexels.com/photo/8478228/) | sayfasında |
-| `oto/fren.webp` | [Fotoğraf 40300577](https://www.pexels.com/photo/40300577/) | sayfasında |
-| `oto/lift.webp` | [Fotoğraf 8985701](https://www.pexels.com/photo/8985701/) | sayfasında |
-| `oto/lastik.webp` | [Fotoğraf 8986130](https://www.pexels.com/photo/8986130/) | sayfasında |
-| `oto/gece.webp` | [Fotoğraf 28984510](https://www.pexels.com/photo/28984510/) | sayfasında |
-| `oto/detay.webp` | [Fotoğraf 8478259](https://www.pexels.com/photo/8478259/) | sayfasında |
-| `oto/filtre.webp` | [Fotoğraf 36044141](https://www.pexels.com/photo/36044141/) | sayfasında |
 | `spor/reformer.webp` | [Fotoğraf 8769163](https://www.pexels.com/photo/8769163/) | sayfasında |
 | `spor/salon1.webp` | [Fotoğraf 25596679](https://www.pexels.com/photo/25596679/) | sayfasında |
 | `spor/salon2.webp` | [Fotoğraf 25596683](https://www.pexels.com/photo/25596683/) | sayfasında |
@@ -168,7 +173,6 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `dugun/cift.webp` | [Fotoğraf 14148087](https://www.pexels.com/photo/14148087/) | sayfasında |
 | `oto/acilis.mp4`, `oto/acilis-ilk.webp` | [Video 8987066](https://www.pexels.com/video/8987066/) | sayfasında |
 | `oto/fren-v.mp4`, `oto/fren-v-ilk.webp` | [Video 6870344](https://www.pexels.com/video/6870344/) | sayfasında |
-| `oto/el.mp4`, `oto/el-ilk.webp` | [Video 8469674](https://www.pexels.com/video/8469674/) | sayfasında |
 | `spor/acilis.mp4`, `spor/acilis-ilk.webp` | [Video 8480553](https://www.pexels.com/video/8480553/) | sayfasında |
 | `spor/salon-v.mp4`, `spor/salon-v-ilk.webp` | [Video 35576710](https://www.pexels.com/video/35576710/) | sayfasında |
 | `spor/ders.mp4`, `spor/ders-ilk.webp` | [Video 6023223](https://www.pexels.com/video/6023223/) | sayfasında |
