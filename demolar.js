@@ -1,7 +1,7 @@
 // Demo vitrini: her kart, sektörün kendi sayfasındaki siteye, panele ve filme açılır.
 const SEKTORLER = [
   { id: 'restoran', marka: 'Kor Burger', ad: ['Restoran', 'Restaurants'],
-    metin: ['Müşteri telefondan sipariş veriyor, fiş mutfaktaki ekrana düşüyor. Biten ürünü kapatınca siteden de kalkıyor.', 'Customers order on their phone and the ticket shows up in the kitchen. Mark an item sold out and it comes off the site too.'] },
+    metin: ['Müşteri masadaki karekodu okutuyor, yemeğin içinde ne olduğunu ve kaç kalori olduğunu görüyor. Fiyatı ve biten ürünü telefonunuzdan değiştiriyorsunuz, menüyü yeniden bastırmıyorsunuz.', 'Guests scan the code on the table and see what’s in a dish and how many calories it has. You change prices and mark dishes sold out from your phone, with nothing to reprint.'] },
   { id: 'guzellik', marka: 'Ayna', ad: ['Güzellik', 'Beauty'],
     metin: ['Müşteri kuaförünü ve saatini kendisi seçiyor, randevu deftere düşüyor. Bir gün önce hatırlatma mesajı gidiyor.', 'Clients pick their stylist and time themselves, and it goes in the appointment book. A reminder goes out the day before.'] },
   { id: 'perakende', marka: 'Raf', ad: ['Mağaza', 'Retail'],
@@ -9,19 +9,19 @@ const SEKTORLER = [
   { id: 'klinik', marka: 'Duru Diş', ad: ['Klinik', 'Clinics'],
     metin: ['Hasta internetten randevu alıyor, bir gün önce giden mesaja geleceğini yazıyor. Gelemeyen olursa saatini bekleyen hastaya öneriyorsunuz.', 'Patients book online and reply to the message the day before. If someone can’t make it, you offer the slot to a patient who is waiting.'] },
   { id: 'emlak', marka: 'Eşik', ad: ['Emlak', 'Real estate'],
-    metin: ['Alıcı ilana bakıyor, kredi taksitini hesaplıyor, evi görmek için gün istiyor. Kimi arayacağınız sizin ekranınızda listeleniyor.', 'Buyers read the listing, work out the mortgage and ask for a viewing. Your screen lists who to call.'] },
+    metin: ['Müşteri evin kusurunu da toplam masrafını da ilanda görüyor, boş saatinizden gün seçiyor. Gezenlerin ne dediği her cuma ev sahibine gidiyor.', 'Buyers see the home’s faults and the full cost on the listing, then pick one of your free times. What visitors said goes to the owner every Friday.'] },
   { id: 'turizm', marka: 'Koyak', ad: ['Otel', 'Hotels'],
-    metin: ['Misafir odasını doğrudan sizden ayırtıyor, komisyon ödemiyorsunuz. Hangi odanın hazır olduğunu kat görevlisi işaretliyor.', 'Guests book directly with you, so there’s no commission to pay. Housekeeping marks which rooms are ready.'] },
+    metin: ['Misafir tarihini seçince yalnız boş odaların anahtarı duvarda kalıyor. Odayı sizden ayırtıyor, komisyon ödemiyorsunuz.', 'When guests pick their dates, only the keys of the free rooms stay on the wall. They book with you, so there’s no commission.'] },
   { id: 'kimya', marka: 'Pervane Kimya', ad: ['Kimya ve hammadde', 'Chemicals and raw materials'],
-    metin: ['Fabrikanın satın almacısı ürünü seçip fiyat istiyor, siz aynı gün teklif gönderiyorsunuz. Lot, son kullanma tarihi ve sevkiyat da aynı ekranda.', 'A factory buyer picks the products and asks for a price, and you quote the same day. Lots, expiry dates and deliveries are on the same screen.'] },
+    metin: ['Müşteri bir partiye kaç çuval gideceğini sitede hesaplayıp listesini yolluyor. Fiyatını panelden yazıyorsunuz, onaylanınca stoktan düşüyor. Kâğıdı eksik araç yola çıkmıyor.', 'Customers work out how many bags a batch needs and send you the list. You price it from the panel, and it comes off the stock once they confirm. No lorry leaves with papers missing.'] },
   { id: 'uretim', marka: 'Tellak', ad: ['Üretici firma', 'Manufacturers'],
-    metin: ['Evine alan tek tek, dükkânında satan koliyle sipariş veriyor. Hangi partinin hâlâ kuruduğunu, hangisinin satışa hazır olduğunu ekrandan görüyorsunuz.', 'Households buy single bars, shops order by the case. The screen shows which batch is still curing and which is ready to sell.'] },
+    metin: ['Evine alan tek kalıp, dükkânına alan koliyle sipariş veriyor. Kendi markasını isteyen, adını sabunun üstünde görüyor. Hangi partinin ne zaman satışa çıkacağı sizin ekranınızda.', 'Households order single bars and shops order by the case. Anyone who wants their own brand sees the name on the soap first. Your screen shows when each batch will be ready to sell.'] },
   { id: 'oto', marka: 'Rölanti', ad: ['Oto servis', 'Car service'],
     metin: ['Araç sahibi fiyatı görüp randevu alıyor. Başka bir iş çıkarsa fotoğrafını gönderiyorsunuz, müşteri telefondan onaylamadan usta başlamıyor.', 'Drivers see the price and book. If something else comes up you send a photo, and the mechanic doesn’t start until they approve it.'] },
   { id: 'spor', marka: 'Esne', ad: ['Spor ve pilates stüdyosu', 'Fitness and Pilates studios'],
     metin: ['Üye dersini ve salondaki yerini seçiyor. Siz kimin geldiğini, kimin paketinin bitmek üzere olduğunu görüyorsunuz.', 'Members choose a class and their spot in the room. You see who turned up and whose pack is about to run out.'] },
   { id: 'dugun', marka: 'Narlıbağ', ad: ['Düğün ve davet mekânı', 'Wedding and event venues'],
-    metin: ['Çift müsait tarihi buluyor, davetli sayısına göre fiyatı görüyor, mekânı görmek için randevu alıyor. O gün takviminize opsiyonlu olarak düşüyor.', 'Couples find a free date, see the price for their guest count and book a visit. The date goes on hold in your calendar.'] },
+    metin: ['Çift boş günü takvimden seçiyor, davetli sayısını ayarlayınca fiyat çıkıyor, masalar krokiye diziliyor. Yağmur yağacaksa salona geçtiğinizi mutfağa ve servise panelden haber veriyorsunuz.', 'Couples pick a free day, set the guest count and get a price while the tables line up on the plan. If rain is coming, you tell the kitchen and the drivers from the panel.'] },
   { id: 'kurs', marka: 'Köprü Dil', ad: ['Kurs merkezi', 'Course centres'],
     metin: ['Siteye giren seviye testini çözüyor, ücretsiz deneme dersine yazılıyor. Kimi arayacağınız, derse kimin gelmediği, hangi taksitin geciktiği sizin ekranınızda.', 'Visitors take the level test and sign up for a free trial. Your screen shows who to call, who missed class and which instalment is late.'] }
 ];
@@ -33,19 +33,7 @@ if (eskiTur && SEKTORLER.some(x => x.id === eskiSektor)) {
 }
 
 const $ = id => document.getElementById(id);
-const oku = k => { try { return localStorage.getItem(k); } catch { return null; } };
-const yaz = (k, v) => { try { localStorage.setItem(k, v); } catch { /* depolama kapalı olabilir */ } };
-
-function ilkDil() {
-  const istek = new URLSearchParams(location.search).get('lang');
-  if (istek === 'tr' || istek === 'en') return istek;
-  const kayitli = oku('ori-lang');
-  if (kayitli === 'tr' || kayitli === 'en') return kayitli;
-  if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/Istanbul') return 'tr';
-  return (navigator.languages || [navigator.language]).some(l => l?.toLowerCase().startsWith('tr')) ? 'tr' : 'en';
-}
-let dil = ilkDil();
-const L = (tr, en) => (dil === 'en' ? en : tr);
+const { L } = ORI_DIL;
 
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
 let durgun = Boolean(azHareket);
@@ -62,8 +50,8 @@ const kart = (x, i) => {
   return `
   <article class="vt vt-${x.id}${i % 2 ? ' ters' : ''}${tel ? ' tel' : ''}" id="${x.id}" aria-labelledby="ad-${x.id}">
     <div class="vt-sahne">
-      <a class="vt-site" href="${sayfa}#site"><img src="${yol}vitrin-${tel ? 'telefon-' : ''}site-${dil}.webp" ${tel ? 'width="585" height="1266"' : 'width="1120" height="700"'} alt="${x.marka}: ${L('web sitesi', 'website')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Web sitesi', 'Website')}</span></a>
-      <a class="vt-panel" href="${sayfa}#panel"><img src="${yol}vitrin-${tel ? 'telefon-' : ''}panel-${dil}.webp" ${tel ? 'width="585" height="1266"' : 'width="1120" height="700"'} alt="${x.marka}: ${L('yönetim paneli', 'control panel')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Yönetim paneli', 'Control panel')}</span></a>
+      <a class="vt-site" href="${sayfa}#site"><img src="${yol}vitrin-${tel ? 'telefon-' : ''}site-${ORI_DIL.kod}.webp" ${tel ? 'width="585" height="1266"' : 'width="1120" height="700"'} alt="${x.marka}: ${L('web sitesi', 'website')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Web sitesi', 'Website')}</span></a>
+      <a class="vt-panel" href="${sayfa}#panel"><img src="${yol}vitrin-${tel ? 'telefon-' : ''}panel-${ORI_DIL.kod}.webp" ${tel ? 'width="585" height="1266"' : 'width="1120" height="700"'} alt="${x.marka}: ${L('yönetim paneli', 'control panel')}" ${i ? 'loading="lazy"' : ''} decoding="async"><span>${L('Yönetim paneli', 'Control panel')}</span></a>
       <a class="vt-film" href="${sayfa}#film" aria-label="${x.marka}: ${film}"><video src="${yol}film-kucuk.mp4" poster="${yol}film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span>${film}</span></a>
     </div>
     <div class="vt-yazi">
@@ -95,8 +83,7 @@ function durDugmesi() {
 }
 
 function ciz() {
-  document.documentElement.lang = dil;
-  oriMenu(dil);
+  oriMenu();
   document.title = L('ori | Sektör demoları', 'ori | Industry demos');
   document.querySelectorAll('[data-en]').forEach(n => {
     n.dataset.tr ??= n.innerHTML;
@@ -106,7 +93,6 @@ function ciz() {
     n.dataset.trAria ??= n.getAttribute('aria-label');
     n.setAttribute('aria-label', L(n.dataset.trAria, n.dataset.enAria));
   });
-  document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === dil)));
   filmGoz.disconnect();
   kartGoz.disconnect();
   const gelenler = new Set([...document.querySelectorAll('.vt.geldi')].map(n => n.id));
@@ -124,17 +110,18 @@ $('ekran').addEventListener('click', e => {
 });
 // Geri tuşuyla dönüldüğünde ya da pencere daraldığında bağlantılar doğru görünüme gitsin
 matchMedia('(max-width:900px)').addEventListener('change', () => ciz());
-document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => {
-  dil = b.dataset.lang;
-  yaz('ori-lang', dil);
-  ciz();
-}));
+document.querySelector('.lang-switch').addEventListener('click', e => {
+  const b = e.target.closest('[data-lang]');
+  if (b) ORI_DIL.sec(b.dataset.lang, ciz);
+});
 $('dur').addEventListener('click', () => {
   durgun = !durgun;
   durDugmesi();
   document.querySelectorAll('.vt video').forEach(oynat);
 });
 
-ciz();
-// Kartlar sonradan çizildiği için #emlak gibi bağlantılara burada gidilir
-if (SEKTORLER.some(x => x.id === location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
+ORI_DIL.hazirsa(() => {
+  ciz();
+  // Kartlar sonradan çizildiği için #emlak gibi bağlantılara burada gidilir
+  if (SEKTORLER.some(x => x.id === location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
+});

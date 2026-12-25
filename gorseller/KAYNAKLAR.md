@@ -1,10 +1,50 @@
 # Görsel kaynakları
 
-Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştırıldı. [Pexels lisansı](https://www.pexels.com/license/) ticari kullanıma ve düzenlemeye izin verir, isim belirtmek zorunlu değildir. Görüntülerdeki kişi veya markaların bir ürünü onayladığı izlenimi verilemez; dosyalar değiştirilmeden satılamaz. Kontrol tarihi: 23 Aralık 2026.
+Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştırıldı. [Pexels lisansı](https://www.pexels.com/license/) ticari kullanıma ve düzenlemeye izin verir, isim belirtmek zorunlu değildir. Görüntülerdeki kişi veya markaların bir ürünü onayladığı izlenimi verilemez; dosyalar değiştirilmeden satılamaz. Kontrol tarihi: 24 Aralık 2026.
 
 | Dosya | Kaynak | Çeken |
 |---|---|---|
-| `restoran-patates.webp` | [Fotoğraf 39851023](https://www.pexels.com/photo/39851023/) | Jahra Tasfia Reza |
+| `uretim/sami.webp` | [Fotoğraf 16803755](https://www.pexels.com/photo/16803755/) | sayfasında |
+| `uretim/taner.webp` | [Fotoğraf 40753330](https://www.pexels.com/photo/40753330/) | sayfasında |
+| `uretim/aktar.webp` | [Fotoğraf 34674788](https://www.pexels.com/photo/34674788/) | sayfasında |
+| `uretim/kazan.webp` | [Fotoğraf 12098786](https://www.pexels.com/photo/12098786/) | sayfasında |
+| `uretim/ev.webp` | [Fotoğraf 40535270](https://www.pexels.com/photo/40535270/) | sayfasında |
+| `uretim/zeytinlik.webp` | [Fotoğraf 38928225](https://www.pexels.com/photo/38928225/) | sayfasında |
+| `uretim/nurhan.webp` | [Fotoğraf 6169031](https://www.pexels.com/photo/6169031/) | sayfasında |
+| `uretim/oda-*.webp`, `oda-tel-*.webp`, `kule.webp`, `tas-*.webp`, `kalip-*.webp`, `ust-*.webp`, `koli.webp` | ori'nin kendi üç boyutlu çizimleri (Blender). Döşemenin dokusu [Fotoğraf 172291](https://www.pexels.com/photo/172291/), pencereden görünen manzara [Fotoğraf 18615986](https://www.pexels.com/photo/18615986/) | ori |
+| `turizm/melike.webp` | [Fotoğraf 8158003](https://www.pexels.com/photo/8158003/) | sayfasında |
+| `turizm/depo.webp` | [Fotoğraf 39486247](https://www.pexels.com/photo/39486247/) | sayfasında |
+| `turizm/dede.webp` | [Fotoğraf 30705943](https://www.pexels.com/photo/30705943/) | sayfasında |
+| `turizm/anne.webp` | [Fotoğraf 3771812](https://www.pexels.com/photo/3771812/) | sayfasında |
+| `turizm/kapi.webp` | [Fotoğraf 39510269](https://www.pexels.com/photo/39510269/) | sayfasında |
+| `turizm/avlu1.webp` | [Fotoğraf 15692792](https://www.pexels.com/photo/15692792/) | sayfasında |
+| `turizm/avlu2.webp` | [Fotoğraf 15682060](https://www.pexels.com/photo/15682060/) | sayfasında |
+| `turizm/avlu3.webp` | [Fotoğraf 15692791](https://www.pexels.com/photo/15692791/) | sayfasında |
+| `turizm/mavi1.webp` | [Fotoğraf 15692775](https://www.pexels.com/photo/15692775/) | sayfasında |
+| `turizm/mavi2.webp` | [Fotoğraf 15699339](https://www.pexels.com/photo/15699339/) | sayfasında |
+| `turizm/mavi3.webp` | [Fotoğraf 15699341](https://www.pexels.com/photo/15699341/) | sayfasında |
+| `turizm/cini1.webp` | [Fotoğraf 15692794](https://www.pexels.com/photo/15692794/) | sayfasında |
+| `turizm/cini2.webp` | [Fotoğraf 15692793](https://www.pexels.com/photo/15692793/) | sayfasında |
+| `turizm/cini3.webp` | [Fotoğraf 15692795](https://www.pexels.com/photo/15692795/) | sayfasında |
+| `turizm/salon.webp` | [Fotoğraf 15682059](https://www.pexels.com/photo/15682059/) | sayfasında |
+| `turizm/bahce.webp` | [Fotoğraf 17324374](https://www.pexels.com/photo/17324374/) | sayfasında |
+| `turizm/kaptan.webp` | [Fotoğraf 16985582](https://www.pexels.com/photo/16985582/) | sayfasında |
+| `turizm/sahil.webp` | [Fotoğraf 32616431](https://www.pexels.com/photo/32616431/) | sayfasında |
+| `turizm/anahtar-101.webp`, `anahtar-102.webp`, `anahtar-103.webp`, `anahtar-201.webp`, `anahtar-202.webp`, `anahtar-301.webp` | [Fotoğraf 9388771](https://www.pexels.com/photo/9388771/) | sayfasında |
+| `turizm/duvar.webp` | [Fotoğraf 16563671](https://www.pexels.com/photo/16563671/) | sayfasında |
+| `turizm/ray.webp` | [Fotoğraf 39510269](https://www.pexels.com/photo/39510269/) | sayfasında |
+| `turizm/t-peynir.webp`, `t-biber.webp` | [Fotoğraf 38451516](https://www.pexels.com/photo/38451516/) | sayfasında |
+| `turizm/t-menemen.webp`, `t-zeytin.webp`, `t-karadut.webp`, `t-borek.webp`, `t-cay.webp` | [Fotoğraf 35204466](https://www.pexels.com/photo/35204466/) | sayfasında |
+| `turizm/t-cokelek.webp`, `t-bal.webp` | [Fotoğraf 8130687](https://www.pexels.com/photo/8130687/) | sayfasında |
+| `turizm/su.mp4`, `su-ilk.webp` | [Video 32715324](https://www.pexels.com/video/32715324/) | sayfasında |
+| `turizm/ortu.webp`, `ortu-ust.webp` | Kareli örtü, ori için çizildi | |
+| `klinik/elif-ayna.webp` | [Fotoğraf 5622014](https://www.pexels.com/photo/5622014/) | sayfasında |
+| `klinik/elif.webp` | [Fotoğraf 5622014](https://www.pexels.com/photo/5622014/) | sayfasında |
+| `klinik/deniz.webp` | [Fotoğraf 6627836](https://www.pexels.com/photo/6627836/) | sayfasında |
+| `klinik/ipek.webp` | [Fotoğraf 5355723](https://www.pexels.com/photo/5355723/) | sayfasında |
+| `klinik/cocuk-muayene.webp` | [Fotoğraf 12917374](https://www.pexels.com/photo/12917374/) | sayfasında |
+| `klinik/rontgen-anlat.webp` | [Fotoğraf 5355709](https://www.pexels.com/photo/5355709/) | sayfasında |
+| `klinik/sohbet.webp` | [Fotoğraf 5622018](https://www.pexels.com/photo/5622018/) | sayfasında |
 | `restoran/kor.webp` | [Fotoğraf 4080534](https://www.pexels.com/photo/4080534/) | sayfasında |
 | `restoran/uclu.webp` | [Fotoğraf 24595902](https://www.pexels.com/photo/24595902/) | sayfasında |
 | `restoran/klasik.webp` | [Fotoğraf 30500742](https://www.pexels.com/photo/30500742/) | sayfasında |
@@ -13,46 +53,75 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `restoran/brios.webp` | [Fotoğraf 38660122](https://www.pexels.com/photo/38660122/) | sayfasında |
 | `restoran/citir.webp` | [Fotoğraf 16605109](https://www.pexels.com/photo/16605109/) | sayfasında |
 | `restoran/sogan.webp` | [Fotoğraf 40646651](https://www.pexels.com/photo/40646651/) | sayfasında |
-| `restoran/vanilya.webp` | [Fotoğraf 28525197](https://www.pexels.com/photo/28525197/) | sayfasında |
 | `restoran/cikolata.webp` | [Fotoğraf 14373648](https://www.pexels.com/photo/14373648/) | sayfasında |
-| `restoran/limonata.webp` | [Fotoğraf 4134388](https://www.pexels.com/photo/4134388/) | ibrahim-hakki-ucman |
-| `restoran/ikili.webp` | [Fotoğraf 1199960](https://www.pexels.com/photo/1199960/) | sayfasında |
+| `restoran/limonata.webp` | [Fotoğraf 4134388](https://www.pexels.com/photo/4134388/) | sayfasında |
+| `restoran/cihan.webp` | [Fotoğraf 19420186](https://www.pexels.com/photo/19420186/) | sayfasında |
+| `restoran/ece.webp` | [Fotoğraf 19420183](https://www.pexels.com/photo/19420183/) | sayfasında |
+| `restoran/duman.webp` | [Fotoğraf 28902884](https://www.pexels.com/photo/28902884/) | sayfasında |
+| `restoran/mantar.webp` | [Fotoğraf 21820166](https://www.pexels.com/photo/21820166/) | sayfasında |
+| `restoran/kofte.webp` | [Fotoğraf 36782550](https://www.pexels.com/photo/36782550/) | sayfasında |
+| `restoran/antrikot.webp` | [Fotoğraf 36782567](https://www.pexels.com/photo/36782567/) | sayfasında |
+| `restoran/komur.webp` | [Fotoğraf 36782585](https://www.pexels.com/photo/36782585/) | sayfasında |
+| `restoran/kanat.webp` | [Fotoğraf 36782573](https://www.pexels.com/photo/36782573/) | sayfasında |
+| `restoran/peynir.webp` | [Fotoğraf 9650081](https://www.pexels.com/photo/9650081/) | sayfasında |
+| `restoran/nachos.webp` | [Fotoğraf 9650080](https://www.pexels.com/photo/9650080/) | sayfasında |
+| `restoran/sezar.webp` | [Fotoğraf 28618643](https://www.pexels.com/photo/28618643/) | sayfasında |
+| `restoran/coban.webp` | [Fotoğraf 36782543](https://www.pexels.com/photo/36782543/) | sayfasında |
+| `restoran/patates.webp` | [Fotoğraf 39851023](https://www.pexels.com/photo/39851023/) | sayfasında |
+| `restoran/tatli.webp` | [Fotoğraf 30541217](https://www.pexels.com/photo/30541217/) | sayfasında |
+| `restoran/kunefe.webp` | [Fotoğraf 36782578](https://www.pexels.com/photo/36782578/) | sayfasında |
+| `restoran/sutlac.webp` | [Fotoğraf 36782571](https://www.pexels.com/photo/36782571/) | sayfasında |
+| `restoran/sufle.webp` | [Fotoğraf 39641641](https://www.pexels.com/photo/39641641/) | sayfasında |
+| `restoran/cheesecake.webp` | [Fotoğraf 24206900](https://www.pexels.com/photo/24206900/) | sayfasında |
+| `restoran/cilek.webp` | [Fotoğraf 28902889](https://www.pexels.com/photo/28902889/) | sayfasında |
+| `restoran/ayran.webp` | [Fotoğraf 28525197](https://www.pexels.com/photo/28525197/) | sayfasında |
+| `restoran/kola.webp` | [Fotoğraf 8879617](https://www.pexels.com/photo/8879617/) | sayfasında |
+| `restoran/soda.webp` | [Fotoğraf 28167844](https://www.pexels.com/photo/28167844/) | sayfasında |
+| `restoran/cay.webp` | [Fotoğraf 1493080](https://www.pexels.com/photo/1493080/) | sayfasında |
+| `restoran/kahve.webp` | [Fotoğraf 30145999](https://www.pexels.com/photo/30145999/) | sayfasında |
+| `restoran/giris.webp` | [Fotoğraf 36782569](https://www.pexels.com/photo/36782569/) | sayfasında |
+| `restoran/giris-tel.webp` | [Fotoğraf 36782569](https://www.pexels.com/photo/36782569/) | sayfasında |
+| `restoran/ates.webp` | [Fotoğraf 36782591](https://www.pexels.com/photo/36782591/) | sayfasında |
 | `guzellik/kizil.webp` | [Fotoğraf 28994563](https://www.pexels.com/photo/28994563/) | thefullonmonet |
-| `guzellik/dalga.webp` | [Fotoğraf 32055831](https://www.pexels.com/photo/32055831/) | mozzapics |
 | `guzellik/platin.webp` | [Fotoğraf 11066905](https://www.pexels.com/photo/11066905/) | sayfasında |
 | `guzellik/bakir.webp` | [Fotoğraf 13871679](https://www.pexels.com/photo/13871679/) | sayfasında |
 | `guzellik/duz.webp` | [Fotoğraf 1645901](https://www.pexels.com/photo/1645901/) | sayfasında |
 | `guzellik/bukle.webp` | [Fotoğraf 20046793](https://www.pexels.com/photo/20046793/) | sayfasında |
-| `guzellik/salon.webp` | [Fotoğraf 7195805](https://www.pexels.com/photo/7195805/) | Artbovich |
-| `guzellik/kesim.webp` | [Fotoğraf 3356170](https://www.pexels.com/photo/3356170/) | sayfasında |
 | `guzellik/fon.webp` | [Fotoğraf 10028673](https://www.pexels.com/photo/10028673/) | sayfasında |
 | `guzellik/tarak.webp` | [Fotoğraf 23349912](https://www.pexels.com/photo/23349912/) | sayfasında |
-| `perakende/sofra.webp` | [Fotoğraf 7674567](https://www.pexels.com/photo/7674567/) | Pavel Danilyuk |
-| `perakende/pembe.webp` | [Fotoğraf 7674568](https://www.pexels.com/photo/7674568/) | Pavel Danilyuk |
 | `perakende/renkli.webp` | [Fotoğraf 8903358](https://www.pexels.com/photo/8903358/) | Rdne |
 | `perakende/tepsi.webp` | [Fotoğraf 8903679](https://www.pexels.com/photo/8903679/) | Rdne |
 | `perakende/mavi.webp` | [Fotoğraf 8903648](https://www.pexels.com/photo/8903648/) | Rdne |
-| `perakende/yaprak.webp` | [Fotoğraf 10410342](https://www.pexels.com/photo/10410342/) | sayfasında |
 | `perakende/dokulu.webp` | [Fotoğraf 7119222](https://www.pexels.com/photo/7119222/) | ivan-s |
-| `perakende/surahi.webp` | [Fotoğraf 33126633](https://www.pexels.com/photo/33126633/) | sayfasında |
 | `perakende/mini.webp` | [Fotoğraf 7663201](https://www.pexels.com/photo/7663201/) | sayfasında |
-| `perakende/amfora.webp` | [Fotoğraf 19193216](https://www.pexels.com/photo/19193216/) | sayfasında |
 | `perakende/seramik.webp` | [Fotoğraf 8063852](https://www.pexels.com/photo/8063852/) | sayfasında |
-| `perakende/kapsul.webp` | [Fotoğraf 8063882](https://www.pexels.com/photo/8063882/) | sayfasında |
-| `perakende/sade.webp` | [Fotoğraf 11065506](https://www.pexels.com/photo/11065506/) | sayfasında |
 | `perakende/raf.webp` | [Fotoğraf 6996077](https://www.pexels.com/photo/6996077/) | sayfasında |
-| `perakende/beyaz.webp` | [Fotoğraf 6611482](https://www.pexels.com/photo/6611482/) | sayfasında |
 | `perakende/mermer.webp` | [Fotoğraf 6739219](https://www.pexels.com/photo/6739219/) | sayfasında |
-| `perakende/mum.webp` | [Fotoğraf 12915928](https://www.pexels.com/photo/12915928/) | sayfasında |
-| `klinik/klinik.webp` | [Fotoğraf 3845981](https://www.pexels.com/photo/3845981/) | shvetsa |
-| `klinik/oda.webp` | [Fotoğraf 6812521](https://www.pexels.com/photo/6812521/) | Pavel Danilyuk |
-| `klinik/kahkaha.webp` | [Fotoğraf 3812740](https://www.pexels.com/photo/3812740/) | sayfasında |
-| `klinik/cocuk.webp` | [Fotoğraf 10566161](https://www.pexels.com/photo/10566161/) | sayfasında |
-| `klinik/firca.webp` | [Fotoğraf 9788574](https://www.pexels.com/photo/9788574/) | sayfasında |
-| `klinik/hekim1.webp` | [Fotoğraf 8376281](https://www.pexels.com/photo/8376281/) | Tima Miroshnichenko |
-| `klinik/hekim2.webp` | [Fotoğraf 5407222](https://www.pexels.com/photo/5407222/) | Tima Miroshnichenko |
-| `klinik/hekim3.webp` | [Fotoğraf 5215009](https://www.pexels.com/photo/5215009/) | Shkrabaan Anthony |
-| `klinik/muayene.webp` | [Fotoğraf 4971512](https://www.pexels.com/photo/4971512/) | sayfasında |
+| `perakende/sila.webp` | [Fotoğraf 9304437](https://www.pexels.com/photo/9304437/) | sayfasında |
+| `perakende/dukkan.webp` | [Fotoğraf 9304564](https://www.pexels.com/photo/9304564/) | sayfasında |
+| `perakende/nazli.webp` | [Fotoğraf 9304432](https://www.pexels.com/photo/9304432/) | sayfasında |
+| `perakende/carklar.webp` | [Fotoğraf 9304496](https://www.pexels.com/photo/9304496/) | sayfasında |
+| `perakende/sila-cark.webp` | [Fotoğraf 9304495](https://www.pexels.com/photo/9304495/) | sayfasında |
+| `perakende/cekim.webp` | [Fotoğraf 9304560](https://www.pexels.com/photo/9304560/) | sayfasında |
+| `perakende/uzan.webp` | [Fotoğraf 9304563](https://www.pexels.com/photo/9304563/) | sayfasında |
+| `perakende/otlu.webp` | [Fotoğraf 9304570](https://www.pexels.com/photo/9304570/) | sayfasında |
+| `perakende/u-sise.webp` | [Fotoğraf 8801077](https://www.pexels.com/photo/8801077/) | sayfasında |
+| `perakende/u-toprak.webp` | [Fotoğraf 37912697](https://www.pexels.com/photo/37912697/) | sayfasında |
+| `perakende/u-sari.webp` | [Fotoğraf 11889330](https://www.pexels.com/photo/11889330/) | sayfasında |
+| `perakende/u-surahi.webp` | [Fotoğraf 6962809](https://www.pexels.com/photo/6962809/) | sayfasında |
+| `perakende/u-cizgili.webp` | [Fotoğraf 8789641](https://www.pexels.com/photo/8789641/) | sayfasında |
+| `perakende/u-matara.webp` | [Fotoğraf 6952059](https://www.pexels.com/photo/6952059/) | sayfasında |
+| `perakende/u-oluklu.webp` | [Fotoğraf 20754098](https://www.pexels.com/photo/20754098/) | sayfasında |
+| `perakende/u-turkuaz.webp` | [Fotoğraf 38615155](https://www.pexels.com/photo/38615155/) | sayfasında |
+| `perakende/u-gri.webp` | [Fotoğraf 8581408](https://www.pexels.com/photo/8581408/) | sayfasında |
+| `perakende/u-lahana.webp` | [Fotoğraf 10410274](https://www.pexels.com/photo/10410274/) | sayfasında |
+| `perakende/u-deniz.webp` | [Fotoğraf 28271468](https://www.pexels.com/photo/28271468/) | sayfasında |
+| `perakende/u-girdap.webp` | [Fotoğraf 9304500](https://www.pexels.com/photo/9304500/) | sayfasında |
+| `perakende/u-salata.webp` | [Fotoğraf 2611817](https://www.pexels.com/photo/2611817/) | sayfasında |
+| `perakende/kes-*.webp` (fotoğraflardan kesildi) | sise, kupa: [8801077](https://www.pexels.com/photo/8801077/), toprak: [37912697](https://www.pexels.com/photo/37912697/), sari: [11889330](https://www.pexels.com/photo/11889330/), surahi, bardak: [6962809](https://www.pexels.com/photo/6962809/), mini: [7663201](https://www.pexels.com/photo/7663201/), dokulu: [7119222](https://www.pexels.com/photo/7119222/), cizgili: [8789641](https://www.pexels.com/photo/8789641/), matara: [6952059](https://www.pexels.com/photo/6952059/), nar: [8063852](https://www.pexels.com/photo/8063852/), renkli, fincan: [8903358](https://www.pexels.com/photo/8903358/), takim: [8903679](https://www.pexels.com/photo/8903679/), turkuaz: [38615155](https://www.pexels.com/photo/38615155/), oluklu: [20754098](https://www.pexels.com/photo/20754098/), lahana: [10410274](https://www.pexels.com/photo/10410274/), gri, catal, bicak: [8581408](https://www.pexels.com/photo/8581408/), mermer: [6739219](https://www.pexels.com/photo/6739219/), deniz: [28271468](https://www.pexels.com/photo/28271468/), girdap: [9304500](https://www.pexels.com/photo/9304500/), salata: [2611817](https://www.pexels.com/photo/2611817/) | sayfasında |
+| `perakende/duvar.webp` | [Fotoğraf 19193216](https://www.pexels.com/photo/19193216/) | sayfasında |
+| `perakende/tahta.webp` | [Fotoğraf 8346402](https://www.pexels.com/photo/8346402/) | sayfasında |
+| `perakende/masa.webp` | [Fotoğraf 129733](https://www.pexels.com/photo/129733/) | sayfasında |
 | `emlak/a1.webp` | [Fotoğraf 27164969](https://www.pexels.com/photo/27164969/) | wilcle-nunes |
 | `emlak/a2.webp` | [Fotoğraf 27164976](https://www.pexels.com/photo/27164976/) | wilcle-nunes |
 | `emlak/a3.webp` | [Fotoğraf 12277020](https://www.pexels.com/photo/12277020/) | Dada Design |
@@ -73,115 +142,131 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `emlak/f3.webp` | [Fotoğraf 21071043](https://www.pexels.com/photo/21071043/) | sayfasında |
 | `emlak/dis1.webp` | [Fotoğraf 27459248](https://www.pexels.com/photo/27459248/) | sayfasında |
 | `emlak/dis2.webp` | [Fotoğraf 16110999](https://www.pexels.com/photo/16110999/) | sayfasında |
-| `turizm/oda1.webp` | [Fotoğraf 28536695](https://www.pexels.com/photo/28536695/) | Aljona Ovtšinnikova |
-| `turizm/oda2.webp` | [Fotoğraf 10061391](https://www.pexels.com/photo/10061391/) | cottonbro |
-| `turizm/oda3.webp` | [Fotoğraf 27439405](https://www.pexels.com/photo/27439405/) | Aljona Ovtšinnikova |
-| `turizm/kahvalti.webp` | [Fotoğraf 20794390](https://www.pexels.com/photo/20794390/) | Sıdıka Aydoğan |
-| `turizm/sofra.webp` | [Fotoğraf 18543435](https://www.pexels.com/photo/18543435/) | sayfasında |
-| `turizm/havuz.webp` | [Fotoğraf 10923534](https://www.pexels.com/photo/10923534/) | erik-karits |
-| `turizm/koyust.webp` | [Fotoğraf 39608252](https://www.pexels.com/photo/39608252/) | sayfasında |
-| `turizm/tas.webp` | [Fotoğraf 11106518](https://www.pexels.com/photo/11106518/) | hasret-kk |
-| `turizm/begonvil.webp` | [Fotoğraf 37874268](https://www.pexels.com/photo/37874268/) | emreayata |
-| `guzellik/ilgin.webp` | [Fotoğraf 13871679](https://www.pexels.com/photo/13871679/) | sayfasında |
-| `restoran/ates.mp4`, `restoran/ates-ilk.webp` | [Video 35636124](https://www.pexels.com/video/35636124/) | sayfasında |
-| `restoran/izgara.mp4`, `restoran/izgara-ilk.webp` | [Video 34556296](https://www.pexels.com/video/34556296/) | sayfasında |
-| `restoran/sos.mp4`, `restoran/sos-ilk.webp` | [Video 8477404](https://www.pexels.com/video/8477404/) | sayfasında |
-| `guzellik/savurma.mp4`, `guzellik/savurma-ilk.webp` | [Video 7281027](https://www.pexels.com/video/7281027/) | sayfasında |
+| `emlak/nehir-ic.webp` | [Fotoğraf 7642002](https://www.pexels.com/photo/7642002/) | sayfasında |
+| `emlak/nehir-yazi.webp` | [Fotoğraf 7642005](https://www.pexels.com/photo/7642005/) | sayfasında |
+| `emlak/nehir.webp` | [Fotoğraf 7642007](https://www.pexels.com/photo/7642007/) | sayfasında |
+| `emlak/nehir-kart.webp` | [Fotoğraf 7642007](https://www.pexels.com/photo/7642007/) | sayfasında |
+| `emlak/selim.webp` | [Fotoğraf 8815910](https://www.pexels.com/photo/8815910/) | sayfasında |
+| `emlak/selim-kart.webp` | [Fotoğraf 8815915](https://www.pexels.com/photo/8815915/) | sayfasında |
+| `emlak/arda-kart.webp` | [Fotoğraf 8112161](https://www.pexels.com/photo/8112161/) | sayfasında |
+| `emlak/el.webp` | [Fotoğraf 8815912](https://www.pexels.com/photo/8815912/) | sayfasında |
+| `emlak/kordon.webp` | [Fotoğraf 18660361](https://www.pexels.com/photo/18660361/) | sayfasında |
+| `emlak/vapur.webp` | [Fotoğraf 39633318](https://www.pexels.com/photo/39633318/) | sayfasında |
+| `emlak/tramvay.webp` | [Fotoğraf 4141075](https://www.pexels.com/photo/4141075/) | sayfasında |
+| `emlak/balat.webp` | [Fotoğraf 38440008](https://www.pexels.com/photo/38440008/) | sayfasında |
+| `emlak/moda.webp` | [Fotoğraf 13739966](https://www.pexels.com/photo/13739966/) | sayfasında |
+| `emlak/ofis.webp` | [Fotoğraf 8112162](https://www.pexels.com/photo/8112162/) | sayfasında |
+| `guzellik/ilgin.webp` | [Fotoğraf 8468132](https://www.pexels.com/photo/8468132/) | sayfasında |
+| `guzellik/defne-ayna.webp` | [Fotoğraf 33867529](https://www.pexels.com/photo/33867529/) | sayfasında |
+| `guzellik/defne.webp` | [Fotoğraf 33867521](https://www.pexels.com/photo/33867521/) | sayfasında |
+| `guzellik/defne-salon.webp` | [Fotoğraf 33867516](https://www.pexels.com/photo/33867516/) | sayfasında |
+| `guzellik/bahar.webp` | [Fotoğraf 3992856](https://www.pexels.com/photo/3992856/) | sayfasında |
+| `guzellik/gorusme.webp` | [Fotoğraf 3992863](https://www.pexels.com/photo/3992863/) | sayfasında |
+| `guzellik/folyo.webp` | [Fotoğraf 8468127](https://www.pexels.com/photo/8468127/) | sayfasında |
+| `guzellik/boya.webp` | [Fotoğraf 8468125](https://www.pexels.com/photo/8468125/) | sayfasında |
+| `guzellik/makas.webp` | [Fotoğraf 3992870](https://www.pexels.com/photo/3992870/) | sayfasında |
+| `guzellik/moda.webp` | [Fotoğraf 3992853](https://www.pexels.com/photo/3992853/) | sayfasında |
+| `guzellik/is-kesim.webp` | [Fotoğraf 3992875](https://www.pexels.com/photo/3992875/) | sayfasında |
 | `guzellik/kesim.mp4`, `guzellik/kesim-ilk.webp` | [Video 6502872](https://www.pexels.com/video/6502872/) | sayfasında |
 | `guzellik/isik.mp4`, `guzellik/isik-ilk.webp` | [Video 8956148](https://www.pexels.com/video/8956148/) | sayfasında |
 | `perakende/cark.mp4`, `perakende/cark-ilk.webp` | [Video 28000739](https://www.pexels.com/video/28000739/) | sayfasında |
 | `perakende/oyma.mp4`, `perakende/oyma-ilk.webp` | [Video 9363591](https://www.pexels.com/video/9363591/) | sayfasında |
-| `perakende/atolye.mp4`, `perakende/atolye-ilk.webp` | [Video 6610397](https://www.pexels.com/video/6610397/) | sayfasında |
-| `klinik/oda.mp4`, `klinik/oda-ilk.webp` | [Video 6763242](https://www.pexels.com/video/6763242/) | sayfasında |
 | `klinik/muayene.mp4`, `klinik/muayene-ilk.webp` | [Video 7803281](https://www.pexels.com/video/7803281/) | sayfasında |
 | `emlak/salon.mp4`, `emlak/salon-ilk.webp` | [Video 10135156](https://www.pexels.com/video/10135156/) | sayfasında |
 | `emlak/gezinti.mp4`, `emlak/gezinti-ilk.webp` | [Video 35308496](https://www.pexels.com/video/35308496/) | sayfasında |
-| `turizm/kiyi.mp4`, `turizm/kiyi-ilk.webp` | [Video 38045808](https://www.pexels.com/video/38045808/) | sayfasında |
-| `turizm/havuz.mp4`, `turizm/havuz-ilk.webp` | [Video 12701412](https://www.pexels.com/video/12701412/) | sayfasında |
-| `turizm/deniz.mp4`, `turizm/deniz-ilk.webp` | [Video 39180949](https://www.pexels.com/video/39180949/) | sayfasında |
-| `turizm/dalga.mp4`, `turizm/dalga-ilk.webp` | [Video 32715324](https://www.pexels.com/video/32715324/) | sayfasında |
-| `restoran/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 34556308](https://www.pexels.com/video/34556308/), [Video 34556296](https://www.pexels.com/video/34556296/), [Video 19121680](https://www.pexels.com/video/19121680/), [Video 8477404](https://www.pexels.com/video/8477404/), [Video 8588704](https://www.pexels.com/video/8588704/), [Video 35636124](https://www.pexels.com/video/35636124/) | sayfalarında |
-| `guzellik/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 3996968](https://www.pexels.com/video/3996968/), [Video 6502872](https://www.pexels.com/video/6502872/), [Video 3997176](https://www.pexels.com/video/3997176/), [Video 6501913](https://www.pexels.com/video/6501913/), [Video 8956148](https://www.pexels.com/video/8956148/), [Video 7281027](https://www.pexels.com/video/7281027/) | sayfalarında |
-| `perakende/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 28000739](https://www.pexels.com/video/28000739/), [Video 9363591](https://www.pexels.com/video/9363591/), [Video 9733033](https://www.pexels.com/video/9733033/), [Video 6610397](https://www.pexels.com/video/6610397/), `perakende/tepsi.webp`, `perakende/sofra.webp` | sayfalarında |
-| `klinik/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 6763242](https://www.pexels.com/video/6763242/), [Video 7803460](https://www.pexels.com/video/7803460/), [Video 7803489](https://www.pexels.com/video/7803489/), [Video 6630462](https://www.pexels.com/video/6630462/), [Video 4489274](https://www.pexels.com/video/4489274/), `klinik/kahkaha.webp` | sayfalarında |
-| `emlak/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 41352477](https://www.pexels.com/video/41352477/), [Video 35308496](https://www.pexels.com/video/35308496/), [Video 34231477](https://www.pexels.com/video/34231477/), [Video 10135236](https://www.pexels.com/video/10135236/), [Video 10135156](https://www.pexels.com/video/10135156/) | sayfalarında |
-| `turizm/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 39180949](https://www.pexels.com/video/39180949/), [Video 27465974](https://www.pexels.com/video/27465974/), `turizm/oda1.webp`, [Video 12701412](https://www.pexels.com/video/12701412/), `turizm/kahvalti.webp` | sayfalarında |
-| `kimya/varil.webp` | [Fotoğraf 2786527](https://www.pexels.com/photo/2786527/) | sayfasında |
-| `kimya/sitrik.webp` | [Fotoğraf 3693293](https://www.pexels.com/photo/3693293/) | sayfasında |
-| `kimya/kostik.webp` | [Fotoğraf 3693292](https://www.pexels.com/photo/3693292/) | sayfasında |
-| `kimya/benzoat.webp` | [Fotoğraf 3693297](https://www.pexels.com/photo/3693297/) | sayfasında |
-| `kimya/karbonat.webp` | [Fotoğraf 3693296](https://www.pexels.com/photo/3693296/) | sayfasında |
+| `restoran/film.mp4`, `film-en.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` (telefondaki menü kendi sayfamızdan) | [Video 34556308](https://www.pexels.com/video/34556308/), [Video 34556296](https://www.pexels.com/video/34556296/), [Video 19121680](https://www.pexels.com/video/19121680/), [Video 8477404](https://www.pexels.com/video/8477404/), [Video 8588704](https://www.pexels.com/video/8588704/), [Video 35636124](https://www.pexels.com/video/35636124/) | sayfalarında |
+| `guzellik/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 3996968](https://www.pexels.com/video/3996968/), [Video 6502872](https://www.pexels.com/video/6502872/), [Video 3997176](https://www.pexels.com/video/3997176/), [Video 6501913](https://www.pexels.com/video/6501913/), [Video 8956148](https://www.pexels.com/video/8956148/), [Video 7281027](https://www.pexels.com/video/7281027/) | sayfalarında |
+| `perakende/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 28000739](https://www.pexels.com/video/28000739/), [Video 9363591](https://www.pexels.com/video/9363591/), [Video 9733033](https://www.pexels.com/video/9733033/), [Video 6610397](https://www.pexels.com/video/6610397/), `perakende/tepsi.webp`, [Fotoğraf 7674567](https://www.pexels.com/photo/7674567/) | sayfalarında |
+| `klinik/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 6763242](https://www.pexels.com/video/6763242/), [Video 7803460](https://www.pexels.com/video/7803460/), [Video 7803489](https://www.pexels.com/video/7803489/), [Video 6630462](https://www.pexels.com/video/6630462/), [Video 4489274](https://www.pexels.com/video/4489274/), [Fotoğraf 3812740](https://www.pexels.com/photo/3812740/) | sayfalarında |
+| `emlak/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 41352477](https://www.pexels.com/video/41352477/), [Video 35308496](https://www.pexels.com/video/35308496/), [Video 34231477](https://www.pexels.com/video/34231477/), [Video 10135236](https://www.pexels.com/video/10135236/), [Video 10135156](https://www.pexels.com/video/10135156/) | sayfalarında |
+| `turizm/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 39180949](https://www.pexels.com/video/39180949/), [Video 27465974](https://www.pexels.com/video/27465974/), [Fotoğraf 15692775](https://www.pexels.com/photo/15692775/), [Video 12701412](https://www.pexels.com/video/12701412/), [Fotoğraf 8158003](https://www.pexels.com/photo/8158003/) | sayfalarında |
+| `kimya/sitrik.webp` | [Fotoğraf 7717461](https://www.pexels.com/photo/7717461/) | sayfasında |
+| `kimya/kostik.webp` | [Fotoğraf 7717461](https://www.pexels.com/photo/7717461/) | sayfasında |
+| `kimya/benzoat.webp` | [Fotoğraf 7717461](https://www.pexels.com/photo/7717461/) | sayfasında |
+| `kimya/karbonat.webp` | [Fotoğraf 8107991](https://www.pexels.com/photo/8107991/) | sayfasında |
 | `kimya/titan.webp` | [Fotoğraf 7110136](https://www.pexels.com/photo/7110136/) | sayfasında |
-| `kimya/kalsit.webp` | [Fotoğraf 5734741](https://www.pexels.com/photo/5734741/) | sayfasında |
+| `kimya/kalsit.webp` | [Fotoğraf 17236203](https://www.pexels.com/photo/17236203/) | sayfasında |
 | `kimya/gliserin.webp` | [Fotoğraf 6496467](https://www.pexels.com/photo/6496467/) | sayfasında |
-| `kimya/sles.webp` | [Fotoğraf 4465831](https://www.pexels.com/photo/4465831/) | sayfasında |
-| `kimya/hint.webp` | [Fotoğraf 3737651](https://www.pexels.com/photo/3737651/) | sayfasında |
-| `uretim/zeytin.webp` | [Fotoğraf 6690197](https://www.pexels.com/photo/6690197/) | sayfasında |
-| `uretim/defne.webp` | [Fotoğraf 7032143](https://www.pexels.com/photo/7032143/) | sayfasında |
-| `uretim/lavanta.webp` | [Fotoğraf 3940337](https://www.pexels.com/photo/3940337/) | sayfasında |
-| `uretim/gul.webp` | [Fotoğraf 7055165](https://www.pexels.com/photo/7055165/) | sayfasında |
-| `uretim/komur.webp` | [Fotoğraf 6621471](https://www.pexels.com/photo/6621471/) | sayfasında |
-| `uretim/keci.webp` | [Fotoğraf 7814773](https://www.pexels.com/photo/7814773/) | sayfasında |
-| `uretim/sivi.webp` | [Fotoğraf 7796467](https://www.pexels.com/photo/7796467/) | sayfasında |
-| `uretim/kutu.webp` | [Fotoğraf 10155373](https://www.pexels.com/photo/10155373/) | sayfasında |
-| `uretim/set.webp` | [Fotoğraf 7500291](https://www.pexels.com/photo/7500291/) | sayfasında |
-| `uretim/dizi.webp` | [Fotoğraf 7173554](https://www.pexels.com/photo/7173554/) | sayfasında |
-| `uretim/paket.webp` | [Fotoğraf 8014392](https://www.pexels.com/photo/8014392/) | sayfasında |
-| `uretim/kesim.webp` | [Fotoğraf 3735152](https://www.pexels.com/photo/3735152/) | sayfasında |
-| `uretim/tepsi.webp` | [Fotoğraf 9475427](https://www.pexels.com/photo/9475427/) | sayfasında |
-| `kimya/raf.mp4`, `kimya/raf-ilk.webp` | [Video 31751344](https://www.pexels.com/video/31751344/) | sayfasında |
+| `kimya/sles.webp` | [Fotoğraf 6496467](https://www.pexels.com/photo/6496467/) | sayfasında |
+| `kimya/hint.webp` | [Fotoğraf 4465831](https://www.pexels.com/photo/4465831/) | sayfasında |
+| Dokuz kimya ürününün konduğu cam kap | [Fotoğraf 10187642](https://www.pexels.com/photo/10187642/) | sayfasında |
+| `kimya/giris.webp` | [Fotoğraf 4487423](https://www.pexels.com/photo/4487423/) | sayfasında |
+| `kimya/hikmet.webp` | [Fotoğraf 40409553](https://www.pexels.com/photo/40409553/) | sayfasında |
+| `kimya/nesrin.webp` | [Fotoğraf 3783725](https://www.pexels.com/photo/3783725/) | sayfasında |
+| `kimya/volkan.webp` | [Fotoğraf 40895111](https://www.pexels.com/photo/40895111/) | sayfasında |
+| `kimya/kenan.webp` | [Fotoğraf 6720513](https://www.pexels.com/photo/6720513/) | sayfasında |
+| `kimya/riza.webp` | [Fotoğraf 4483940](https://www.pexels.com/photo/4483940/) | sayfasında |
+| `kimya/aysun.webp` | [Fotoğraf 4031690](https://www.pexels.com/photo/4031690/) | sayfasında |
+| `kimya/mola.webp` | [Fotoğraf 4483612](https://www.pexels.com/photo/4483612/) | sayfasında |
+| `kimya/ustten.webp` | [Fotoğraf 4481528](https://www.pexels.com/photo/4481528/) | sayfasında |
+| `kimya/karton.webp` | [Fotoğraf 479450](https://www.pexels.com/photo/479450/) | sayfasında |
+| `kimya/cuval.webp` | [Fotoğraf 18358732](https://www.pexels.com/photo/18358732/) | sayfasında |
+| `kimya/varil-tek.webp` | [Fotoğraf 20379378](https://www.pexels.com/photo/20379378/) | sayfasında |
 | `kimya/numune.mp4`, `kimya/numune-ilk.webp` | [Video 8490213](https://www.pexels.com/video/8490213/) | sayfasında |
-| `kimya/siseler.mp4`, `kimya/siseler-ilk.webp` | [Video 10598760](https://www.pexels.com/video/10598760/) | sayfasında |
-| `kimya/yukleme.mp4`, `kimya/yukleme-ilk.webp` | [Video 37651089](https://www.pexels.com/video/37651089/) | sayfasında |
-| `uretim/kalip.mp4`, `uretim/kalip-ilk.webp` | [Video 6693710](https://www.pexels.com/video/6693710/) | sayfasında |
-| `uretim/yag.mp4`, `uretim/yag-ilk.webp` | [Video 25745549](https://www.pexels.com/video/25745549/) | sayfasında |
 | `uretim/kopuk.mp4`, `uretim/kopuk-ilk.webp` | [Video 7815793](https://www.pexels.com/video/7815793/) | sayfasında |
-| `uretim/el.mp4`, `uretim/el-ilk.webp` | [Video 5420470](https://www.pexels.com/video/5420470/) | sayfasında |
-| `kimya/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 30282132](https://www.pexels.com/video/30282132/), [Video 31751344](https://www.pexels.com/video/31751344/), [Video 10598760](https://www.pexels.com/video/10598760/), [Video 8490213](https://www.pexels.com/video/8490213/), [Video 16971219](https://www.pexels.com/video/16971219/), `kimya/varil.webp` | sayfalarında |
-| `uretim/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 25745549](https://www.pexels.com/video/25745549/), [Video 5420470](https://www.pexels.com/video/5420470/), [Video 7815793](https://www.pexels.com/video/7815793/), [Video 7250832](https://www.pexels.com/video/7250832/), [Video 7815843](https://www.pexels.com/video/7815843/), `uretim/set.webp` | sayfalarında |
+| `kimya/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 30282132](https://www.pexels.com/video/30282132/), [Video 31751344](https://www.pexels.com/video/31751344/), [Video 10598760](https://www.pexels.com/video/10598760/), [Video 8490213](https://www.pexels.com/video/8490213/), [Video 16971219](https://www.pexels.com/video/16971219/), `kimya/varil.webp` | sayfalarında |
+| `uretim/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 25745549](https://www.pexels.com/video/25745549/), [Video 7815793](https://www.pexels.com/video/7815793/), [Fotoğraf 12098786](https://www.pexels.com/photo/12098786/), ori'nin üç boyutlu çizimleri | sayfasında, ori |
 | `oto/usta.webp` | [Fotoğraf 6870324](https://www.pexels.com/photo/6870324/) | sayfasında |
-| `oto/yag.webp` | [Fotoğraf 13065693](https://www.pexels.com/photo/13065693/) | sayfasında |
+| `oto/kapak.webp` | [Fotoğraf 6870303](https://www.pexels.com/photo/6870303/) | sayfasında |
+| `oto/is-bakim.webp` | [Fotoğraf 6870297](https://www.pexels.com/photo/6870297/) | sayfasında |
+| `oto/is-fren.webp` | [Fotoğraf 6870299](https://www.pexels.com/photo/6870299/) | sayfasında |
+| `oto/is-ariza.webp` | [Fotoğraf 6870317](https://www.pexels.com/photo/6870317/) | sayfasında |
+| `oto/is-aku.webp` | [Fotoğraf 13065692](https://www.pexels.com/photo/13065692/) | sayfasında |
+| `oto/is-alt.webp` | [Fotoğraf 8986101](https://www.pexels.com/photo/8986101/) | sayfasında |
+| `oto/is-lastik.webp` | [Fotoğraf 6870330](https://www.pexels.com/photo/6870330/) | sayfasında |
+| `oto/is-klima.webp` | [Fotoğraf 6870305](https://www.pexels.com/photo/6870305/) | sayfasında |
+| `oto/is-egzoz.webp` | [Fotoğraf 8985613](https://www.pexels.com/photo/8985613/) | sayfasında |
+| `oto/is-motor.webp` | [Fotoğraf 8985457](https://www.pexels.com/photo/8985457/) | sayfasında |
+| `oto/isik.webp` | [Fotoğraf 6870312](https://www.pexels.com/photo/6870312/) | sayfasında |
+| `oto/murat.webp` | [Fotoğraf 8986129](https://www.pexels.com/photo/8986129/) | sayfasında |
 | `oto/motor.webp` | [Fotoğraf 8478228](https://www.pexels.com/photo/8478228/) | sayfasında |
-| `oto/fren.webp` | [Fotoğraf 40300577](https://www.pexels.com/photo/40300577/) | sayfasında |
-| `oto/lift.webp` | [Fotoğraf 8985701](https://www.pexels.com/photo/8985701/) | sayfasında |
-| `oto/lastik.webp` | [Fotoğraf 8986130](https://www.pexels.com/photo/8986130/) | sayfasında |
-| `oto/gece.webp` | [Fotoğraf 28984510](https://www.pexels.com/photo/28984510/) | sayfasında |
-| `oto/detay.webp` | [Fotoğraf 8478259](https://www.pexels.com/photo/8478259/) | sayfasında |
-| `oto/filtre.webp` | [Fotoğraf 36044141](https://www.pexels.com/photo/36044141/) | sayfasında |
-| `spor/reformer.webp` | [Fotoğraf 8769163](https://www.pexels.com/photo/8769163/) | sayfasında |
-| `spor/salon1.webp` | [Fotoğraf 25596679](https://www.pexels.com/photo/25596679/) | sayfasında |
-| `spor/salon2.webp` | [Fotoğraf 25596683](https://www.pexels.com/photo/25596683/) | sayfasında |
-| `spor/salon5.webp` | [Fotoğraf 25599839](https://www.pexels.com/photo/25599839/) | sayfasında |
-| `spor/karanlik.webp` | [Fotoğraf 11036673](https://www.pexels.com/photo/11036673/) | sayfasında |
 | `spor/yoga.webp` | [Fotoğraf 8436464](https://www.pexels.com/photo/8436464/) | sayfasında |
-| `spor/egitmen2.webp` | [Fotoğraf 6339344](https://www.pexels.com/photo/6339344/) | sayfasında |
-| `kurs/konusma.webp` | [Fotoğraf 6503100](https://www.pexels.com/photo/6503100/) | sayfasında |
+| `spor/derya-onur.webp` | [Fotoğraf 6111616](https://www.pexels.com/photo/6111616/) | sayfasında |
+| `spor/derya.webp` | [Fotoğraf 6111594](https://www.pexels.com/photo/6111594/) | sayfasında |
+| `spor/emir.webp` | [Fotoğraf 8436554](https://www.pexels.com/photo/8436554/) | sayfasında |
+| `spor/nehir.webp` | [Fotoğraf 8436557](https://www.pexels.com/photo/8436557/) | sayfasında |
+| `spor/nehir-sohbet.webp` | [Fotoğraf 8436557](https://www.pexels.com/photo/8436557/) | sayfasında |
+| `spor/altmis.webp` | [Fotoğraf 8436555](https://www.pexels.com/photo/8436555/) | sayfasında |
+| `spor/matlar.webp` | [Fotoğraf 8436574](https://www.pexels.com/photo/8436574/) | sayfasında |
+| `spor/birebir.webp` | [Fotoğraf 6111620](https://www.pexels.com/photo/6111620/) | sayfasında |
+| `spor/berk.webp` | [Fotoğraf 8436562](https://www.pexels.com/photo/8436562/) | sayfasında |
+| `spor/uclu.webp` | [Fotoğraf 8436544](https://www.pexels.com/photo/8436544/) | sayfasında |
+| `spor/derya-not.webp` | [Fotoğraf 6111610](https://www.pexels.com/photo/6111610/) | sayfasında |
 | `kurs/ders.webp` | [Fotoğraf 6503155](https://www.pexels.com/photo/6503155/) | sayfasında |
 | `kurs/ogretmen1.webp` | [Fotoğraf 4920887](https://www.pexels.com/photo/4920887/) | sayfasında |
-| `dugun/bahce.webp` | [Fotoğraf 28976221](https://www.pexels.com/photo/28976221/) | sayfasında |
-| `dugun/uzun2.webp` | [Fotoğraf 19986477](https://www.pexels.com/photo/19986477/) | sayfasında |
-| `dugun/salon.webp` | [Fotoğraf 26975888](https://www.pexels.com/photo/26975888/) | sayfasında |
-| `dugun/tabak.webp` | [Fotoğraf 12876507](https://www.pexels.com/photo/12876507/) | sayfasında |
-| `dugun/masa2.webp` | [Fotoğraf 12876404](https://www.pexels.com/photo/12876404/) | sayfasında |
-| `dugun/sandalye.webp` | [Fotoğraf 10633534](https://www.pexels.com/photo/10633534/) | sayfasında |
-| `dugun/pasta.webp` | [Fotoğraf 15964967](https://www.pexels.com/photo/15964967/) | sayfasında |
-| `dugun/cift.webp` | [Fotoğraf 14148087](https://www.pexels.com/photo/14148087/) | sayfasında |
+| `kurs/pelin.webp` | [Fotoğraf 6502818](https://www.pexels.com/photo/6502818/) | sayfasında |
+| `kurs/naomi.webp` | [Fotoğraf 8423062](https://www.pexels.com/photo/8423062/) | sayfasında |
+| `kurs/naomi-ders.webp` | [Fotoğraf 8423065](https://www.pexels.com/photo/8423065/) | sayfasında |
+| `kurs/emre.webp` | [Fotoğraf 5756570](https://www.pexels.com/photo/5756570/) | sayfasında |
+| `kurs/sinif.webp` | [Fotoğraf 5756567](https://www.pexels.com/photo/5756567/) | sayfasında |
+| `kurs/nermin.webp` | [Fotoğraf 5756569](https://www.pexels.com/photo/5756569/) | sayfasında |
+| `dugun/salon.webp` | [Fotoğraf 28976224](https://www.pexels.com/photo/28976224/) | sayfasında |
+| `dugun/giris.webp` | [Fotoğraf 6119578](https://www.pexels.com/photo/6119578/) | sayfasında |
+| `dugun/dede.webp` | [Fotoğraf 40546229](https://www.pexels.com/photo/40546229/) | sayfasında |
+| `dugun/dede2.webp` | [Fotoğraf 40546227](https://www.pexels.com/photo/40546227/) | sayfasında |
+| `dugun/leyla.webp` | [Fotoğraf 26087458](https://www.pexels.com/photo/26087458/) | sayfasında |
+| `dugun/uzum.webp` | [Fotoğraf 13996552](https://www.pexels.com/photo/13996552/) | sayfasında |
+| `dugun/bag.webp` | [Fotoğraf 39397446](https://www.pexels.com/photo/39397446/) | sayfasında |
+| `dugun/masa.webp` | [Fotoğraf 32179375](https://www.pexels.com/photo/32179375/) | sayfasında |
+| `dugun/sundurma.webp` | [Fotoğraf 31985706](https://www.pexels.com/photo/31985706/) | sayfasında |
+| `dugun/kurulum.webp` | [Fotoğraf 31985703](https://www.pexels.com/photo/31985703/) | sayfasında |
+| `dugun/nikah.webp` | [Fotoğraf 36723064](https://www.pexels.com/photo/36723064/) | sayfasında |
+| `dugun/gece.webp` | [Fotoğraf 37435507](https://www.pexels.com/photo/37435507/) | sayfasında |
+| `dugun/meze.webp` | [Fotoğraf 17256179](https://www.pexels.com/photo/17256179/) | sayfasında |
+| `dugun/ekmek.webp` | [Fotoğraf 30705939](https://www.pexels.com/photo/30705939/) | sayfasında |
+| `dugun/tadim.webp` | [Fotoğraf 15283448](https://www.pexels.com/photo/15283448/) | sayfasında |
+| `dugun/avlu.webp` | [Fotoğraf 31985704](https://www.pexels.com/photo/31985704/) | sayfasında |
+| `dugun/mantar-1…5.webp`, `dugun/mantar-cift.webp` | [Fotoğraf 9958000](https://www.pexels.com/photo/9958000/) | masa planında, mantarlar tek tek kesildi |
+| `dugun/siluet.webp` | [Fotoğraf 36606226](https://www.pexels.com/photo/36606226/) | gökyüzü şeridinde, bağ kazıklarının karaltısı |
 | `oto/acilis.mp4`, `oto/acilis-ilk.webp` | [Video 8987066](https://www.pexels.com/video/8987066/) | sayfasında |
 | `oto/fren-v.mp4`, `oto/fren-v-ilk.webp` | [Video 6870344](https://www.pexels.com/video/6870344/) | sayfasında |
-| `oto/el.mp4`, `oto/el-ilk.webp` | [Video 8469674](https://www.pexels.com/video/8469674/) | sayfasında |
 | `spor/acilis.mp4`, `spor/acilis-ilk.webp` | [Video 8480553](https://www.pexels.com/video/8480553/) | sayfasında |
-| `spor/salon-v.mp4`, `spor/salon-v-ilk.webp` | [Video 35576710](https://www.pexels.com/video/35576710/) | sayfasında |
 | `spor/ders.mp4`, `spor/ders-ilk.webp` | [Video 6023223](https://www.pexels.com/video/6023223/) | sayfasında |
-| `spor/nefes.mp4`, `spor/nefes-ilk.webp` | [Video 6111088](https://www.pexels.com/video/6111088/) | sayfasında |
-| `kurs/acilis.mp4`, `kurs/acilis-ilk.webp` | [Video 6672618](https://www.pexels.com/video/6672618/) | sayfasında |
-| `kurs/sohbet.mp4`, `kurs/sohbet-ilk.webp` | [Video 8199379](https://www.pexels.com/video/8199379/) | sayfasında |
-| `dugun/acilis.mp4`, `dugun/acilis-ilk.webp` | [Video 32009248](https://www.pexels.com/video/32009248/) | sayfasında |
 | `dugun/dans-v.mp4`, `dugun/dans-v-ilk.webp` | [Video 31252870](https://www.pexels.com/video/31252870/) | sayfasında |
-| `dugun/masa-v.mp4`, `dugun/masa-v-ilk.webp` | [Video 35256140](https://www.pexels.com/video/35256140/) | sayfasında |
-| `oto/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 37451902](https://www.pexels.com/video/37451902/), [Fotoğraf 6870324](https://www.pexels.com/photo/6870324/), [Video 8469674](https://www.pexels.com/video/8469674/), [Video 6870344](https://www.pexels.com/video/6870344/), [Video 6870347](https://www.pexels.com/video/6870347/), [Fotoğraf 28984510](https://www.pexels.com/photo/28984510/) | sayfalarında |
-| `spor/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 35576710](https://www.pexels.com/video/35576710/), [Video 8480553](https://www.pexels.com/video/8480553/), [Video 6023223](https://www.pexels.com/video/6023223/), [Video 6111088](https://www.pexels.com/video/6111088/), [Fotoğraf 25596683](https://www.pexels.com/photo/25596683/), [Fotoğraf 8769163](https://www.pexels.com/photo/8769163/) | sayfalarında |
-| `kurs/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Video 8199379](https://www.pexels.com/video/8199379/), [Fotoğraf 5527539](https://www.pexels.com/photo/5527539/), [Fotoğraf 6503133](https://www.pexels.com/photo/6503133/), [Video 6672618](https://www.pexels.com/video/6672618/), [Fotoğraf 4920853](https://www.pexels.com/photo/4920853/), [Video 5531143](https://www.pexels.com/video/5531143/) | sayfalarında |
-| `dugun/film.mp4`, `film-kucuk.mp4`, `film-1..6.webp` | [Fotoğraf 19986468](https://www.pexels.com/photo/19986468/), [Video 35256140](https://www.pexels.com/video/35256140/), [Video 34519848](https://www.pexels.com/video/34519848/), [Fotoğraf 15964967](https://www.pexels.com/photo/15964967/), [Video 31252870](https://www.pexels.com/video/31252870/), [Video 32009248](https://www.pexels.com/video/32009248/) | sayfalarında |
+| `oto/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 37451902](https://www.pexels.com/video/37451902/), [Fotoğraf 6870324](https://www.pexels.com/photo/6870324/), [Video 8469674](https://www.pexels.com/video/8469674/), [Video 6870344](https://www.pexels.com/video/6870344/), [Video 6870347](https://www.pexels.com/video/6870347/), [Fotoğraf 28984510](https://www.pexels.com/photo/28984510/) | sayfalarında |
+| `spor/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 35576710](https://www.pexels.com/video/35576710/), [Video 8480553](https://www.pexels.com/video/8480553/), [Video 6023223](https://www.pexels.com/video/6023223/), [Video 6111088](https://www.pexels.com/video/6111088/), [Fotoğraf 25596683](https://www.pexels.com/photo/25596683/), [Fotoğraf 8769163](https://www.pexels.com/photo/8769163/) | sayfalarında |
+| `kurs/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Video 8199379](https://www.pexels.com/video/8199379/), [Fotoğraf 5527539](https://www.pexels.com/photo/5527539/), [Fotoğraf 6503133](https://www.pexels.com/photo/6503133/), [Video 6672618](https://www.pexels.com/video/6672618/), [Fotoğraf 4920853](https://www.pexels.com/photo/4920853/), [Video 5531143](https://www.pexels.com/video/5531143/) | sayfalarında |
+| `dugun/film.mp4`, `film-kucuk.mp4`, `film-1.webp`, `film-kareler.webp` | [Fotoğraf 19986468](https://www.pexels.com/photo/19986468/), [Video 35256140](https://www.pexels.com/video/35256140/), [Video 34519848](https://www.pexels.com/video/34519848/), [Fotoğraf 15964967](https://www.pexels.com/photo/15964967/), [Video 31252870](https://www.pexels.com/video/31252870/), [Video 32009248](https://www.pexels.com/video/32009248/) | sayfalarında |
 
 `vitrin-*.webp` ve `paylasim.jpg` sitenin kendi ekran görüntüleridir.
 

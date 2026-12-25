@@ -1,5 +1,6 @@
-// ---------- Dil (TR / EN) ----------
-// Türkçe metinler doğrudan index.html içinde durur; İngilizce karşılıklar burada.
+// ---------- Metinler ----------
+// Türkçesi doğrudan index.html içinde, İngilizcesi burada; Rusçası ve Arapçası dil/site.ru.js ve dil/site.ar.js içinde.
+const { L } = ORI_DIL;
 const EN = {
   'meta.title': 'ori | Websites, business software and video ads',
   'meta.description': 'We build websites, control panels, online shops and video ads for businesses. Try working demos for twelve industries.',
@@ -18,7 +19,7 @@ const EN = {
   'services.lead': 'You can just have a website made, or have us do all of it.',
 
   's1.title': 'Websites',
-  's1.text': 'Customers open it on their phone, find what they need and place an order or booking themselves. In more than one language if you like.',
+  's1.text': 'Customers open it on their phone, find what they need and place an order or booking themselves. If you like, it comes in Turkish, English, Russian and Arabic.',
   's1.link': 'Browse sample sites <span>↗</span>',
 
   's2.title': 'Control panels and software',
@@ -118,7 +119,6 @@ const TR_EXTRA = {
   'mail.project': 'Proje'
 };
 
-const STORAGE_KEY = 'ori-lang';
 const metaDesc = document.querySelector('meta[name="description"]');
 const ogTitle = document.querySelector('meta[property="og:title"]');
 const ogDesc = document.querySelector('meta[property="og:description"]');
@@ -132,57 +132,23 @@ phNodes.forEach(n => { n.dataset.trPh = n.placeholder; });
 ariaNodes.forEach(n => { n.dataset.trAria = n.getAttribute('aria-label'); });
 const TR_META = { title: document.title, description: metaDesc.content, ogTitle: ogTitle.content, ogDescription: ogDesc.content };
 
-let currentLang = 'tr';
-const t = key => (currentLang === 'en' ? EN[key] : TR_EXTRA[key]) ?? key;
+const t = key => L(TR_EXTRA[key], EN[key]);
 
-function detectLanguage() {
-  // 1) Bağlantıda ?lang=en / ?lang=tr varsa onu kullan
-  const fromUrl = new URLSearchParams(location.search).get('lang');
-  if (fromUrl === 'tr' || fromUrl === 'en') return fromUrl;
-  // 2) Ziyaretçi daha önce menüden seçtiyse onu hatırla
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'tr' || saved === 'en') return saved;
-  } catch (e) { /* depolama kapalı olabilir */ }
-  // 3) Konum: Türkiye saat dilimindeyse Türkçe
-  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
-  if (tz === 'Europe/Istanbul' || tz === 'Asia/Istanbul') return 'tr';
-  // 4) Tarayıcı dili Türkçeyse Türkçe, diğer herkes için İngilizce
-  const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-  return langs.some(l => /^tr\b/i.test(l)) ? 'tr' : 'en';
-}
+function ciz() {
+  textNodes.forEach(n => { n.innerHTML = L(n.dataset.tr, EN[n.dataset.i18n]); });
+  phNodes.forEach(n => { n.placeholder = L(n.dataset.trPh, EN[n.dataset.i18nPh]); });
+  ariaNodes.forEach(n => { n.setAttribute('aria-label', L(n.dataset.trAria, EN[n.dataset.i18nAria])); });
+  // Demolardan ekran görüntüleri: gorseller/oto/vitrin-panel-tr.webp
+  document.querySelectorAll('img[data-shot]').forEach(n => { n.src = n.src.replace(/-[a-z]{2}\.webp$/, `-${ORI_DIL.kod}.webp`); });
 
-function applyLanguage(lang) {
-  currentLang = lang === 'en' ? 'en' : 'tr';
-  const en = currentLang === 'en';
-  document.documentElement.lang = currentLang;
+  document.title = L(TR_META.title, EN['meta.title']);
+  metaDesc.content = L(TR_META.description, EN['meta.description']);
+  ogTitle.content = L(TR_META.ogTitle, EN['meta.title']);
+  ogDesc.content = L(TR_META.ogDescription, EN['meta.ogDescription']);
 
-  textNodes.forEach(n => { n.innerHTML = en ? (EN[n.dataset.i18n] ?? n.dataset.tr) : n.dataset.tr; });
-  phNodes.forEach(n => { n.placeholder = en ? (EN[n.dataset.i18nPh] ?? n.dataset.trPh) : n.dataset.trPh; });
-  document.querySelectorAll('img[data-shot]').forEach(n => { n.src = n.src.replace(/-(tr|en)\.webp$/, `-${currentLang}.webp`); });
-  ariaNodes.forEach(n => { n.setAttribute('aria-label', en ? (EN[n.dataset.i18nAria] ?? n.dataset.trAria) : n.dataset.trAria); });
-
-  document.title = en ? EN['meta.title'] : TR_META.title;
-  metaDesc.content = en ? EN['meta.description'] : TR_META.description;
-  ogTitle.content = en ? EN['meta.title'] : TR_META.ogTitle;
-  ogDesc.content = en ? EN['meta.ogDescription'] : TR_META.ogDescription;
-
-  oriMenu(currentLang);
-
-  document.querySelectorAll('.lang-switch button').forEach(b => {
-    b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang));
-  });
+  oriMenu();
   document.getElementById('formStatus').textContent = '';
 }
-
-document.querySelectorAll('.lang-switch button').forEach(button => {
-  button.addEventListener('click', () => {
-    applyLanguage(button.dataset.lang);
-    try { localStorage.setItem(STORAGE_KEY, currentLang); } catch (e) { /* yoksay */ }
-  });
-});
-
-applyLanguage(detectLanguage());
 
 // ---------- İletişim formu ----------
 const contactForm = document.getElementById('contactForm');
@@ -231,14 +197,12 @@ const DEMO_SECTORS = {
   kurs: ['Kurs merkezi', 'Course centre'],
   dugun: ['Düğün & davet mekânı', 'Wedding venue']
 };
-const [demoSector, demoKind] = (new URLSearchParams(location.search).get('demo') || '').split('-');
-if (Object.hasOwn(DEMO_SECTORS, demoSector)) {
-  const site = demoKind === 'site';
-  const [tr, en] = DEMO_SECTORS[demoSector];
-  document.getElementById('service').selectedIndex = site ? 0 : 1;
-  document.getElementById('message').value = currentLang === 'en'
-    ? `I tried your ${en} demo and would like something similar for my business.\n`
-    : `${tr} demonuzu gezdim, işletmem için benzerini istiyorum.\n`;
+function demodanGelen() {
+  const [sektor, tur] = (new URLSearchParams(location.search).get('demo') || '').split('-');
+  if (!Object.hasOwn(DEMO_SECTORS, sektor)) return;
+  const [tr, en] = DEMO_SECTORS[sektor];
+  document.getElementById('service').selectedIndex = tur === 'site' ? 0 : 1;
+  document.getElementById('message').value = L(`${tr} demonuzu gezdim, işletmem için benzerini istiyorum.\n`, `I tried your ${en} demo and would like something similar for my business.\n`);
 }
 
 // Açılıştaki video: hareket azaltma açıksa ya da ekranda değilse oynamaz
@@ -254,4 +218,10 @@ viewSwitch.addEventListener('click', e => {
   if (!b) return;
   viewSwitch.querySelectorAll('button').forEach(n => n.setAttribute('aria-pressed', String(n === b)));
   document.querySelector('.approach-art').dataset.gor = b.dataset.gor;
+});
+
+ORI_DIL.hazirsa(() => { ciz(); demodanGelen(); });
+document.querySelector('.lang-switch').addEventListener('click', e => {
+  const b = e.target.closest('[data-lang]');
+  if (b) ORI_DIL.sec(b.dataset.lang, ciz);
 });

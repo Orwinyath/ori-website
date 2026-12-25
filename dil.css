@@ -1,0 +1,29 @@
+/* Dil menüsü, Rusça ve Arapça yazılar, sağdan sola düzen. Ana sayfa, demo vitrini ve bütün demolar kullanır.
+   Stiller yön adıyla değil baş/son diye yazılır (margin-inline-start gibi); Arapçada kendiliğinden döner.
+   Dönmeyen değerler (kaydırma, açı, geçiş) --yon ile çarpılır: 1 soldan sağa, -1 sağdan sola. */
+:root{--yon:1}[dir=rtl]{--yon:-1}
+.dil-bekle body{visibility:hidden}
+
+/* ---------- Menü ---------- */
+.dil-sec{position:relative;color:#d3d5dd;font:500 15px 'DM Sans',Onest,'IBM Plex Sans Arabic',sans-serif}
+.dil-sec summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;border-radius:9px;cursor:pointer;list-style:none;font-size:14px;font-weight:700;transition:background .2s,color .2s}.dil-sec summary::-webkit-details-marker{display:none}
+.dil-sec summary:hover,.dil-sec[open] summary{background:#20232e;color:#fff}
+.dil-sec svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dil-sec ul{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:5;min-width:168px;margin:0;padding:6px;list-style:none;border:1px solid #ffffff1f;border-radius:13px;background:#12141c;box-shadow:0 24px 60px #000c;animation:dil-in .16s ease-out}
+.dil-sec li button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:0 13px;border:0;border-radius:8px;background:none;color:#d3d5dd;font:inherit;font-size:16px;text-align:start;cursor:pointer}
+.dil-sec li button:hover{background:#ffffff12;color:#fff}.dil-sec li [aria-pressed=true]{color:#fff;font-weight:700}
+.dil-sec li [aria-pressed=true]::after{content:'';width:8px;height:8px;border-radius:50%;background:#a88bff}
+.dil-sec :focus-visible{outline:2px solid #a88bff;outline-offset:2px}
+@keyframes dil-in{from{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.dil-sec ul{animation:none}}
+
+/* ---------- Rusça ---------- */
+/* Gün ve ay adları küçük harfle gelir; panel başlığının başında büyük olsun. */
+html:lang(ru) .p-bas :is(h1,p)::first-letter{text-transform:uppercase}
+
+/* ---------- Arapça ---------- */
+/* Harfler bitişik yazılır: aralık açmak ya da eğmek kelimeyi bozar (markaların Latin harfli logosu dışında). Üst ve alt işaretler için satırlar daha açıktır. */
+html:lang(ar) :not([class*=-logo],[class*=-logo] *){letter-spacing:normal!important;font-style:normal!important;text-transform:none!important}
+html:lang(ar) :is(h1,h2,h3,h4){line-height:1.36!important}
+/* Yön gösteren simgeler */
+.yonlu{display:inline-block}[dir=rtl] .yonlu{scale:-1 1}
