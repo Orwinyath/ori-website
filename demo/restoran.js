@@ -272,7 +272,7 @@ const karekod = (() => {
   };
 })();
 // Karekod, sitenin yayındaki adresini taşır; telefonla okutulunca menü o masayla açılır
-const YAYIN = 'https://orwinyath.github.io/ori-website/demo/restoran.html';
+const YAYIN = 'https://ori.software/demo/restoran.html';
 const menuAdresi = ({ dukkan, masa }) => `${/^https:\/\/[^/]*(github\.io|ori\.software)\//.test(location.href) ? location.origin + location.pathname : YAYIN}?masa=${masa}${dukkan ? `&dukkan=${DUKKAN[dukkan][4]}` : ''}`;
 const karekodSvg = yeri => { const k = karekod(menuAdresi(yeri)), n = k.length, { masa } = yeri; return `<svg class="kb-karekod" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="${L(`Masa ${masa} karekodu`, `QR code for table ${masa}`)}"><path d="${k.map((r, y) => r.map((x, z) => (x ? `M${z} ${y}h1v1h-1z` : '')).join('')).join('')}"/></svg>`; };
 
