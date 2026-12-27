@@ -2,7 +2,7 @@
 // Sayfanın kodu, dil her değiştiğinde oriMenu() çağırır.
 const oriMenu = (() => {
   const { L } = ORI_DIL;
-  const POSTA = 'orwinyath@gmail.com';
+  const POSTA = 'info@ori.software';
   const SEKTOR = [
     ['restoran', 'Kor Burger', 'Restoran', 'Restaurants'],
     ['guzellik', 'Ayna', 'Güzellik', 'Beauty'],

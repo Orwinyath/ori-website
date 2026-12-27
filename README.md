@@ -24,7 +24,7 @@ ori için hazırlanmış, dört dilli (Türkçe, İngilizce, Rusça, Arapça), r
 
 ## Yayına almadan önce düzenleyin
 
-İletişim adresi `orwinyath@gmail.com`. Değiştirmek için `script.js` ve `index.html` içinde bu adresi aratıp hepsini güncelleyin.
+İletişim adresi `info@ori.software`. Gelen mailler Name.com yönlendirmesiyle iletilir. Adresi değiştirmek için `index.html`, `menu.js`, `script.js`, `dil/site.ru.js` ve `dil/site.ar.js` içinde aratıp hepsini güncelleyin, `?v=` sayılarını da artırın.
 
 İletişim formu bir backend kullanmaz; ziyaretçinin varsayılan e-posta uygulamasında doldurulmuş bir e-posta taslağı açar. E-posta uygulaması olmayanlar "Mesajı kopyala" butonunu kullanabilir. Gerçek sunucu taraflı form gönderimi için Formspree, Netlify Forms veya kendi API'niz entegre edilebilir.
 
