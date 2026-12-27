@@ -88,11 +88,11 @@ const EN = {
   'form.message': 'Tell us about your business and what you need',
   'form.messagePh': 'For example: we take orders by phone and want to take them online too.',
   'form.submit': 'Send message <span>↗</span>',
-  'form.note': 'Your message opens ready to send in your email app. If you don’t have one, copy it and send it to orwinyath@gmail.com.',
+  'form.note': 'Your message opens ready to send in your email app. If you don’t have one, copy it and send it to info@ori.software.',
   'form.copy': 'Copy message',
   'form.status': 'Opening your email app...',
-  'form.copied': 'Message copied. Send it to orwinyath@gmail.com.',
-  'form.copyFailed': 'Could not copy. Please write to orwinyath@gmail.com.',
+  'form.copied': 'Message copied. Send it to info@ori.software.',
+  'form.copyFailed': 'Could not copy. Please write to info@ori.software.',
 
   'opt.ai': 'AI assistant',
   'opt.software': 'Control panel or software',
@@ -110,8 +110,8 @@ const EN = {
 
 const TR_EXTRA = {
   'form.status': 'E-posta uygulamanız açılıyor...',
-  'form.copied': 'Mesaj kopyalandı. orwinyath@gmail.com adresine gönderebilirsiniz.',
-  'form.copyFailed': 'Kopyalanamadı. Lütfen orwinyath@gmail.com adresine yazın.',
+  'form.copied': 'Mesaj kopyalandı. info@ori.software adresine gönderebilirsiniz.',
+  'form.copyFailed': 'Kopyalanamadı. Lütfen info@ori.software adresine yazın.',
   'mail.subject': 'ori web sitesi',
   'mail.name': 'Ad',
   'mail.email': 'E-posta',
@@ -153,7 +153,7 @@ function ciz() {
 // ---------- İletişim formu ----------
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
-const RECIPIENT = 'orwinyath@gmail.com';
+const RECIPIENT = 'info@ori.software';
 
 function buildMessage() {
   const form = new FormData(contactForm);
