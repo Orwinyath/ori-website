@@ -9,6 +9,9 @@ ori için hazırlanmış, dört dilli (Türkçe, İngilizce, Rusça, Arapça), r
 - `script.js` — ana sayfanın metinleri ve e-posta ile iletişim formu
 - `menu.js` — üst menü ve sektör listesi
 - `dil.js`, `dil.css`, `dil/` — dil seçimi, sağdan sola düzen, Rusça ve Arapça sözlükler
+- `reklam.html`: Google Haritalar kaydı, Google reklamları, kurumsal mail ve reklam videosu
+- `projeler.html`, `projeler.js`: yapılan işler. Yeni iş `projeler.js` içindeki `PROJELER` listesine eklenir, alanların açıklaması dosyanın başındadır. Müşterinin izni olmadan işini eklemeyin
+- `sayfa.js`, `sayfa.css`: bu iki sayfanın ortak kodu ve görünümü
 - `demolar.html`, `demolar.css`, `demolar.js`: on iki sektör demosunun vitrini
 - `demo/`: her sektörün kendi sayfası (`restoran`, `guzellik`, `perakende`, `klinik`, `emlak`, `turizm`, `kimya`, `uretim`, `oto`, `spor`, `dugun`, `kurs`); ortak altyapı `ortak.js` ve `ortak.css` içinde. Bu dosyalar değişince HTML içindeki `?v=` numarasını artırın
 - `gorseller/` — demolardaki fotoğraf, video ve sesler; kaynaklar ve lisans `gorseller/KAYNAKLAR.md` içinde
@@ -35,9 +38,10 @@ Google Fonts bağlantısı internet bağlantısı gerektirir; fontlar yükleneme
 Türkçe ve İngilizce sayfaların kendi kodunda yan yana durur:
 
 - Ana sayfada Türkçesi `index.html` içinde, İngilizcesi `script.js` içindeki `EN` sözlüğünde
+- Reklam ve Projelerimiz sayfalarında İngilizcesi aynı etiketin `data-en` özelliğinde
 - Demo listesinde ve demolarda aynı satırda: `L('Sepete ekle', 'Add to basket')`
 
-Rusça ve Arapça `dil/` klasöründedir: `dil/site.ru.js` ana sayfa ile demo listesinin, `dil/ortak.ru.js` bütün demolarda ortak metinlerin, `dil/oto.ru.js` gibi dosyalar tek bir demonun Rusçasıdır (`.ar.js` olanlar Arapçası). Her sözlükte İngilizce cümlenin karşısında çevirisi yazar.
+Rusça ve Arapça `dil/` klasöründedir: `dil/site.ru.js` ana sayfa, demo listesi, Reklam ve Projelerimiz sayfalarının, `dil/ortak.ru.js` bütün demolarda ortak metinlerin, `dil/oto.ru.js` gibi dosyalar tek bir demonun Rusçasıdır (`.ar.js` olanlar Arapçası). Her sözlükte İngilizce cümlenin karşısında çevirisi yazar.
 
 Bir metni değiştirirken ya da yenisini eklerken:
 

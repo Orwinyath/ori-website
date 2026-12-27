@@ -2,16 +2,16 @@
 // Türkçesi doğrudan index.html içinde, İngilizcesi burada; Rusçası ve Arapçası dil/site.ru.js ve dil/site.ar.js içinde.
 const { L } = ORI_DIL;
 const EN = {
-  'meta.title': 'ori | Websites, business software and video ads',
-  'meta.description': 'We build websites, control panels, online shops and video ads for businesses. Try working demos for twelve industries.',
-  'meta.ogDescription': 'We build websites, control panels, online shops and video ads for businesses. Try working demos for twelve industries.',
+  'meta.title': 'ori | Websites, business software and advertising',
+  'meta.description': 'We build websites, control panels, online shops and ads for businesses. Try working demos for twelve industries.',
+  'meta.ogDescription': 'We build websites, control panels, online shops and ads for businesses. Try working demos for twelve industries.',
 
   'aria.brand': 'ori home',
   'aria.nav': 'Main menu',
   'aria.visual': 'Screens from the demos: website, control panel and video ad',
 
   'hero.title': 'Websites and software that <span class="gradient-text">make work easier.</span>',
-  'hero.lead': 'We make the website your customers visit, the control panel you run things from, and your video ads. Whatever your industry.',
+  'hero.lead': 'We make the website your customers visit, the control panel you run things from, and your ads. Whatever your industry.',
   'hero.cta': 'Explore the demos <span>↗</span>',
   'hero.more': 'Tell us about your project',
 
@@ -33,6 +33,10 @@ const EN = {
   's4.title': 'Video ads',
   's4.text': '15-second videos with a voice-over. Use them on Instagram, TikTok and your own site.',
   's4.link': 'Watch a video <span>↗</span>',
+
+  's7.title': 'Google Ads and Maps',
+  's7.text': 'We put your business on Google Maps and run your ads. Customers go from there to your site. We can also set up email with your business name.',
+  's7.link': 'See what we do <span>↗</span>',
 
   's5.title': 'AI assistants',
   's5.text': 'It answers common questions, sorts incoming messages and prepares reports. You decide what it can do on its own.',
@@ -98,6 +102,8 @@ const EN = {
   'opt.software': 'Control panel or software',
   'opt.web': 'Website',
   'opt.ecom': 'Online shop',
+  'opt.google': 'Google Ads and Maps',
+  'opt.mail': 'Business email',
   'opt.ads': 'Video ad',
   'opt.other': 'Other / Not sure yet',
 
@@ -205,6 +211,14 @@ function demodanGelen() {
   document.getElementById('message').value = L(`${tr} demonuzu gezdim, işletmem için benzerini istiyorum.\n`, `I tried your ${en} demo and would like something similar for my business.\n`);
 }
 
+// Reklam sayfasından gelen ziyaretçi (?konu=google)
+function reklamdanGelen() {
+  const secenek = document.querySelector('#service option[data-konu]');
+  if (new URLSearchParams(location.search).get('konu') !== secenek.dataset.konu) return;
+  secenek.selected = true;
+  document.getElementById('message').value = L('İşletmemin adı ve ilçesi: ', 'My business name and district: ');
+}
+
 // Açılıştaki video: hareket azaltma açıksa ya da ekranda değilse oynamaz
 const heroFilm = document.querySelector('.hv-film');
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
@@ -220,7 +234,7 @@ viewSwitch.addEventListener('click', e => {
   document.querySelector('.approach-art').dataset.gor = b.dataset.gor;
 });
 
-ORI_DIL.hazirsa(() => { ciz(); demodanGelen(); });
+ORI_DIL.hazirsa(() => { ciz(); demodanGelen(); reklamdanGelen(); });
 document.querySelector('.lang-switch').addEventListener('click', e => {
   const b = e.target.closest('[data-lang]');
   if (b) ORI_DIL.sec(b.dataset.lang, ciz);

@@ -4,6 +4,9 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 
 | Dosya | Kaynak | Çeken |
 |---|---|---|
+| `reklam/arama.webp` | [Fotoğraf 6169863](https://www.pexels.com/photo/6169863/) | sayfasında |
+| `reklam/harita.webp` | ori çizdi. Harita verisi © [OpenStreetMap](https://www.openstreetmap.org/copyright) katkıcıları, ODbL; haritanın göründüğü sayfada bu satır kalmalı | |
+| `projeler/ori-*.webp` | Kendi ana sayfamızın ekran görüntüsü | ori |
 | `uretim/sami.webp` | [Fotoğraf 16803755](https://www.pexels.com/photo/16803755/) | sayfasında |
 | `uretim/taner.webp` | [Fotoğraf 40753330](https://www.pexels.com/photo/40753330/) | sayfasında |
 | `uretim/aktar.webp` | [Fotoğraf 34674788](https://www.pexels.com/photo/34674788/) | sayfasında |
