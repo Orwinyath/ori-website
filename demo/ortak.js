@@ -217,7 +217,7 @@ const ORI = (() => {
   // ---------- Çizim ----------
   const frame = () => `
     <header class="ori-cubuk">
-      <a class="ori-geri" href="../demolar.html" aria-label="${L('Tüm demolara dön', 'Back to all demos')}"><span class="ori-isaret">o</span><span class="ori-ad">ori<i>.</i></span><span class="ori-yol">${icon('geri')}${L('Tüm demolar', 'All demos')}</span></a>
+      <a class="ori-geri" href="../demolar.html" aria-label="${L('Tüm demolara dön', 'Back to all demos')}"><svg class="ori-logo" viewBox="0 3 113.25 55.5" aria-hidden="true"><path fill-rule="evenodd" d="M0 33a25 25 0 1 0 50 0a25 25 0 1 0 -50 0ZM12.5 33a12.5 12.5 0 1 0 25 0a12.5 12.5 0 1 0 -25 0ZM60 58V32A22 22 0 0 1 82 10H87V22.5H82A9.5 9.5 0 0 0 72.5 32V58ZM99 58V26h12.5V58Z"/><path class="nokta" d="M97.25 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"/></svg><span class="ori-yol">${icon('geri')}${L('Tüm demolar', 'All demos')}</span></a>
       <nav class="ori-gorunum" aria-label="${L('Demo görünümü', 'Demo view')}">
         ${[['site', L('Web sitesi', 'Website')], ['panel', L('Yönetim paneli', 'Control panel')], ['film', cfg.filmAdi ? L(...cfg.filmAdi) : L('Reklam videosu', 'Video ad')]].map(([id, name]) => `<a href="#${id}" data-view="${id}">${name}${id === 'panel' ? '<i class="ori-yeni" hidden></i>' : ''}</a>`).join('')}
       </nav>
