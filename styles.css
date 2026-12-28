@@ -84,3 +84,23 @@ html.menu-acik{overflow:hidden}
 @media(max-width:850px) and (min-width:651px){.services-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.service-google{padding:190px 22px 24px}.service-google>img{inset:0 0 auto;width:100%;height:170px;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}.google-igne.google-igne{top:98px;left:calc(62% - 22px);right:auto}}
 @media(max-width:380px){.gor-dugme button{gap:7px;padding:0 12px}}
+
+/* Hizmetler: yapay zekâ kartı ve örnek cevap */
+.service-yz{min-height:316px;padding-inline-end:calc(46% + 24px)}
+.yz-ornek{position:absolute;inset-block:0;inset-inline-end:28px;width:42%;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.service-yz .yz-ornek p{margin:0;padding:14px 16px;border-radius:14px;color:#e6e7ec;font-size:15px;line-height:1.5}.yz-ornek p>span{display:block}.yz-ornek small{display:block;margin-bottom:4px;color:#a5a9b5;font-size:13px}
+.yz-gelen{margin-inline-end:28px!important;background:#20242f}.yz-cevap{margin-inline-start:28px!important;background:#2a2347;box-shadow:0 0 0 1px #a58aff59}
+.yz-ornek :is(b,i){display:inline-block;margin-top:12px;margin-inline-end:14px;font-size:14px;font-style:normal;font-weight:700}.yz-ornek b{padding:6px 14px;border-radius:7px;background:#c5b0ff;color:#0b0c11}.yz-ornek i{color:#c9cbd4}
+@media(min-width:651px){.service-yz{grid-column:span 2}}@media(min-width:851px){.service-note{grid-column:auto}}
+@media(max-width:850px) and (min-width:651px){.services-grid{grid-auto-flow:dense}.service-note{grid-column:span 2;min-height:200px}}
+@media(max-width:650px){.service-card.service-yz{min-height:0;padding:24px 22px}.yz-ornek{position:static;order:1;width:auto;margin-top:24px}}
+
+/* Yayından sonra destek */
+.destek{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:start;margin-top:96px;padding-top:64px;border-top:1px solid var(--line)}
+.destek h2{margin:0 0 20px;font-size:clamp(34px,3.7vw,48px)}.destek>div>p{max-width:460px;margin:0;color:#b9bcc7;font-size:17px;line-height:1.65}.destek li:first-child{border-top:0;padding-top:4px}
+@media(max-width:850px){.destek{grid-template-columns:1fr;gap:32px;margin-top:64px;padding-top:48px}}
+
+/* Form gönderildi */
+.contact-form[hidden],.copy-button[hidden]{display:none}.submit-button:disabled{opacity:.6;cursor:default}.form-note a{color:#d3d5dd;text-decoration:underline;text-underline-offset:3px}.form-status:empty{margin:0}
+.form-bitti{padding:40px 32px;outline:none}.form-bitti h3{margin:0 0 12px;font:700 28px/1.2 var(--display);letter-spacing:-.03em}.form-bitti p{margin:0;color:#b9bcc7;font-size:17px;line-height:1.6}
+.alt-son a+a{margin-inline-start:24px}

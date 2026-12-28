@@ -24,8 +24,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="dil.css?v=1">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <link rel="stylesheet" href="demolar.css?v=8">
+  <noscript><style>.vt .vt-sahne a{transform:none!important}#ekran,#dur,.lang-switch,.menu-toggle{display:none!important}</style></noscript>
 </head>
 <body data-sayfa="demolar">
   <div class="ambient ambient-one"></div>
@@ -43,9 +44,155 @@
       <h1 data-en="Which one is <span class='gradient-text'>closest to you?</span>">Hangisi <span class="gradient-text">sizin işinize benziyor?</span></h1>
       <p data-en="Pick the one closest to your business. Browse the site as a customer, then open the panel as the owner. The order you place shows up there.">İşinize en yakın olanı seçin. Siteyi müşteri gibi gezin, sonra paneli işletme sahibi gibi açın. Verdiğiniz siparişi orada görürsünüz.</p>
       <div class="gor-dugme" id="ekran" role="group" aria-label="Ekran boyutu" data-en-aria="Screen size"><button type="button" data-ekran="bilgisayar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17v11.5h-17zM9 20h6M12 16.5V20"/></svg><span data-en="On a computer">Bilgisayarda</span></button><button type="button" data-ekran="telefon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2"/></svg><span data-en="On a phone">Telefonda</span></button></div>
-      <nav class="vt-liste" id="liste" aria-label="Sektörler" data-en-aria="Industries"></nav>
+      <nav class="vt-liste" id="liste" aria-label="Sektörler" data-en-aria="Industries"><a href="#restoran" data-en="Restaurants">Restoran</a><a href="#guzellik" data-en="Beauty">Güzellik</a><a href="#perakende" data-en="Retail">Mağaza</a><a href="#klinik" data-en="Clinics">Klinik</a><a href="#emlak" data-en="Real estate">Emlak</a><a href="#turizm" data-en="Hotels">Otel</a><a href="#kimya" data-en="Chemicals and raw materials">Kimya ve hammadde</a><a href="#uretim" data-en="Manufacturers">Üretici firma</a><a href="#oto" data-en="Car service">Oto servis</a><a href="#spor" data-en="Fitness and Pilates studios">Spor ve pilates stüdyosu</a><a href="#dugun" data-en="Wedding and event venues">Düğün ve davet mekânı</a><a href="#kurs" data-en="Course centres">Kurs merkezi</a></nav>
     </section>
-    <div id="vitrin"></div>
+    <!-- Yeni sektör: bir kart ve yukarıdaki listeye bir bağlantı ekleyin. Ekran görüntülerini dile ve cihaza göre demolar.js seçer. -->
+    <div id="vitrin">
+      <article class="vt vt-restoran" id="restoran" data-marka="Kor Burger" aria-labelledby="ad-restoran">
+        <div class="vt-sahne">
+          <a class="vt-site" href="demo/restoran.html#site"><img src="gorseller/restoran/vitrin-site-tr.webp" width="1120" height="700" alt="Kor Burger: web sitesi" loading="lazy" decoding="async"><span data-en="Website">Web sitesi</span></a>
+          <a class="vt-panel" href="demo/restoran.html#panel"><img src="gorseller/restoran/vitrin-panel-tr.webp" width="1120" height="700" alt="Kor Burger: yönetim paneli" loading="lazy" decoding="async"><span data-en="Control panel">Yönetim paneli</span></a>
+          <a class="vt-film" href="demo/restoran.html#film"><video src="gorseller/restoran/film-kucuk.mp4" poster="gorseller/restoran/film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span data-en="Video ad">Reklam videosu</span></a>
+        </div>
+        <div class="vt-yazi">
+          <h2 id="ad-restoran">Kor Burger <span data-en="Restaurants">Restoran</span></h2>
+          <p data-en="Guests scan the code on the table and see what’s in a dish and how many calories it has. You change prices and mark dishes sold out from your phone, with nothing to reprint.">Müşteri masadaki karekodu okutuyor, yemeğin içinde ne olduğunu ve kaç kalori olduğunu görüyor. Fiyatı ve biten ürünü telefonunuzdan değiştiriyorsunuz, menüyü yeniden bastırmıyorsunuz.</p>
+          <a class="vt-ac" href="demo/restoran.html"><span data-en="Open the demo">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="vt vt-guzellik ters" id="guzellik" data-marka="Ayna" aria-labelledby="ad-guzellik">
+        <div class="vt-sahne">
+          <a class="vt-site" href="demo/guzellik.html#site"><img src="gorseller/guzellik/vitrin-site-tr.webp" width="1120" height="700" alt="Ayna: web sitesi" loading="lazy" decoding="async"><span data-en="Website">Web sitesi</span></a>
+          <a class="vt-panel" href="demo/guzellik.html#panel"><img src="gorseller/guzellik/vitrin-panel-tr.webp" width="1120" height="700" alt="Ayna: yönetim paneli" loading="lazy" decoding="async"><span data-en="Control panel">Yönetim paneli</span></a>
+          <a class="vt-film" href="demo/guzellik.html#film"><video src="gorseller/guzellik/film-kucuk.mp4" poster="gorseller/guzellik/film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span data-en="Video ad">Reklam videosu</span></a>
+        </div>
+        <div class="vt-yazi">
+          <h2 id="ad-guzellik">Ayna <span data-en="Beauty">Güzellik</span></h2>
+          <p data-en="Clients pick their stylist and time themselves, and it goes in the appointment book. A reminder goes out the day before.">Müşteri kuaförünü ve saatini kendisi seçiyor, randevu deftere düşüyor. Bir gün önce hatırlatma mesajı gidiyor.</p>
+          <a class="vt-ac" href="demo/guzellik.html"><span data-en="Open the demo">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="vt vt-perakende" id="perakende" data-marka="Raf" aria-labelledby="ad-perakende">
+        <div class="vt-sahne">
+          <a class="vt-site" href="demo/perakende.html#site"><img src="gorseller/perakende/vitrin-site-tr.webp" width="1120" height="700" alt="Raf: web sitesi" loading="lazy" decoding="async"><span data-en="Website">Web sitesi</span></a>
+          <a class="vt-panel" href="demo/perakende.html#panel"><img src="gorseller/perakende/vitrin-panel-tr.webp" width="1120" height="700" alt="Raf: yönetim paneli" loading="lazy" decoding="async"><span data-en="Control panel">Yönetim paneli</span></a>
+          <a class="vt-film" href="demo/perakende.html#film"><video src="gorseller/perakende/film-kucuk.mp4" poster="gorseller/perakende/film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span data-en="Video ad">Reklam videosu</span></a>
+        </div>
+        <div class="vt-yazi">
+          <h2 id="ad-perakende">Raf <span data-en="Retail">Mağaza</span></h2>
+          <p data-en="The shop and the website sell from the same stock. If the last vase sells in the shop, the site says sold out.">Dükkân ve site aynı stoktan satıyor. Son vazo dükkânda satıldıysa sitede de tükendi yazıyor.</p>
+          <a class="vt-ac" href="demo/perakende.html"><span data-en="Open the demo">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="vt vt-klinik ters" id="klinik" data-marka="Duru Diş" aria-labelledby="ad-klinik">
+        <div class="vt-sahne">
+          <a class="vt-site" href="demo/klinik.html#site"><img src="gorseller/klinik/vitrin-site-tr.webp" width="1120" height="700" alt="Duru Diş: web sitesi" loading="lazy" decoding="async"><span data-en="Website">Web sitesi</span></a>
+          <a class="vt-panel" href="demo/klinik.html#panel"><img src="gorseller/klinik/vitrin-panel-tr.webp" width="1120" height="700" alt="Duru Diş: yönetim paneli" loading="lazy" decoding="async"><span data-en="Control panel">Yönetim paneli</span></a>
+          <a class="vt-film" href="demo/klinik.html#film"><video src="gorseller/klinik/film-kucuk.mp4" poster="gorseller/klinik/film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span data-en="Info video">Tanıtım videosu</span></a>
+        </div>
+        <div class="vt-yazi">
+          <h2 id="ad-klinik">Duru Diş <span data-en="Clinics">Klinik</span></h2>
+          <p data-en="Patients book online and reply to the message the day before. If someone can’t make it, you offer the slot to a patient who is waiting.">Hasta internetten randevu alıyor, bir gün önce giden mesaja geleceğini yazıyor. Gelemeyen olursa saatini bekleyen hastaya öneriyorsunuz.</p>
+          <a class="vt-ac" href="demo/klinik.html"><span data-en="Open the demo">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="vt vt-emlak" id="emlak" data-marka="Eşik" aria-labelledby="ad-emlak">
+        <div class="vt-sahne">
+          <a class="vt-site" href="demo/emlak.html#site"><img src="gorseller/emlak/vitrin-site-tr.webp" width="1120" height="700" alt="Eşik: web sitesi" loading="lazy" decoding="async"><span data-en="Website">Web sitesi</span></a>
+          <a class="vt-panel" href="demo/emlak.html#panel"><img src="gorseller/emlak/vitrin-panel-tr.webp" width="1120" height="700" alt="Eşik: yönetim paneli" loading="lazy" decoding="async"><span data-en="Control panel">Yönetim paneli</span></a>
+          <a class="vt-film" href="demo/emlak.html#film"><video src="gorseller/emlak/film-kucuk.mp4" poster="gorseller/emlak/film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span data-en="Video ad">Reklam videosu</span></a>
+        </div>
+        <div class="vt-yazi">
+          <h2 id="ad-emlak">Eşik <span data-en="Real estate">Emlak</span></h2>
+          <p data-en="Buyers see the home’s faults and the full cost on the listing, then pick one of your free times. What visitors said goes to the owner every Friday.">Müşteri evin kusurunu da toplam masrafını da ilanda görüyor, boş saatinizden gün seçiyor. Gezenlerin ne dediği her cuma ev sahibine gidiyor.</p>
+          <a class="vt-ac" href="demo/emlak.html"><span data-en="Open the demo">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="vt vt-turizm ters" id="turizm" data-marka="Koyak" aria-labelledby="ad-turizm">
+        <div class="vt-sahne">
+          <a class="vt-site" href="demo/turizm.html#site"><img src="gorseller/turizm/vitrin-site-tr.webp" width="1120" height="700" alt="Koyak: web sitesi" loading="lazy" decoding="async"><span data-en="Website">Web sitesi</span></a>
+          <a class="vt-panel" href="demo/turizm.html#panel"><img src="gorseller/turizm/vitrin-panel-tr.webp" width="1120" height="700" alt="Koyak: yönetim paneli" loading="lazy" decoding="async"><span data-en="Control panel">Yönetim paneli</span></a>
+          <a class="vt-film" href="demo/turizm.html#film"><video src="gorseller/turizm/film-kucuk.mp4" poster="gorseller/turizm/film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span data-en="Video ad">Reklam videosu</span></a>
+        </div>
+        <div class="vt-yazi">
+          <h2 id="ad-turizm">Koyak <span data-en="Hotels">Otel</span></h2>
+          <p data-en="When guests pick their dates, only the keys of the free rooms stay on the wall. They book with you, so there’s no commission.">Misafir tarihini seçince yalnız boş odaların anahtarı duvarda kalıyor. Odayı sizden ayırtıyor, komisyon ödemiyorsunuz.</p>
+          <a class="vt-ac" href="demo/turizm.html"><span data-en="Open the demo">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="vt vt-kimya" id="kimya" data-marka="Pervane Kimya" aria-labelledby="ad-kimya">
+        <div class="vt-sahne">
+          <a class="vt-site" href="demo/kimya.html#site"><img src="gorseller/kimya/vitrin-site-tr.webp" width="1120" height="700" alt="Pervane Kimya: web sitesi" loading="lazy" decoding="async"><span data-en="Website">Web sitesi</span></a>
+          <a class="vt-panel" href="demo/kimya.html#panel"><img src="gorseller/kimya/vitrin-panel-tr.webp" width="1120" height="700" alt="Pervane Kimya: yönetim paneli" loading="lazy" decoding="async"><span data-en="Control panel">Yönetim paneli</span></a>
+          <a class="vt-film" href="demo/kimya.html#film"><video src="gorseller/kimya/film-kucuk.mp4" poster="gorseller/kimya/film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span data-en="Video ad">Reklam videosu</span></a>
+        </div>
+        <div class="vt-yazi">
+          <h2 id="ad-kimya">Pervane Kimya <span data-en="Chemicals and raw materials">Kimya ve hammadde</span></h2>
+          <p data-en="Customers work out how many bags a batch needs and send you the list. You price it from the panel, and it comes off the stock once they confirm. No lorry leaves with papers missing.">Müşteri bir partiye kaç çuval gideceğini sitede hesaplayıp listesini yolluyor. Fiyatını panelden yazıyorsunuz, onaylanınca stoktan düşüyor. Kâğıdı eksik araç yola çıkmıyor.</p>
+          <a class="vt-ac" href="demo/kimya.html"><span data-en="Open the demo">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="vt vt-uretim ters" id="uretim" data-marka="Tellak" aria-labelledby="ad-uretim">
+        <div class="vt-sahne">
+          <a class="vt-site" href="demo/uretim.html#site"><img src="gorseller/uretim/vitrin-site-tr.webp" width="1120" height="700" alt="Tellak: web sitesi" loading="lazy" decoding="async"><span data-en="Website">Web sitesi</span></a>
+          <a class="vt-panel" href="demo/uretim.html#panel"><img src="gorseller/uretim/vitrin-panel-tr.webp" width="1120" height="700" alt="Tellak: yönetim paneli" loading="lazy" decoding="async"><span data-en="Control panel">Yönetim paneli</span></a>
+          <a class="vt-film" href="demo/uretim.html#film"><video src="gorseller/uretim/film-kucuk.mp4" poster="gorseller/uretim/film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span data-en="Video ad">Reklam videosu</span></a>
+        </div>
+        <div class="vt-yazi">
+          <h2 id="ad-uretim">Tellak <span data-en="Manufacturers">Üretici firma</span></h2>
+          <p data-en="Households order single bars and shops order by the case. Anyone who wants their own brand sees the name on the soap first. Your screen shows when each batch will be ready to sell.">Evine alan tek kalıp, dükkânına alan koliyle sipariş veriyor. Kendi markasını isteyen, adını sabunun üstünde görüyor. Hangi partinin ne zaman satışa çıkacağı sizin ekranınızda.</p>
+          <a class="vt-ac" href="demo/uretim.html"><span data-en="Open the demo">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="vt vt-oto" id="oto" data-marka="Rölanti" aria-labelledby="ad-oto">
+        <div class="vt-sahne">
+          <a class="vt-site" href="demo/oto.html#site"><img src="gorseller/oto/vitrin-site-tr.webp" width="1120" height="700" alt="Rölanti: web sitesi" loading="lazy" decoding="async"><span data-en="Website">Web sitesi</span></a>
+          <a class="vt-panel" href="demo/oto.html#panel"><img src="gorseller/oto/vitrin-panel-tr.webp" width="1120" height="700" alt="Rölanti: yönetim paneli" loading="lazy" decoding="async"><span data-en="Control panel">Yönetim paneli</span></a>
+          <a class="vt-film" href="demo/oto.html#film"><video src="gorseller/oto/film-kucuk.mp4" poster="gorseller/oto/film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span data-en="Video ad">Reklam videosu</span></a>
+        </div>
+        <div class="vt-yazi">
+          <h2 id="ad-oto">Rölanti <span data-en="Car service">Oto servis</span></h2>
+          <p data-en="Drivers see the price and book. If something else comes up you send a photo, and the mechanic doesn’t start until they approve it.">Araç sahibi fiyatı görüp randevu alıyor. Başka bir iş çıkarsa fotoğrafını gönderiyorsunuz, müşteri telefondan onaylamadan usta başlamıyor.</p>
+          <a class="vt-ac" href="demo/oto.html"><span data-en="Open the demo">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="vt vt-spor ters" id="spor" data-marka="Esne" aria-labelledby="ad-spor">
+        <div class="vt-sahne">
+          <a class="vt-site" href="demo/spor.html#site"><img src="gorseller/spor/vitrin-site-tr.webp" width="1120" height="700" alt="Esne: web sitesi" loading="lazy" decoding="async"><span data-en="Website">Web sitesi</span></a>
+          <a class="vt-panel" href="demo/spor.html#panel"><img src="gorseller/spor/vitrin-panel-tr.webp" width="1120" height="700" alt="Esne: yönetim paneli" loading="lazy" decoding="async"><span data-en="Control panel">Yönetim paneli</span></a>
+          <a class="vt-film" href="demo/spor.html#film"><video src="gorseller/spor/film-kucuk.mp4" poster="gorseller/spor/film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span data-en="Video ad">Reklam videosu</span></a>
+        </div>
+        <div class="vt-yazi">
+          <h2 id="ad-spor">Esne <span data-en="Fitness and Pilates studios">Spor ve pilates stüdyosu</span></h2>
+          <p data-en="Members choose a class and their spot in the room. You see who turned up and whose pack is about to run out.">Üye dersini ve salondaki yerini seçiyor. Siz kimin geldiğini, kimin paketinin bitmek üzere olduğunu görüyorsunuz.</p>
+          <a class="vt-ac" href="demo/spor.html"><span data-en="Open the demo">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="vt vt-dugun" id="dugun" data-marka="Narlıbağ" aria-labelledby="ad-dugun">
+        <div class="vt-sahne">
+          <a class="vt-site" href="demo/dugun.html#site"><img src="gorseller/dugun/vitrin-site-tr.webp" width="1120" height="700" alt="Narlıbağ: web sitesi" loading="lazy" decoding="async"><span data-en="Website">Web sitesi</span></a>
+          <a class="vt-panel" href="demo/dugun.html#panel"><img src="gorseller/dugun/vitrin-panel-tr.webp" width="1120" height="700" alt="Narlıbağ: yönetim paneli" loading="lazy" decoding="async"><span data-en="Control panel">Yönetim paneli</span></a>
+          <a class="vt-film" href="demo/dugun.html#film"><video src="gorseller/dugun/film-kucuk.mp4" poster="gorseller/dugun/film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span data-en="Video ad">Reklam videosu</span></a>
+        </div>
+        <div class="vt-yazi">
+          <h2 id="ad-dugun">Narlıbağ <span data-en="Wedding and event venues">Düğün ve davet mekânı</span></h2>
+          <p data-en="Couples pick a free day, set the guest count and get a price while the tables line up on the plan. If rain is coming, you tell the kitchen and the drivers from the panel.">Çift boş günü takvimden seçiyor, davetli sayısını ayarlayınca fiyat çıkıyor, masalar krokiye diziliyor. Yağmur yağacaksa salona geçtiğinizi mutfağa ve servise panelden haber veriyorsunuz.</p>
+          <a class="vt-ac" href="demo/dugun.html"><span data-en="Open the demo">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="vt vt-kurs ters" id="kurs" data-marka="Köprü Dil" aria-labelledby="ad-kurs">
+        <div class="vt-sahne">
+          <a class="vt-site" href="demo/kurs.html#site"><img src="gorseller/kurs/vitrin-site-tr.webp" width="1120" height="700" alt="Köprü Dil: web sitesi" loading="lazy" decoding="async"><span data-en="Website">Web sitesi</span></a>
+          <a class="vt-panel" href="demo/kurs.html#panel"><img src="gorseller/kurs/vitrin-panel-tr.webp" width="1120" height="700" alt="Köprü Dil: yönetim paneli" loading="lazy" decoding="async"><span data-en="Control panel">Yönetim paneli</span></a>
+          <a class="vt-film" href="demo/kurs.html#film"><video src="gorseller/kurs/film-kucuk.mp4" poster="gorseller/kurs/film-1.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span data-en="Video ad">Reklam videosu</span></a>
+        </div>
+        <div class="vt-yazi">
+          <h2 id="ad-kurs">Köprü Dil <span data-en="Course centres">Kurs merkezi</span></h2>
+          <p data-en="Visitors take the level test and sign up for a free trial. Your screen shows who to call, who missed class and which instalment is late.">Siteye giren seviye testini çözüyor, ücretsiz deneme dersine yazılıyor. Kimi arayacağınız, derse kimin gelmediği, hangi taksitin geciktiği sizin ekranınızda.</p>
+          <a class="vt-ac" href="demo/kurs.html"><span data-en="Open the demo">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
     <section class="vt-son">
       <h2 data-en="Don’t see your industry?">Sektörünüz burada yok mu?</h2>
       <p data-en="Tell us how your business runs and we’ll design around it.">İşinizin nasıl yürüdüğünü anlatın, ona göre hazırlayalım.</p>
@@ -53,12 +200,11 @@
       <small data-en="Brands, people, prices and figures in the demos are fictional. People in the photos are models.">Demolardaki markalar, kişiler, fiyatlar ve rakamlar kurgusaldır. Fotoğraflardaki kişiler modeldir.</small>
     </section>
     <button type="button" class="vt-dur" id="dur"></button>
-    <noscript>Demoları görmek için tarayıcınızda JavaScript açık olmalı. / Please enable JavaScript to see the demos.</noscript>
   </main>
 
-  <footer class="footer section-wrap"><a href="index.html">ori</a><nav><a href="index.html#cozumler">Hizmetler</a> <a href="reklam.html">Reklam</a> <a href="demolar.html">Demolar</a> <a href="projeler.html">Projelerimiz</a> <a href="index.html#iletisim">İletişim</a></nav></footer>
-  <script src="dil.js?v=3" data-sozluk="site"></script>
-  <script src="menu.js?v=6"></script>
-  <script src="demolar.js?v=8"></script>
+  <footer class="footer section-wrap"><a href="index.html">ori</a><nav><a href="index.html#cozumler">Hizmetler</a> <a href="reklam.html">Reklam</a> <a href="demolar.html">Demolar</a> <a href="projeler.html">Projelerimiz</a> <a href="index.html#iletisim">İletişim</a> <a href="gizlilik.html">Gizlilik</a></nav></footer>
+  <script src="dil.js?v=4" data-sozluk="site"></script>
+  <script src="menu.js?v=7"></script>
+  <script src="demolar.js?v=9"></script>
 </body>
 </html>

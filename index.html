@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="dil.css?v=1">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -60,7 +60,8 @@
         <article class="service-card"><h3 data-i18n="s3.title">İnternet mağazası</h3><p data-i18n="s3.text">Ürünlerinizi internetten de satın. Mağazada satılan ürün sitenin stoğundan da düşüyor.</p><a href="demo/perakende.html" class="service-link" data-i18n="s3.link">Örnek mağazayı gezin <span>↗</span></a></article>
         <article class="service-card service-google"><img src="gorseller/reklam/harita.webp" alt="" width="1280" height="1120" loading="lazy"><svg class="google-igne" viewBox="0 0 48 60" aria-hidden="true"><path d="M24 2a20 20 0 0 1 20 20c0 13.5-14 24.5-20 36C18 46.5 4 35.5 4 22A20 20 0 0 1 24 2z"/><circle cx="24" cy="22" r="8"/></svg><h3 data-i18n="s7.title">Google reklamları ve Haritalar</h3><p data-i18n="s7.text">İşletmenizi Google Haritalar’a ekliyor, reklamlarınızı yönetiyoruz. Müşteri oradan sitenize geçiyor. İşletmenizin adıyla mail adresi de kuruyoruz.</p><a href="reklam.html" class="service-link" data-i18n="s7.link">Neler yaptığımıza bakın <span>↗</span></a></article>
         <article class="service-card"><h3 data-i18n="s4.title">Reklam ve tanıtım videosu</h3><p data-i18n="s4.text">15 saniyelik, seslendirmeli videolar. Instagram’da, TikTok’ta ve sitenizde kullanabilirsiniz.</p><a href="demo/restoran.html#film" class="service-link" data-i18n="s4.link">Bir video izleyin <span>↗</span></a></article>
-        <article class="service-card"><h3 data-i18n="s5.title">Yapay zekâ</h3><p data-i18n="s5.text">Sık sorulan soruları cevaplıyor, gelen mesajları ayırıyor, rapor hazırlıyor. Neyi kendi başına yapacağına siz karar veriyorsunuz.</p><a href="#iletisim" class="service-link" data-i18n="s5.link">İşinize yarar mı, sorun <span>↗</span></a></article>
+        <article class="service-card service-yz"><h3 data-i18n="s5.title">Yapay zekâ</h3><p data-i18n="s5.text">Gelen mesajı okuyup cevabını yazıyor, siz onaylayınca müşteriye gidiyor. Adres ve çalışma saati gibi soruları kendisi cevaplasın isterseniz ona da izin verebilirsiniz. Akşamları o gün kaç sipariş geldiğini, hangi ürünün azaldığını özetliyor.</p><a href="#iletisim" class="service-link" data-i18n="s5.link">İşinize yarar mı, sorun <span>↗</span></a>
+          <div class="yz-ornek" role="img" aria-label="Örnek: müşterinin mesajı ve onayınızı bekleyen cevap" data-i18n-aria="yz.aria"><p class="yz-gelen"><small data-i18n="yz.from">Müşteri, 22.47</small><span data-i18n="yz.ask">Merhaba, cuma günü verdiğim sipariş kargoya verildi mi?</span></p><p class="yz-cevap"><small data-i18n="yz.draft">Onayınızı bekleyen cevap</small><span data-i18n="yz.reply">Merhaba, siparişiniz bugün 14.20’de kargoya verildi. Takip numaranız 4471 2083.</span><b data-i18n="yz.send">Gönder</b><i data-i18n="yz.edit">Düzelt</i></p></div></article>
         <article class="service-card service-note"><h3 data-i18n="s6.title">Aradığınız burada yok mu?</h3><p data-i18n="s6.text">En çok hangi iş vaktinizi alıyor? Yazın, yapıp yapamayacağımızı söyleyelim.</p><a href="#iletisim" class="service-link" data-i18n="s6.link">Bize yazın <span>↗</span></a></article>
       </div>
     </section>
@@ -81,6 +82,8 @@
     <section class="section section-wrap process-section" id="surec">
       <div class="section-heading"><h2 data-i18n="process.title">Nasıl çalışıyoruz?</h2><p data-i18n="process.lead">İlk mesajınızdan yayın gününe kadar dört adım.</p></div>
       <ol class="process-grid"><li class="process-step"><span>1</span><div class="step-line"></div><h3 data-i18n="step1.title">Konuşuruz</h3><p data-i18n="step1.text">Ne iş yaptığınızı, en çok neyin vaktinizi aldığını anlatırsınız.</p></li><li class="process-step"><span>2</span><div class="step-line"></div><h3 data-i18n="step2.title">Planı netleştiririz</h3><p data-i18n="step2.text">Neyin yapılacağını, süresini ve fiyatını işe başlamadan konuşuruz.</p></li><li class="process-step"><span>3</span><div class="step-line"></div><h3 data-i18n="step3.title">İlk ekranları gösteririz</h3><p data-i18n="step3.text">Tıklayıp denersiniz, beğenmediğiniz yerleri düzeltiriz.</p></li><li class="process-step"><span>4</span><div class="step-line"></div><h3 data-i18n="step4.title">Yayına alırız</h3><p data-i18n="step4.text">Siteniz açılır, ekibinize nasıl kullanılacağını gösteririz.</p></li></ol>
+      <div class="destek" id="destek"><div><h2 data-i18n="care.title">Yayından sonra</h2><p data-i18n="care.lead">Yayın gününden sonra bir yıl boyunca destek veriyoruz ve bunun için ayrıca ücret almıyoruz. Bir yıldan sonrası ücretli.</p></div>
+      <ul class="principles"><li><strong data-i18n="c1.title">Bir şey çalışmazsa</strong><small data-i18n="c1.text">info@ori.software adresine yazıyorsunuz, bakıp düzeltiyoruz.</small></li><li><strong data-i18n="c2.title">İşe yeni biri girerse</strong><small data-i18n="c2.text">Paneli ona da anlatıyoruz. Bir ekranı unutan olursa yine sorabilir.</small></li><li><strong data-i18n="c3.title">Bir yıl dolunca</strong><small data-i18n="c3.text">Desteğin ücretini süre bitmeden konuşuyoruz. Devam edip etmemeye siz karar veriyorsunuz.</small></li></ul></div>
     </section>
 
     <section class="contact-section" id="iletisim">
@@ -92,17 +95,18 @@
           <label for="service" data-i18n="form.service">Ne yaptırmak istiyorsunuz?</label><select id="service" name="service"><option data-i18n="opt.web">Web sitesi</option><option data-i18n="opt.software">Yönetim paneli ve yazılım</option><option data-i18n="opt.ecom">İnternet mağazası</option><option data-i18n="opt.google" data-konu="google">Google reklamları ve Haritalar</option><option data-i18n="opt.mail">Kurumsal mail adresi</option><option data-i18n="opt.ads">Reklam ve tanıtım videosu</option><option data-i18n="opt.ai">Yapay zekâ</option><option data-i18n="opt.other">Diğer / Henüz emin değilim</option></select>
           <label for="message" data-i18n="form.message">İşinizi ve ihtiyacınızı anlatın</label><textarea id="message" name="message" rows="4" placeholder="Örneğin: Siparişleri telefonla alıyoruz, internetten de almak istiyoruz." data-i18n-ph="form.messagePh" required></textarea>
           <button class="button button-primary submit-button" type="submit" data-i18n="form.submit">Mesajı gönder <span>↗</span></button>
-          <button class="copy-button" id="copyMessage" type="button" data-i18n="form.copy">Mesajı kopyala</button>
-          <p class="form-note" data-i18n="form.note">Mesajınız e-posta uygulamanızda hazır açılır. Uygulamanız yoksa mesajı kopyalayıp info@ori.software adresine gönderebilirsiniz.</p>
           <p class="form-status" id="formStatus" role="status"></p>
+          <button class="copy-button" id="copyMessage" type="button" data-i18n="form.copy" hidden>Mesajı kopyala</button>
+          <p class="form-note" data-i18n="form.note">Mesajınız bize e-posta olarak gelir, cevabı yazdığınız adrese göndeririz. <a href="gizlilik.html">Bilgilerinizi nasıl kullandığımızı okuyun.</a></p>
         </form>
+        <div class="contact-form form-bitti" id="formSent" tabindex="-1" hidden><h3 data-i18n="sent.title">Mesajınız bize ulaştı</h3><p data-i18n="sent.text">Cevabı yazdığınız e-posta adresine göndereceğiz. Göremezseniz spam klasörüne de bakın.</p></div>
       </div>
     </section>
   </main>
 
-  <footer class="footer section-wrap"><a href="index.html">ori</a><nav><a href="#cozumler">Hizmetler</a> <a href="reklam.html">Reklam</a> <a href="demolar.html">Demolar</a> <a href="projeler.html">Projelerimiz</a> <a href="#iletisim">İletişim</a></nav></footer>
-  <script src="dil.js?v=3" data-sozluk="site"></script>
-  <script src="menu.js?v=6"></script>
-  <script src="script.js?v=12"></script>
+  <footer class="footer section-wrap"><a href="index.html">ori</a><nav><a href="#cozumler">Hizmetler</a> <a href="reklam.html">Reklam</a> <a href="demolar.html">Demolar</a> <a href="projeler.html">Projelerimiz</a> <a href="#iletisim">İletişim</a> <a href="gizlilik.html">Gizlilik</a></nav></footer>
+  <script src="dil.js?v=4" data-sozluk="site"></script>
+  <script src="menu.js?v=7"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>

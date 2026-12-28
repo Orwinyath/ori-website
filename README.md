@@ -6,13 +6,14 @@ ori için hazırlanmış, dört dilli (Türkçe, İngilizce, Rusça, Arapça), r
 
 - `index.html` — sayfa yapısı ve içerik
 - `styles.css` — koyu/premium tasarım ve responsive düzen
-- `script.js` — ana sayfanın metinleri ve e-posta ile iletişim formu
+- `script.js` — ana sayfanın metinleri ve iletişim formu
 - `menu.js` — üst menü ve sektör listesi
 - `dil.js`, `dil.css`, `dil/` — dil seçimi, sağdan sola düzen, Rusça ve Arapça sözlükler
 - `reklam.html`: Google Haritalar kaydı, Google reklamları, kurumsal mail ve reklam videosu
 - `projeler.html`, `projeler.js`: yapılan işler. Yeni iş `projeler.js` içindeki `PROJELER` listesine eklenir, alanların açıklaması dosyanın başındadır. Müşterinin izni olmadan işini eklemeyin
-- `sayfa.js`, `sayfa.css`: bu iki sayfanın ortak kodu ve görünümü
-- `demolar.html`, `demolar.css`, `demolar.js`: on iki sektör demosunun vitrini
+- `sayfa.js`, `sayfa.css`: Reklam, Projelerimiz ve Gizlilik sayfalarının ortak kodu ve görünümü
+- `gizlilik.html`: gizlilik metni. Form servisi ya da toplanan bilgi değişirse burası da güncellenir
+- `demolar.html`, `demolar.css`, `demolar.js`: on iki sektör demosunun vitrini. Kartların Türkçesi ve İngilizcesi `demolar.html` içindedir
 - `demo/`: her sektörün kendi sayfası (`restoran`, `guzellik`, `perakende`, `klinik`, `emlak`, `turizm`, `kimya`, `uretim`, `oto`, `spor`, `dugun`, `kurs`); ortak altyapı `ortak.js` ve `ortak.css` içinde. Bu dosyalar değişince HTML içindeki `?v=` numarasını artırın
 - `gorseller/` — demolardaki fotoğraf, video ve sesler; kaynaklar ve lisans `gorseller/KAYNAKLAR.md` içinde
 
@@ -29,7 +30,7 @@ ori için hazırlanmış, dört dilli (Türkçe, İngilizce, Rusça, Arapça), r
 
 İletişim adresi `info@ori.software`. Gelen mailler Name.com yönlendirmesiyle iletilir. Adresi değiştirmek için `index.html`, `menu.js`, `script.js`, `dil/site.ru.js` ve `dil/site.ar.js` içinde aratıp hepsini güncelleyin, `?v=` sayılarını da artırın.
 
-İletişim formu bir backend kullanmaz; ziyaretçinin varsayılan e-posta uygulamasında doldurulmuş bir e-posta taslağı açar. E-posta uygulaması olmayanlar "Mesajı kopyala" butonunu kullanabilir. Gerçek sunucu taraflı form gönderimi için Formspree, Netlify Forms veya kendi API'niz entegre edilebilir.
+İletişim formunu [Web3Forms](https://web3forms.com) `info@ori.software` adresine iletir (ücretsiz planda ayda 250 mesaj). Anahtar `script.js` içindeki `FORM_ANAHTARI` satırındadır. Anahtar gizli değildir. Boşken ya da servis cevap vermediğinde ziyaretçi mesajını kopyalayıp mail atabilir.
 
 Google Fonts bağlantısı internet bağlantısı gerektirir; fontlar yüklenemezse sistem fontları kullanılır.
 
@@ -38,8 +39,8 @@ Google Fonts bağlantısı internet bağlantısı gerektirir; fontlar yükleneme
 Türkçe ve İngilizce sayfaların kendi kodunda yan yana durur:
 
 - Ana sayfada Türkçesi `index.html` içinde, İngilizcesi `script.js` içindeki `EN` sözlüğünde
-- Reklam ve Projelerimiz sayfalarında İngilizcesi aynı etiketin `data-en` özelliğinde
-- Demo listesinde ve demolarda aynı satırda: `L('Sepete ekle', 'Add to basket')`
+- Reklam, Projelerimiz, Gizlilik ve demo listesi sayfalarında İngilizcesi aynı etiketin `data-en` özelliğinde
+- Demolarda aynı satırda: `L('Sepete ekle', 'Add to basket')`
 
 Rusça ve Arapça `dil/` klasöründedir: `dil/site.ru.js` ana sayfa, demo listesi, Reklam ve Projelerimiz sayfalarının, `dil/ortak.ru.js` bütün demolarda ortak metinlerin, `dil/oto.ru.js` gibi dosyalar tek bir demonun Rusçasıdır (`.ar.js` olanlar Arapçası). Her sözlükte İngilizce cümlenin karşısında çevirisi yazar.
 

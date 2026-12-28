@@ -60,7 +60,7 @@ const oriMenu = (() => {
         <p>${L('İşletmeler için web sitesi, yazılım ve reklam.', 'Websites, software and advertising for businesses.')}</p><a class="alt-posta" href="mailto:${POSTA}">${POSTA}</a></div>
       <nav aria-label="${L('Alt menü', 'Footer menu')}"><ul><li><a href="${ev('cozumler')}">${L('Hizmetler', 'Services')}</a></li><li><a href="reklam.html">${L('Reklam', 'Advertising')}</a></li><li><a href="demolar.html">${L('Demolar', 'Demos')}</a></li><li><a href="projeler.html">${L('Projelerimiz', 'Projects')}</a></li><li><a href="${ev('surec')}">${L('Nasıl çalışıyoruz', 'How we work')}</a></li><li><a href="${ev('iletisim')}">${L('İletişim', 'Contact')}</a></li></ul>
         <ul class="alt-demolar">${SEKTOR.map(([id, , tr, en]) => `<li><a href="demo/${id}.html">${L(tr, en)}</a></li>`).join('')}</ul></nav>
-      <p class="alt-son"><span>© ${new Date().getFullYear()} ori. ${L('Tüm hakları saklıdır.', 'All rights reserved.')}</span><a href="#top">${L('Yukarı çık', 'Back to top')}</a></p>`;
+      <p class="alt-son"><span>© ${new Date().getFullYear()} ori. ${L('Tüm hakları saklıdır.', 'All rights reserved.')}</span><span><a href="gizlilik.html">${L('Gizlilik', 'Privacy')}</a><a href="#top">${L('Yukarı çık', 'Back to top')}</a></span></p>`;
     ac(false);
     isaretle();
 
