@@ -184,7 +184,7 @@ const formStatus = document.getElementById('formStatus');
 const copyButton = document.getElementById('copyMessage');
 // Mesajları info@ori.software adresine Web3Forms iletir. Anahtar gizli değildir, sayfada görünmesi sorun olmaz.
 // Yenisi web3forms.com adresinden aynı e-postayla alınır. Boşken form mesajı kopyalatır.
-const FORM_ANAHTARI = '';
+const FORM_ANAHTARI = 'c948d482-6645-4e86-9aa3-f12fcdd5fd3d';
 
 function buildMessage() {
   const form = new FormData(contactForm);
