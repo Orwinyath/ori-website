@@ -6,6 +6,11 @@
   <meta name="theme-color" content="#08090d">
   <meta name="description" content="Rölanti demosu: Oto servis sitesi, iş emri takibi ve reklam videosu. ori tarafından hazırlandı.">
   <link rel="canonical" href="https://ori.software/demo/oto.html">
+  <link rel="alternate" hreflang="tr" href="https://ori.software/demo/oto.html">
+  <link rel="alternate" hreflang="en" href="https://ori.software/demo/oto.html?lang=en">
+  <link rel="alternate" hreflang="ru" href="https://ori.software/demo/oto.html?lang=ru">
+  <link rel="alternate" hreflang="ar" href="https://ori.software/demo/oto.html?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://ori.software/demo/oto.html">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon.png" sizes="48x48">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -18,13 +23,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Saira:wdth,wght@75..100,500..700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../dil.css?v=1">
-  <link rel="stylesheet" href="ortak.css?v=6">
+  <link rel="stylesheet" href="ortak.css?v=7">
   <link rel="stylesheet" href="oto.css?v=5">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <div id="app"></div>
-  <noscript>Demoyu görmek için tarayıcınızda JavaScript açık olmalı. / Please enable JavaScript to see this demo.</noscript>
-  <script src="../dil.js?v=1" data-sozluk="ortak oto"></script>
+  <div id="app">
+    <!-- JavaScript kapalıyken ve arama motorlarına görünür; demo açılınca yerini siteye bırakır -->
+    <main class="on-bilgi">
+      <h1>Rölanti: Oto servis demosu</h1>
+      <p>Araç sahibi fiyatı görüp randevu alıyor. Başka bir iş çıkarsa fotoğrafını gönderiyorsunuz, müşteri telefondan onaylamadan usta başlamıyor.</p>
+      <img src="../gorseller/oto/vitrin-site-tr.webp" width="1120" height="700" alt="Rölanti: web sitesi" loading="lazy">
+      <p><a href="../gorseller/oto/film.mp4">Reklam videosunu izleyin</a></p>
+      <p><a href="../demolar.html">On iki demonun hepsi</a></p>
+      <p><a href="../index.html#iletisim">İşletmenizi anlatın</a></p>
+      <p>Rölanti kurgusal bir markadır.</p>
+    </main>
+  </div>
+  <noscript>Siteyi ve paneli denemek için tarayıcınızda JavaScript açık olmalı. / Please enable JavaScript to try the site and the panel.</noscript>
+  <script src="../dil.js?v=4" data-sozluk="ortak oto"></script>
   <script src="ortak.js?v=6"></script>
   <script src="oto.js?v=5"></script>
 </body>

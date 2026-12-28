@@ -15,7 +15,10 @@ const ORI_DIL = (() => {
   // Türkiye'dekilere ve tarayıcısında Türkçe olanlara Türkçe, kalan herkese İngilizce açılır.
   function ilk() {
     const istek = new URLSearchParams(location.search).get('lang');
-    if (Object.hasOwn(DILLER, istek)) return istek;
+    if (Object.hasOwn(DILLER, istek)) {
+      try { localStorage.setItem(SAKLA, istek); } catch { /* yoksay */ } // sonraki sayfalar da bu dilde açılsın
+      return istek;
+    }
     try {
       const kayitli = localStorage.getItem(SAKLA);
       if (Object.hasOwn(DILLER, kayitli)) return kayitli;
