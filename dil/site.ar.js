@@ -248,7 +248,7 @@ ORI_DIL.ekle('ar', 'site', {
   'Send': 'أرسل',
   'Edit': 'عدّل',
   'After launch': 'بعد الإطلاق',
-  'We support you for a year after launch day at no extra charge. After that, support is paid.': 'ندعمك سنة كاملة بعد يوم الإطلاق من دون أجر إضافي. وبعدها يصبح الدعم مدفوعًا.',
+  'We support you for a year after launch day at no extra charge. After that, the fee is set by agreement.': 'ندعمك سنة كاملة بعد يوم الإطلاق من دون أجر إضافي. وبعدها تُحدَّد أجرة الدعم بالاتفاق.',
   'If something stops working': 'إن توقف شيء عن العمل',
   'You write to info@ori.software, and we look into it and fix it.': 'تكتب إلى <bdi>info@ori.software</bdi>، فنبحث عن السبب ونصلحه.',
   'Panel training': 'التدريب على لوحة التحكم',

@@ -89,7 +89,7 @@ const EN = {
   'step4.text': 'Your site opens and we show your team how to use everything.',
 
   'care.title': 'After launch',
-  'care.lead': 'We support you for a year after launch day at no extra charge. After that, support is paid.',
+  'care.lead': 'We support you for a year after launch day at no extra charge. After that, the fee is set by agreement.',
   'c1.title': 'If something stops working',
   'c1.text': 'You write to info@ori.software, and we look into it and fix it.',
   'c2.title': 'Panel training',

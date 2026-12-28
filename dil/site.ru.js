@@ -249,7 +249,7 @@ ORI_DIL.ekle('ru', 'site', {
   'Send': 'Отправить',
   'Edit': 'Исправить',
   'After launch': 'После запуска',
-  'We support you for a year after launch day at no extra charge. After that, support is paid.': 'Целый год после запуска мы поддерживаем сайт без доплаты. Дальше поддержка платная.',
+  'We support you for a year after launch day at no extra charge. After that, the fee is set by agreement.': 'Целый год после запуска мы поддерживаем сайт без доплаты. Дальше стоимость поддержки определяется по договорённости.',
   'If something stops working': 'Если что-\u2060то перестало работать',
   'You write to info@ori.software, and we look into it and fix it.': 'Пишете на info@ori.software, мы разбираемся и исправляем.',
   'Panel training': 'Обучение работе с панелью',
