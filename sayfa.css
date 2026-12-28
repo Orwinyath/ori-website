@@ -93,3 +93,6 @@ main h2{margin:0;font-size:clamp(34px,3.7vw,50px);letter-spacing:-.045em;line-he
   .pj-giris{padding-block:56px 36px}.pj{margin-bottom:76px}.pj-sahne{padding:7% 6% 0;border-radius:20px}.pj-pc{width:92%;min-height:240px;object-fit:cover;object-position:0 0}.pj-tel{width:27%}.pj-yazi ul{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.rk-filmler video{transition:none}}
+
+/* ---------- Gizlilik ---------- */
+html:lang(ru) .sy-bas h1{font-size:clamp(28px,8.2vw,44px)}.sy-liste dd a{text-decoration:underline;text-underline-offset:4px}.sy-bas .sy-tarih{color:var(--muted);font-size:15px}
