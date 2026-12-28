@@ -6,6 +6,7 @@ ORI_DIL.ekle('ar', 'site', {
   'ori home': 'الصفحة الرئيسية لموقع ori',
   'Main menu': 'القائمة الرئيسية',
   'Screens from the demos: website, control panel and video ad': 'شاشات من النماذج: موقع ولوحة تحكم وفيديو إعلاني',
+  'Digital Solutions &amp; <span class="gradient-text">Software Studio</span>': 'حلول رقمية <span class="gradient-text">واستوديو برمجيات</span>',
   'We create web experiences, custom software, digital advertising and smart automation for businesses across industries.': 'نطوّر مواقع ويب وأنظمة برمجية مخصّصة وإعلانات رقمية وحلول أتمتة ذكية للأعمال في مختلف القطاعات.',
   'Our approach': 'نهجنا',
   'Every business has different needs. The solution should be different too.': 'لكل عمل احتياجات مختلفة، والحل يجب أن يكون مختلفًا أيضًا.',

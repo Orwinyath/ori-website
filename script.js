@@ -10,6 +10,7 @@ const EN = {
   'aria.nav': 'Main menu',
   'aria.visual': 'Screens from the demos: website, control panel and video ad',
 
+  'hero.title': 'Digital Solutions &amp; <span class="gradient-text">Software Studio</span>',
   'hero.lead': 'We create web experiences, custom software, digital advertising and smart automation for businesses across industries.',
 
   'brand.label': 'Our approach',
