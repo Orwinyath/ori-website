@@ -10,8 +10,11 @@ const EN = {
   'aria.nav': 'Main menu',
   'aria.visual': 'Screens from the demos: website, control panel and video ad',
 
-  'hero.title': 'Websites and software that <span class="gradient-text">make work easier.</span>',
-  'hero.lead': 'We make the website your customers visit, the control panel you run things from, and your ads. Whatever your industry.',
+  'hero.lead': 'We create web experiences, custom software, digital advertising and smart automation for businesses across industries.',
+
+  'brand.label': 'Our approach',
+  'brand.title': 'Every business has different needs. The solution should be different too.',
+  'brand.text': 'Take a step into the digital world with us.',
   'hero.cta': 'Explore the demos <span>↗</span>',
   'hero.more': 'Tell us about your project',
 
