@@ -92,8 +92,8 @@ const EN = {
   'care.lead': 'We support you for a year after launch day at no extra charge. After that, support is paid.',
   'c1.title': 'If something stops working',
   'c1.text': 'You write to info@ori.software, and we look into it and fix it.',
-  'c2.title': 'If someone new joins',
-  'c2.text': 'We show them the panel too. Anyone who forgets how a screen works can ask again.',
+  'c2.title': 'Panel training',
+  'c2.text': 'We show you how to use the panel at handover. Later training isn’t part of support.',
   'c3.title': 'When the year is up',
   'c3.text': 'We talk about the price of support before the year ends. Whether to carry on is up to you.',
 
