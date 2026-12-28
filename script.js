@@ -100,6 +100,48 @@ const EN = {
   'c3.title': 'When the year is up',
   'c3.text': 'We talk about the price of support before the year ends. Whether to carry on is up to you.',
 
+  'hs.turizm': 'Hotel',
+  'hs.restoran': 'Restaurant',
+  'hs.uretim': 'Manufacturer',
+  'hs.oto': 'Car service',
+  'aria.sectors': 'Which demo to show',
+  'you.label': 'From you',
+  'you.1': 'A short message is enough.',
+  'you.2': 'You read the plan and approve it.',
+  'you.3': 'You write down what you don’t like.',
+  'you.4': 'The people who will use the panel are there that day.',
+  'fit.title': 'If any of this sounds familiar',
+  'fit.lead': 'Pick the one closest to you and see an example.',
+  'f1.title': 'Customers can’t find you on Maps',
+  'f1.text': 'We create your listing or fill in what’s missing, so directions, hours and phone number are right.',
+  'f2.title': 'Your site doesn’t open properly on phones',
+  'f2.text': 'We build you a new one that is easy to use on a phone. Open the examples on yours.',
+  'f3.title': 'The phone rings for bookings while you’re working',
+  'f3.text': 'Customers see the free times on your site and pick one. The booking appears in your calendar.',
+  'f4.title': 'One order is in your messages, another in a notebook',
+  'f4.text': 'Orders line up on one screen. You can see what to prepare and what to ship.',
+  'f5.title': 'You reprint the menu or catalogue when prices change',
+  'f5.text': 'You change the price in the panel, and the page behind the QR code shows the new one.',
+  'f6.title': 'You have no videos to post on Instagram',
+  'f6.text': 'We make a 15-second video with a voice-over for your business.',
+  'faq.title': 'Common questions',
+  'faq.lead': 'If your question isn’t here, write to us.',
+  'faq.link': 'Ask a question',
+  'q1.q': 'How is the price set?',
+  'q1.a': 'It depends on what you want. A one-page site takes far less work than a panel that tracks stock. Once we’ve heard what you need, we tell you what we’ll build, how long it takes and what it costs. We start when you approve.',
+  'q2.q': 'Are the businesses in the demos real?',
+  'q2.a': 'No, we made the names up. The sites and panels do work, so you can place a sample order or book a visit.',
+  'q3.q': 'My industry isn’t in the demos. Can you still do it?',
+  'q3.a': 'Tell us what you do and we’ll look into it. The demos are there to give you an idea, and your screens are designed around your own work. If you need something we can’t do, we say so at the start.',
+  'q4.q': 'We’re in another city or country. Is that a problem?',
+  'q4.a': 'Not at all. We write by email and send you a link to the screens. You try them on your own phone or computer and tell us what you think.',
+  'q5.q': 'Can my site be in more than one language?',
+  'q5.a': 'Yes. This site and the demos open in Turkish, English, Russian and Arabic. Change the language in the menu above to see.',
+  'q6.q': 'Whose name are the Google accounts in?',
+  'q6.a': 'Yours. We come in as a manager. If you stop working with us, you keep both the Maps listing and the ad history.',
+  'q7.q': 'What if the AI writes something wrong to a customer?',
+  'q7.a': 'Its reply can be wrong, so you read it before it goes out. Nothing you haven’t approved reaches the customer. If you want it to answer questions like your address and hours by itself, you allow that separately.',
+
   'contact.title': 'Let’s talk about your project',
   'contact.lead': 'A few sentences about what you do and what you need is enough.',
   'contact.label': 'Email',
@@ -170,6 +212,8 @@ function ciz() {
   ariaNodes.forEach(n => { n.setAttribute('aria-label', L(n.dataset.trAria, EN[n.dataset.i18nAria])); });
   // Demolardan ekran görüntüleri: gorseller/oto/vitrin-panel-tr.webp
   document.querySelectorAll('img[data-shot]').forEach(n => { n.src = n.src.replace(/-[a-z]{2}\.webp$/, `-${ORI_DIL.kod}.webp`); });
+
+  heroResimler();
 
   document.title = L(TR_META.title, EN['meta.title']);
   metaDesc.content = L(TR_META.description, EN['meta.description']);
@@ -276,11 +320,53 @@ function reklamdanGelen() {
   document.getElementById('message').value = L('İşletmemin adı ve ilçesi: ', 'My business name and district: ');
 }
 
-// Açılıştaki video: hareket azaltma açıksa ya da ekranda değilse oynamaz
+// Açılış: bir işletmenin sitesi, paneli ve videosu birlikte görünür, altı saniyede bir sonraki işletmeye geçer.
+// Ziyaretçi bir sektör seçince geçiş durur; hareket azaltma ya da veri tasarrufu açıksa hiç başlamaz.
+const heroGorsel = document.querySelector('.hero-visual');
 const heroFilm = document.querySelector('.hv-film');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
-  new IntersectionObserver(([k]) => (k.isIntersecting ? heroFilm.play().catch(() => {}) : heroFilm.pause())).observe(heroFilm);
+const heroDugmeler = [...document.querySelectorAll('.hero-sektor button')];
+const heroHareket = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+const HERO_SURE = 6000;
+let heroSektor = 'turizm', heroGorunur = false, heroOtomatik = heroHareket, heroSayac, heroSira = 0;
+
+function heroResimler() {
+  const yol = tur => `gorseller/${heroSektor}/vitrin-${tur}-${ORI_DIL.kod}.webp`;
+  document.querySelector('.hv-site').src = yol('site');
+  document.querySelector('.hv-panel').src = yol('panel');
 }
+function heroOynat() {
+  if (heroHareket && heroGorunur) heroFilm.play().catch(() => {}); else heroFilm.pause();
+}
+function heroKur() {
+  clearTimeout(heroSayac);
+  const calisiyor = heroOtomatik && heroGorunur && !document.hidden && !heroGorsel.matches(':hover,:focus-visible');
+  document.querySelector('.hero-sektor').classList.toggle('akiyor', calisiyor);
+  if (calisiyor) heroSayac = setTimeout(() => heroGec(heroDugmeler[(heroDugmeler.findIndex(b => b.dataset.sektor === heroSektor) + 1) % heroDugmeler.length].dataset.sektor), HERO_SURE);
+}
+async function heroGec(sektor) {
+  const sira = ++heroSira;
+  clearTimeout(heroSayac);
+  heroSektor = sektor;
+  heroDugmeler.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sektor === sektor)));
+  heroGorsel.href = `demo/${sektor}.html`;
+  // Yeni resimler inene kadar eskiler ekranda kalır
+  const insin = Promise.all(['site', 'panel'].map(tur => { const r = new Image(); r.src = `gorseller/${sektor}/vitrin-${tur}-${ORI_DIL.kod}.webp`; return r.decode().catch(() => {}); }));
+  await insin;
+  if (sira !== heroSira) return;
+  heroGorsel.classList.add('degisiyor');
+  await new Promise(t => setTimeout(t, heroHareket ? 260 : 0));
+  if (sira !== heroSira) return;
+  heroResimler();
+  heroFilm.poster = `gorseller/${sektor}/film-1.webp`;
+  heroFilm.src = `gorseller/${sektor}/film-kucuk.mp4`;
+  heroGorsel.classList.remove('degisiyor');
+  heroOynat();
+  heroKur();
+}
+heroDugmeler.forEach(b => b.addEventListener('click', () => { heroOtomatik = false; heroKur(); if (b.dataset.sektor !== heroSektor) heroGec(b.dataset.sektor); }));
+['pointerenter', 'pointerleave', 'focus', 'blur'].forEach(o => heroGorsel.addEventListener(o, heroKur));
+document.addEventListener('visibilitychange', heroKur);
+new IntersectionObserver(([k]) => { heroGorunur = k.isIntersecting; heroOynat(); heroKur(); }, { threshold: .2 }).observe(heroGorsel);
 
 // Aynı ekranın bilgisayarda ve telefonda nasıl göründüğü
 const viewSwitch = document.querySelector('.gor-dugme');
