@@ -1,7 +1,7 @@
 // Ana sayfa ve demo listesi: Rusça
 // Anahtar İngilizce cümle, {} değişen parça. Yazım kuralları: dil.js, "Sözlükler"
 ORI_DIL.ekle('ru', 'site', {
-  'ori | Websites, business software and advertising': 'ori | Сайты, программы для бизнеса и реклама',
+  'ori | Websites, custom software and digital advertising': 'ori | Сайты, программы на заказ и цифровая реклама',
   'We build websites, control panels, online shops and ads for businesses. Try working demos for twelve industries.': 'Делаем сайты, панели управления, интернет-магазины и рекламу для бизнеса. Попробуйте рабочие демо для двенадцати отраслей.',
   'ori home': 'ori, на главную',
   'Main menu': 'Главное меню',
@@ -180,7 +180,7 @@ ORI_DIL.ekle('ru', 'site', {
   'Don’t see your industry?': 'Не нашли свою отрасль?',
   'Tell us how your business runs and we’ll design around it.': 'Расскажите, как устроена ваша работа, и мы сделаем под неё.',
   'Tell us about your business': 'Рассказать о своём деле',
-  'Brands, people, prices and figures in the demos are fictional. People in the photos are models.': 'Бренды, люди, цены и цифры в демо вымышлены. На фотографиях модели.',
+  'Brands, people, prices and figures in the demos are fictional. People in the photos are models. On your own site, till, courier and text message connections depend on the programs you use.': 'Бренды, люди, цены и цифры в демо вымышлены. На фотографиях модели. На вашем сайте подключение кассы, доставки и СМС зависит от программ, которыми вы пользуетесь.',
   'Fitness and Pilates': 'Фитнес и пилатес',
   'Wedding venues': 'Свадебные площадки',
   'Courses': 'Учебные центры',
@@ -271,7 +271,7 @@ ORI_DIL.ekle('ru', 'site', {
   'ori | Our projects': 'ori | Наши проекты',
   'Work by ori: websites, control panels and ads.': 'Работы ori: сайты, панели управления и реклама.',
   'Our projects': 'Наши проекты',
-  'This is where we share the work we’ve launched. Our own website comes first.': 'Здесь мы показываем запущенные работы. Первым идёт наш собственный сайт.',
+  'First the work we’ve launched, then the samples we made for twelve industries.': 'Сначала работы, которые мы запустили, ниже примеры для двенадцати отраслей.',
   'Our own website': 'Наш собственный сайт',
   'We set ourselves up the way we suggest to our clients. The site opens in four languages, and our email runs on the same domain.': 'Мы сделали для себя то же, что предлагаем клиентам. Сайт открывается на четырёх языках, почта работает на том же домене.',
   'Twelve industry demos': 'Демо для двенадцати отраслей',
@@ -279,10 +279,10 @@ ORI_DIL.ekle('ru', 'site', {
   'Domain and business email': 'Домен и корпоративная почта',
   'Explore the demos': 'Посмотреть демо',
   'Client work will be here too': 'Здесь появятся и работы для клиентов',
-  'When a job goes live, and if the owner is happy for us to show it, we add it to this page. For now, the demos show what we’d build in your industry.': 'Когда работа запущена и владелец не против, мы добавляем её сюда. А пока посмотрите в демо, что мы сделали бы для вашей отрасли.',
+  'When a job goes live, and if the owner is happy for us to show it, we add it to this page.': 'Когда работа запущена и владелец не против, мы добавляем её на эту страницу.',
 
   // Yapay zekâ örneği, yayın sonrası destek, form ve Gizlilik sayfası
-  'It reads each message and writes a reply, which goes to the customer once you approve it. If you want it to answer simple questions like your address and opening hours by itself, you can allow that too. In the evening it sums up how many orders came in and what is running low.': 'Читает сообщение и пишет ответ, а клиенту он уходит после вашего согласия. На простые вопросы, например об адресе и часах работы, можно разрешить отвечать самому. Вечером подводит итог: сколько пришло заказов и какой товар заканчивается.',
+  'It reads each message and writes a reply, which goes to the customer once you approve it. If you want it to answer simple questions like your address and opening hours by itself, you can allow that too. It takes order and stock details only from the programs we connect it to. In the evening it sums up how many orders came in and what is running low.': 'Читает сообщение и пишет ответ, а клиенту он уходит после вашего согласия. На простые вопросы, например об адресе и часах работы, можно разрешить отвечать самому. Данные о заказах и остатках берёт только из программ, которые мы к нему подключили. Вечером подводит итог: сколько пришло заказов и какой товар заканчивается.',
   'Example: a customer’s message and a reply waiting for your approval': 'Пример: сообщение клиента и ответ, который ждёт вашего согласия',
   'Customer, 22:47': 'Клиент, 22:47',
   'Hello, has the order I placed on Friday been shipped?': 'Здравствуйте, мой заказ от пятницы уже отправили?',
@@ -293,7 +293,7 @@ ORI_DIL.ekle('ru', 'site', {
   'After launch': 'После запуска',
   'We support you for a year after launch day at no extra charge. After that, the fee is set by agreement.': 'Целый год после запуска мы поддерживаем сайт без доплаты. Дальше стоимость поддержки определяется по договорённости.',
   'If something stops working': 'Если что-\u2060то перестало работать',
-  'You write to info@ori.software, and we look into it and fix it.': 'Пишете на info@ori.software, мы разбираемся и исправляем.',
+  'You write to info@ori.software, and we look into it and fix it. Fixing faults is part of support.': 'Напишите на info@ori.software, мы разберёмся и исправим. Исправление ошибок входит в поддержку.',
   'Panel training': 'Обучение работе с панелью',
   'We show you how to use the panel at handover. Later training isn’t part of support.': 'Как пользоваться панелью, показываем при сдаче проекта. Обучение после этого в поддержку не входит.',
   'When the year is up': 'Когда год закончится',
@@ -321,5 +321,14 @@ ORI_DIL.ekle('ru', 'site', {
   'What the site keeps in your browser': 'Что сайт хранит в браузере',
   'It remembers the language you chose. There are no advertising or tracking cookies. The pages load from GitHub and the fonts from Google, so those two companies see your IP address. What you type into the demos isn’t sent to us.': 'Он запоминает выбранный язык. Рекламных и следящих cookie нет. Страницы загружаются с GitHub, шрифты с Google, поэтому эти две компании видят ваш IP-\u2060адрес. То, что вы пишете в демо, нам не отправляется.',
   'Your rights': 'Ваши права',
-  'You can ask which of your details we hold and who has received them, have them corrected or deleted, and object to their use (article 11 of the same law). Just email us, and we answer within 30 days. You can also complain to the Turkish Personal Data Protection Board.': 'Вы можете узнать, какие ваши данные есть у нас и кому они переданы, попросить исправить их или удалить и возразить против их использования (статья 11 того же закона). Достаточно письма, ответим в течение 30 дней. Можно также подать жалобу в турецкий Совет по защите персональных данных.'
+  'You can ask which of your details we hold and who has received them, have them corrected or deleted, and object to their use (article 11 of the same law). Just email us, and we answer within 30 days. You can also complain to the Turkish Personal Data Protection Board.': 'Вы можете узнать, какие ваши данные есть у нас и кому они переданы, попросить исправить их или удалить и возразить против их использования (статья 11 того же закона). Достаточно письма, ответим в течение 30 дней. Можно также подать жалобу в турецкий Совет по защите персональных данных.',
+  'If you want something new': 'Если нужно что-⁠то новое',
+  'New pages and new features aren’t part of support. Tell us what you want and we give you the price before we start.': 'Новые страницы и функции в поддержку не входят. Напишите, что нужно, и мы назовём цену до начала работы.',
+  'What you pay other companies': 'Что платится другим компаниям',
+  'The domain, hosting, text messages and similar services cost extra. We list the ones you’ll need in the quote.': 'Домен, хостинг, СМС и подобные услуги оплачиваются отдельно. Какие из них понадобятся, пишем в предложении.',
+  'Can it connect to the programs I already use?': 'Подключится ли это к программам, которыми я уже пользуюсь?',
+  'That depends on the program, because it has to allow connections. Tell us which till, courier and text message services you use and we check them first. If one can’t be connected, we say so before we start.': 'Зависит от программы: она должна разрешать подключение. Напишите, какими кассой, службой доставки и СМС вы пользуетесь, мы сначала это проверим. Если что-⁠то подключить нельзя, скажем до начала работы.',
+  'Sample conversation': 'Пример переписки',
+  'Sample work': 'Примеры работ',
+  'We made these businesses up. Each has a website, a control panel and a video ad, and you can open and try them all.': 'Эти компании мы придумали. У каждой есть сайт, панель управления и рекламный ролик, всё можно открыть и попробовать.',
 }, 'Onest:wght@400;500;600;700');

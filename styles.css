@@ -85,7 +85,7 @@ html.menu-acik{overflow:hidden}
 @media(max-width:380px){.gor-dugme button{gap:7px;padding:0 12px}}
 
 /* Hizmetler: yapay zekâ kartı ve örnek cevap */
-.service-yz{min-height:316px;padding-inline-end:calc(46% + 24px)}
+.service-yz{min-height:352px;padding-inline-end:calc(46% + 24px)}
 .yz-ornek{position:absolute;inset-block:0;inset-inline-end:28px;width:42%;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .service-yz .yz-ornek p{margin:0;padding:14px 16px;border-radius:14px;color:#e6e7ec;font-size:15px;line-height:1.5}.yz-ornek p>span{display:block}.yz-ornek small{display:block;margin-bottom:4px;color:#a5a9b5;font-size:13px}
 .yz-gelen{margin-inline-end:28px!important;background:#20242f}.yz-cevap{margin-inline-start:28px!important;background:#2a2347;box-shadow:0 0 0 1px #a58aff59}
@@ -155,3 +155,7 @@ html.menu-acik{overflow:hidden}
 .process-step .sizden{margin:0;padding:14px 16px;border-radius:10px;background:#141720;color:#e6e7ec;font-size:15px;line-height:1.45}.sizden small{display:block;margin-bottom:3px;color:#b8a1ff;font-size:13px;font-weight:600}
 @media(max-width:850px){.process-grid{grid-template-columns:1fr 1fr;row-gap:0}.process-step .sizden{margin-bottom:40px}}@media(max-width:480px){.process-grid{grid-template-columns:1fr}.process-step .sizden{margin-bottom:34px}}
 @media(prefers-reduced-motion:reduce){.hero-visual>*,.kart-gor img,.tanidik li a{transition:none}}
+
+.yz-ornek em{color:#a5a9b5;font-size:13px;font-style:normal;font-weight:600}
+/* Botlar için tuzak kutu, ziyaretçi görmez */
+.contact-form .tuzak{display:none}
