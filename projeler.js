@@ -14,7 +14,7 @@ const PROJELER = [
     ad: 'ori.software', tur: ['Kendi sitemiz', 'Our own website'], tarih: '2026-12', gorsel: 'ori',
     metin: ['Müşterilerimize önerdiğimiz kurulumu önce kendimiz için yaptık. Site dört dilde açılıyor, mail adresimiz de aynı alan adında.', 'We set ourselves up the way we suggest to our clients. The site opens in four languages, and our email runs on the same domain.'],
     yapilan: [['Web sitesi', 'Website'], ['On iki sektör demosu', 'Twelve industry demos'], ['Seslendirmeli reklam videoları', 'Video ads with voice-over'], ['Alan adı ve kurumsal mail', 'Domain and business email']],
-    link: ['demolar.html', 'Demoları gezin', 'Explore the demos']
+    link: ['demolar.html', 'Çalışan demoları deneyin', 'Try the working demos']
   }
 ];
 
