@@ -33,9 +33,9 @@ const EN = {
   's3.text': 'Sell your products online too. When something sells in the shop, the site’s stock goes down as well.',
   's3.link': 'Visit the shop <span>↗</span>',
 
-  's4.title': 'Video ads',
-  's4.text': '15-second videos with a voice-over. Use them on Instagram, TikTok and your own site.',
-  's4.link': 'Watch the videos <span>↗</span>',
+  's4.title': 'Ads and social media',
+  's4.text': 'We set up your social media pages and make your posts and videos, all in your own style.',
+  's4.link': 'See the samples <span>↗</span>',
 
   's7.title': 'Google Ads and Maps',
   's7.text': 'We put your business on Google Maps and run your ads. Customers go from there to your site. We can also set up email with your business name.',
@@ -122,8 +122,8 @@ const EN = {
   'f4.text': 'Orders line up on one screen. You can see what to prepare and what to ship.',
   'f5.title': 'You reprint the menu or catalogue when prices change',
   'f5.text': 'You change the price in the panel, and the page behind the QR code shows the new one.',
-  'f6.title': 'You have no videos to post on Instagram',
-  'f6.text': 'We make a 15-second video with a voice-over for your business.',
+  'f6.title': 'You don’t know what to post on Instagram',
+  'f6.text': 'We tidy up your page and make your posts and videos.',
   'faq.title': 'Common questions',
   'faq.lead': 'If your question isn’t here, write to us.',
   'faq.link': 'Ask a question',
@@ -171,7 +171,7 @@ const EN = {
   'opt.ecom': 'Online shop',
   'opt.google': 'Google Ads and Maps',
   'opt.mail': 'Business email',
-  'opt.ads': 'Video ad',
+  'opt.ads': 'Social media and video ads',
   'opt.other': 'Other / Not sure yet',
 
   'mail.subject': 'ori website',
