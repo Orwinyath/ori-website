@@ -16,26 +16,26 @@ const EN = {
   'brand.label': 'Our approach',
   'brand.title': 'Every business has different needs. The solution should be different too.',
   'brand.text': 'Take a step into the digital world with us.',
-  'hero.cta': 'Explore the demos <span>↗</span>',
+  'hero.cta': 'Try the working demos <span>↗</span>',
   'hero.more': 'Tell us about your project',
 
   'services.title': 'What we do',
 
   's1.title': 'Websites',
   's1.text': 'A website made just for you, in your business’s own identity, will help you reach more people online.',
-  's1.link': 'Browse sample sites <span>↗</span>',
+  's1.link': 'See website examples <span>↗</span>',
 
   's2.title': 'Control panels and software',
   's2.text': 'Orders, stock, calendar and customer records are on one screen. No more checking a notebook, your messages and a spreadsheet.',
-  's2.link': 'Try a panel <span>↗</span>',
+  's2.link': 'Open a control panel <span>↗</span>',
 
   's3.title': 'Online shops',
   's3.text': 'Sell your products online too. When something sells in the shop, the site’s stock goes down as well.',
-  's3.link': 'Visit a sample shop <span>↗</span>',
+  's3.link': 'Visit the shop <span>↗</span>',
 
   's4.title': 'Video ads',
   's4.text': '15-second videos with a voice-over. Use them on Instagram, TikTok and your own site.',
-  's4.link': 'Watch a video <span>↗</span>',
+  's4.link': 'Watch the videos <span>↗</span>',
 
   's7.title': 'Google Ads and Maps',
   's7.text': 'We put your business on Google Maps and run your ads. Customers go from there to your site. We can also set up email with your business name.',
@@ -43,7 +43,7 @@ const EN = {
 
   's5.title': 'AI assistants',
   's5.text': 'It reads each message and writes a reply, which goes to the customer once you approve it. If you want it to answer simple questions like your address and opening hours by itself, you can allow that too. It takes order and stock details only from the programs we connect it to. In the evening it sums up how many orders came in and what is running low.',
-  's5.link': 'Ask if it would help you <span>↗</span>',
+  's5.link': 'Would this suit you? <span>↗</span>',
 
   'yz.aria': 'Example: a customer’s message and a reply waiting for your approval',
   'yz.label': 'Sample conversation',
@@ -56,7 +56,7 @@ const EN = {
 
   's6.title': 'Need something else?',
   's6.text': 'Which job takes up most of your time? Write to us and we’ll tell you whether we can help.',
-  's6.link': 'Write to us <span>↗</span>',
+  's6.link': 'Tell us about it and we’ll take a look <span>↗</span>',
 
   'approach.title': 'We learn your business first',
   'approach.text': 'Who takes the orders, who counts the stock, what do customers ask most? We design the screens around those answers.',
@@ -75,7 +75,7 @@ const EN = {
 
   'demos.title': 'Try before you buy',
   'demos.text': 'We built a working example for twelve industries. Place an order, book a visit, then see what the business sees.',
-  'demos.link': 'Explore the demos <span>↗</span>',
+  'demos.link': 'Try the working demos <span>↗</span>',
 
   'process.title': 'How we work',
   'process.lead': 'What happens between our first talk and launch day?',
