@@ -10,12 +10,11 @@ const EN = {
   'aria.nav': 'Main menu',
   'aria.visual': 'Screens from the demos: website, control panel and video ad',
 
-  'hero.title': 'Digital Solutions &amp; <span class="gradient-text">Software Studio</span>',
-  'hero.lead': 'We create web experiences, custom software, digital advertising and smart automation for businesses across industries.',
+  'hero.title': 'Tell us about your business. <span class="gradient-text">We’ll work out what you really need.</span>',
+  'hero.lead': 'A website, custom software, an online shop, advertising or automation… We start by listening to how your business runs, then build what fits.',
 
   'brand.label': 'Our approach',
   'brand.title': 'Every business has different needs. The solution should be different too.',
-  'brand.text': 'Take a step into the digital world with us.',
   'hero.cta': 'Try the working demos <span>↗</span>',
   'hero.more': 'Tell us about your project',
 
