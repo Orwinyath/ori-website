@@ -150,10 +150,9 @@ html.menu-acik{overflow:hidden}
 @media(max-width:850px){.tanidik,.sorular{grid-template-columns:1fr;gap:30px}.tanidik{margin-bottom:85px}.sorular{padding-bottom:85px}.yan-baslik{position:static}.yan-baslik p{margin-bottom:0}.yan-baslik .service-link{margin-top:10px}.tanidik strong{font-size:19px}.tanidik li a{gap:18px;padding:20px 0}.sorular summary{font-size:18px;padding:20px 0}}
 [dir=rtl] :is(h1,h2,.tanidik strong,.sorular summary){letter-spacing:0}
 
-/* Adımlarda müşteriden istenen */
-.process-grid{row-gap:0}.process-step{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}.process-step>p:not(.sizden){margin-bottom:22px}
-.process-step .sizden{margin:0;padding:14px 16px;border-radius:10px;background:#141720;color:#e6e7ec;font-size:15px;line-height:1.45}.sizden small{display:block;margin-bottom:3px;color:#b8a1ff;font-size:13px;font-weight:600}
-@media(max-width:850px){.process-grid{grid-template-columns:1fr 1fr;row-gap:0}.process-step .sizden{margin-bottom:40px}}@media(max-width:480px){.process-grid{grid-template-columns:1fr}.process-step .sizden{margin-bottom:34px}}
+/* Çalışma adımları: başlıklar ve metinler aynı hizada başlar */
+.process-grid{row-gap:0}.process-step{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}.process-step>p{margin-bottom:0}
+@media(max-width:850px){.process-grid{grid-template-columns:1fr 1fr;row-gap:0}.process-step>p{margin-bottom:40px}}@media(max-width:480px){.process-grid{grid-template-columns:1fr}.process-step>p{margin-bottom:34px}}
 @media(prefers-reduced-motion:reduce){.hero-visual>*,.kart-gor img,.tanidik li a{transition:none}}
 
 .yz-ornek em{color:#a5a9b5;font-size:13px;font-style:normal;font-weight:600}
