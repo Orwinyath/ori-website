@@ -1,7 +1,7 @@
 // Ana sayfa ve demo listesi: Arapça
 // Anahtar İngilizce cümle, {} değişen parça. Yazım kuralları: dil.js, "Sözlükler"
 ORI_DIL.ekle('ar', 'site', {
-  'ori | Websites, business software and advertising': 'ori | مواقع وبرامج للأعمال وإعلانات',
+  'ori | Websites, custom software and digital advertising': 'ori | مواقع وبرمجيات مخصّصة وإعلانات رقمية',
   'We build websites, control panels, online shops and ads for businesses. Try working demos for twelve industries.': 'نصمّم المواقع ولوحات التحكم والمتاجر الإلكترونية والإعلانات للأعمال. جرّب نماذج تعمل فعلًا لاثني عشر مجالًا.',
   'ori home': 'الصفحة الرئيسية لموقع ori',
   'Main menu': 'القائمة الرئيسية',
@@ -179,7 +179,7 @@ ORI_DIL.ekle('ar', 'site', {
   'Don’t see your industry?': 'مجالك ليس هنا؟',
   'Tell us how your business runs and we’ll design around it.': 'احكِ لنا كيف يسير عملك، ونصمّم على قياسه.',
   'Tell us about your business': 'احكِ لنا عن عملك',
-  'Brands, people, prices and figures in the demos are fictional. People in the photos are models.': 'العلامات التجارية والأشخاص والأسعار والأرقام في النماذج خيالية. والأشخاص في الصور عارضون.',
+  'Brands, people, prices and figures in the demos are fictional. People in the photos are models. On your own site, till, courier and text message connections depend on the programs you use.': 'العلامات التجارية والأشخاص والأسعار والأرقام في النماذج خيالية. والأشخاص في الصور عارضون. في موقعك يتوقف ربط الصندوق والشحن والرسائل النصية على البرامج التي تستخدمها.',
   'Fitness and Pilates': 'اللياقة والبيلاتس',
   'Wedding venues': 'قاعات الأفراح',
   'Courses': 'مراكز الدورات',
@@ -270,7 +270,7 @@ ORI_DIL.ekle('ar', 'site', {
   'ori | Our projects': 'ori | مشاريعنا',
   'Work by ori: websites, control panels and ads.': 'أعمال ori: مواقع ولوحات تحكم وإعلانات.',
   'Our projects': 'مشاريعنا',
-  'This is where we share the work we’ve launched. Our own website comes first.': 'نعرض هنا الأعمال التي أطلقناها، وأولها موقعنا نحن.',
+  'First the work we’ve launched, then the samples we made for twelve industries.': 'أولًا الأعمال التي أطلقناها، وتحتها نماذج أعددناها لاثني عشر قطاعًا.',
   'Our own website': 'موقعنا',
   'We set ourselves up the way we suggest to our clients. The site opens in four languages, and our email runs on the same domain.': 'جهّزنا لأنفسنا ما نقترحه على زبائننا. يفتح الموقع بأربع لغات، وبريدنا على اسم النطاق نفسه.',
   'Twelve industry demos': 'نماذج لاثني عشر مجالًا',
@@ -278,10 +278,10 @@ ORI_DIL.ekle('ar', 'site', {
   'Domain and business email': 'اسم النطاق وبريد باسم العمل',
   'Explore the demos': 'جرّب النماذج',
   'Client work will be here too': 'ستجد هنا أعمال زبائننا أيضًا',
-  'When a job goes live, and if the owner is happy for us to show it, we add it to this page. For now, the demos show what we’d build in your industry.': 'عندما يُطلق عمل ويوافق صاحبه على عرضه، نضيفه إلى هذه الصفحة. وحتى ذلك الحين ترى في النماذج ما يمكن أن نقدّمه في مجالك.',
+  'When a job goes live, and if the owner is happy for us to show it, we add it to this page.': 'عندما ينطلق عمل ويوافق صاحبه، نضيفه إلى هذه الصفحة.',
 
   // Yapay zekâ örneği, yayın sonrası destek, form ve Gizlilik sayfası
-  'It reads each message and writes a reply, which goes to the customer once you approve it. If you want it to answer simple questions like your address and opening hours by itself, you can allow that too. In the evening it sums up how many orders came in and what is running low.': 'يقرأ الرسالة ويكتب الرد، ولا يصل إلى الزبون إلا بعد موافقتك. وإن أردت أن يجيب وحده عن الأسئلة البسيطة كالعنوان وأوقات العمل، يمكنك السماح له بذلك. وفي المساء يلخّص لك عدد الطلبات وما أوشك على النفاد.',
+  'It reads each message and writes a reply, which goes to the customer once you approve it. If you want it to answer simple questions like your address and opening hours by itself, you can allow that too. It takes order and stock details only from the programs we connect it to. In the evening it sums up how many orders came in and what is running low.': 'يقرأ الرسالة ويكتب الرد، ولا يصل إلى الزبون إلا بعد موافقتك. وإن أردت أن يجيب وحده عن الأسئلة البسيطة كالعنوان وأوقات العمل، يمكنك السماح له بذلك. يأخذ بيانات الطلبات والمخزون من البرامج التي نربطه بها فقط. وفي المساء يلخّص لك عدد الطلبات وما أوشك على النفاد.',
   'Example: a customer’s message and a reply waiting for your approval': 'مثال: رسالة من زبون ورد ينتظر موافقتك',
   'Customer, 22:47': 'زبون، 22:47',
   'Hello, has the order I placed on Friday been shipped?': 'مرحبًا، هل شُحن الطلب الذي قدّمته يوم الجمعة؟',
@@ -292,7 +292,7 @@ ORI_DIL.ekle('ar', 'site', {
   'After launch': 'بعد الإطلاق',
   'We support you for a year after launch day at no extra charge. After that, the fee is set by agreement.': 'ندعمك سنة كاملة بعد يوم الإطلاق من دون أجر إضافي. وبعدها تُحدَّد أجرة الدعم بالاتفاق.',
   'If something stops working': 'إن توقف شيء عن العمل',
-  'You write to info@ori.software, and we look into it and fix it.': 'تكتب إلى <bdi>info@ori.software</bdi>، فنبحث عن السبب ونصلحه.',
+  'You write to info@ori.software, and we look into it and fix it. Fixing faults is part of support.': 'اكتب إلى info@ori.software فنبحث عن السبب ونصلحه. إصلاح الأعطال ضمن الدعم.',
   'Panel training': 'التدريب على لوحة التحكم',
   'We show you how to use the panel at handover. Later training isn’t part of support.': 'نشرح لك استخدام لوحة التحكم عند التسليم. أما التدريب بعد ذلك فليس ضمن الدعم.',
   'When the year is up': 'حين تنتهي السنة',
@@ -320,5 +320,14 @@ ORI_DIL.ekle('ar', 'site', {
   'What the site keeps in your browser': 'ماذا يحفظ الموقع في متصفحك',
   'It remembers the language you chose. There are no advertising or tracking cookies. The pages load from GitHub and the fonts from Google, so those two companies see your IP address. What you type into the demos isn’t sent to us.': 'يتذكّر اللغة التي اخترتها. لا توجد ملفات تعريف ارتباط للإعلانات أو التتبع. تُحمَّل الصفحات من GitHub والخطوط من Google، لذلك ترى هاتان الشركتان عنوان IP الخاص بك. وما تكتبه في النماذج التجريبية لا يُرسل إلينا.',
   'Your rights': 'حقوقك',
-  'You can ask which of your details we hold and who has received them, have them corrected or deleted, and object to their use (article 11 of the same law). Just email us, and we answer within 30 days. You can also complain to the Turkish Personal Data Protection Board.': 'يمكنك أن تسأل عن بياناتك الموجودة لدينا ومن حصل عليها، وأن تطلب تصحيحها أو حذفها، وأن تعترض على استخدامها (المادة 11 من القانون نفسه). تكفي رسالة بالبريد، ونجيب خلال 30 يومًا. ولك أيضًا أن تشتكي إلى مجلس حماية البيانات الشخصية في تركيا.'
+  'You can ask which of your details we hold and who has received them, have them corrected or deleted, and object to their use (article 11 of the same law). Just email us, and we answer within 30 days. You can also complain to the Turkish Personal Data Protection Board.': 'يمكنك أن تسأل عن بياناتك الموجودة لدينا ومن حصل عليها، وأن تطلب تصحيحها أو حذفها، وأن تعترض على استخدامها (المادة 11 من القانون نفسه). تكفي رسالة بالبريد، ونجيب خلال 30 يومًا. ولك أيضًا أن تشتكي إلى مجلس حماية البيانات الشخصية في تركيا.',
+  'If you want something new': 'إذا أردت شيئًا جديدًا',
+  'New pages and new features aren’t part of support. Tell us what you want and we give you the price before we start.': 'الصفحات والميزات الجديدة ليست ضمن الدعم. اكتب لنا ما تريد، ونخبرك بالسعر قبل أن نبدأ.',
+  'What you pay other companies': 'ما يُدفع لشركات أخرى',
+  'The domain, hosting, text messages and similar services cost extra. We list the ones you’ll need in the quote.': 'النطاق والاستضافة والرسائل النصية وما يشبهها لها تكلفة منفصلة. نكتب في العرض ما ستحتاج إليه منها.',
+  'Can it connect to the programs I already use?': 'هل يرتبط بالبرامج التي أستخدمها الآن؟',
+  'That depends on the program, because it has to allow connections. Tell us which till, courier and text message services you use and we check them first. If one can’t be connected, we say so before we start.': 'يتوقف ذلك على البرنامج نفسه، فلا بد أن يسمح بالربط. اكتب لنا أي برنامج تستخدم للصندوق والشحن والرسائل النصية، ونفحصه أولًا. إن تعذّر ربط أحدها نخبرك قبل أن نبدأ.',
+  'Sample conversation': 'محادثة للتوضيح',
+  'Sample work': 'نماذج من عملنا',
+  'We made these businesses up. Each has a website, a control panel and a video ad, and you can open and try them all.': 'هذه الأعمال من تأليفنا. لكل منها موقع ولوحة تحكم وفيديو إعلاني، ويمكنك فتحها كلها وتجربتها.',
 }, 'IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Alexandria:wght@600;700;800');

@@ -2,7 +2,7 @@
 // Türkçesi doğrudan index.html içinde, İngilizcesi burada; Rusçası ve Arapçası dil/site.ru.js ve dil/site.ar.js içinde.
 const { L } = ORI_DIL;
 const EN = {
-  'meta.title': 'ori | Websites, business software and advertising',
+  'meta.title': 'ori | Websites, custom software and digital advertising',
   'meta.description': 'We build websites, control panels, online shops and ads for businesses. Try working demos for twelve industries.',
   'meta.ogDescription': 'We build websites, control panels, online shops and ads for businesses. Try working demos for twelve industries.',
 
@@ -42,10 +42,11 @@ const EN = {
   's7.link': 'See what we do <span>↗</span>',
 
   's5.title': 'AI assistants',
-  's5.text': 'It reads each message and writes a reply, which goes to the customer once you approve it. If you want it to answer simple questions like your address and opening hours by itself, you can allow that too. In the evening it sums up how many orders came in and what is running low.',
+  's5.text': 'It reads each message and writes a reply, which goes to the customer once you approve it. If you want it to answer simple questions like your address and opening hours by itself, you can allow that too. It takes order and stock details only from the programs we connect it to. In the evening it sums up how many orders came in and what is running low.',
   's5.link': 'Ask if it would help you <span>↗</span>',
 
   'yz.aria': 'Example: a customer’s message and a reply waiting for your approval',
+  'yz.label': 'Sample conversation',
   'yz.from': 'Customer, 22:47',
   'yz.ask': 'Hello, has the order I placed on Friday been shipped?',
   'yz.draft': 'Reply waiting for your approval',
@@ -94,7 +95,11 @@ const EN = {
   'care.title': 'After launch',
   'care.lead': 'We support you for a year after launch day at no extra charge. After that, the fee is set by agreement.',
   'c1.title': 'If something stops working',
-  'c1.text': 'You write to info@ori.software, and we look into it and fix it.',
+  'c1.text': 'You write to info@ori.software, and we look into it and fix it. Fixing faults is part of support.',
+  'c4.title': 'If you want something new',
+  'c4.text': 'New pages and new features aren’t part of support. Tell us what you want and we give you the price before we start.',
+  'c5.title': 'What you pay other companies',
+  'c5.text': 'The domain, hosting, text messages and similar services cost extra. We list the ones you’ll need in the quote.',
   'c2.title': 'Panel training',
   'c2.text': 'We show you how to use the panel at handover. Later training isn’t part of support.',
   'c3.title': 'When the year is up',
@@ -133,6 +138,8 @@ const EN = {
   'q2.a': 'No, we made the names up. The sites and panels do work, so you can place a sample order or book a visit.',
   'q3.q': 'My industry isn’t in the demos. Can you still do it?',
   'q3.a': 'Tell us what you do and we’ll look into it. The demos are there to give you an idea, and your screens are designed around your own work. If you need something we can’t do, we say so at the start.',
+  'q8.q': 'Can it connect to the programs I already use?',
+  'q8.a': 'That depends on the program, because it has to allow connections. Tell us which till, courier and text message services you use and we check them first. If one can’t be connected, we say so before we start.',
   'q4.q': 'We’re in another city or country. Is that a problem?',
   'q4.a': 'Not at all. We write by email and send you a link to the screens. You try them on your own phone or computer and tell us what you think.',
   'q5.q': 'Can my site be in more than one language?',
@@ -250,7 +257,8 @@ async function gonder() {
     // Bize gelen mail her dilde aynı görünsün diye konu Türkçe yazılır; yanıtla deyince ziyaretçinin adresi çıkar
     body: JSON.stringify({
       access_key: FORM_ANAHTARI, from_name: 'ori.software', subject: `Siteden mesaj: ${konu}`,
-      name: form.get('name'), email: form.get('email'), Konu: konu, Dil: ORI_DIL.diller[ORI_DIL.kod][0], message: form.get('message')
+      name: form.get('name'), email: form.get('email'), Konu: konu, Dil: ORI_DIL.diller[ORI_DIL.kod][0], message: form.get('message'),
+      ...(form.has('botcheck') && { botcheck: true }) // gizli kutuyu yalnız botlar işaretler, servis o mesajı eler
     }),
     signal: AbortSignal.timeout(20000)
   });
