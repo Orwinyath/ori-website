@@ -12,6 +12,7 @@ ORI_DIL.ekle('ru', 'ortak', {
   'We’re open': 'Сейчас открыто',
   'day and night': 'круглосуточно',
   'until {}': 'до {1}',
+  'we’ll post the reopening date here': 'дату открытия напишем здесь',
   'We’re closed': 'Сейчас закрыто',
   'open {} at {}': 'откроемся {1} в {2}',
   'open Sunday at {}': 'откроемся в воскресенье в {1}',

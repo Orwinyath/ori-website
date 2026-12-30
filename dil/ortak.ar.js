@@ -12,6 +12,7 @@ ORI_DIL.ekle('ar', 'ortak', {
   'We’re open': 'مفتوح الآن',
   'day and night': 'ليلًا ونهارًا',
   'until {}': 'حتى {1}',
+  'we’ll post the reopening date here': 'سنكتب موعد الافتتاح هنا',
   'We’re closed': 'مغلق الآن',
   'open {} at {}': 'نفتح {1} الساعة {2}',
   'open Sunday at {}': 'نفتح يوم الأحد الساعة {1}',
