@@ -292,7 +292,7 @@ ORI_DIL.ekle('ru', 'site', {
   'At handover we show your team how to use the panel.': 'При передаче показываем вашим сотрудникам, как пользоваться панелью.',
   'At the end of the year': 'Когда год закончится',
   'If support is to continue, we tell you the fee for the new period before the year runs out. Whether to carry on is up to you.': 'Если поддержка продолжится, стоимость нового периода сообщим до окончания срока. Продолжать или нет, решаете вы.',
-  'Your message reaches us by email, and we reply to the address you enter. <a href="gizlilik.html">Read how we use your details.</a>': 'Сообщение придёт нам на почту, ответим на указанный вами адрес. <a href="gizlilik.html">Как мы используем ваши данные</a>',
+  'Your message reaches us by email, and we reply to the address you enter. <a href="privacy.html">Read how we use your details.</a>': 'Сообщение придёт нам на почту, ответим на указанный вами адрес. <a href="privacy.html">Как мы используем ваши данные</a>',
   'Sending...': 'Отправляем...',
   'Your message couldn’t be sent. You can copy it with the button below and email it to info@ori.software.': 'Не удалось отправить сообщение. Скопируйте его кнопкой ниже и пришлите на info@ori.software.',
   'We’ve got your message': 'Мы получили ваше сообщение',

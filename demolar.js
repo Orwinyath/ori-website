@@ -1,12 +1,6 @@
-// Demo vitrini. Kartların metni ve bağlantıları demolar.html içinde; burada dil, ekran görüntüleri ve videolar ayarlanır.
+// Demo vitrini. Kartların metni ve bağlantıları demos.html içinde; burada dil, ekran görüntüleri ve videolar ayarlanır.
 const kartlar = [...document.querySelectorAll('.vt')];
 const kartVar = id => kartlar.some(k => k.id === id);
-
-// Eski demo bağlantıları (#restoran-yazilim, #restoran-site) yeni sayfalara gitsin
-const [eskiSektor, eskiTur] = location.hash.slice(1).split('-');
-if (eskiTur && kartVar(eskiSektor)) {
-  location.replace(`demo/${eskiSektor}.html#${eskiTur === 'site' ? 'site' : 'panel'}`);
-}
 
 const $ = id => document.getElementById(id);
 const { L } = ORI_DIL;
@@ -16,18 +10,18 @@ let durgun = Boolean(azHareket);
 
 // Kartlar ve demolar hangi ekranda gösterilsin? Başta ziyaretçinin kendi cihazı seçilidir.
 const cihaz = () => (innerWidth > 900 ? 'bilgisayar' : 'telefon');
-let ekran = ['bilgisayar', 'telefon'].find(x => x === new URLSearchParams(location.search).get('gorunum')) || cihaz();
+let ekran = { desktop: 'bilgisayar', phone: 'telefon' }[new URLSearchParams(location.search).get('view')] || cihaz();
 
 function kartiHazirla(k) {
-  const tel = ekran === 'telefon', { marka } = k.dataset;
-  const sayfa = `demo/${k.id}.html${ekran === cihaz() ? '' : `?gorunum=${ekran}`}`;
+  const tel = ekran === 'telefon', { marka, demo } = k.dataset;
+  const sayfa = `demo/${k.id}.html${ekran === cihaz() ? '' : `?view=${tel ? 'phone' : 'desktop'}`}`;
   k.classList.toggle('tel', tel);
   k.querySelector('.vt-ac').href = sayfa;
   k.querySelector('.vt-film').href = `${sayfa}#film`;
   [['site', L('web sitesi', 'website')], ['panel', L('yönetim paneli', 'control panel')]].forEach(([tur, ad]) => {
     const a = k.querySelector(`.vt-${tur}`), img = a.querySelector('img');
     a.href = `${sayfa}#${tur}`;
-    img.src = `gorseller/${k.id}/vitrin-${tel ? 'telefon-' : ''}${tur}-${ORI_DIL.kod}.webp`;
+    img.src = `gorseller/${demo}/vitrin-${tel ? 'telefon-' : ''}${tur}-${ORI_DIL.kod}.webp`;
     [img.width, img.height] = tel ? [585, 1266] : [1120, 700];
     img.alt = `${marka}: ${ad}`;
   });
@@ -89,6 +83,6 @@ $('dur').addEventListener('click', () => {
 
 ORI_DIL.hazirsa(() => {
   ciz();
-  // Dil ve ekran seçimi kartların boyunu değiştirebilir, #emlak gibi bağlantılara yeniden gidilir
+  // Dil ve ekran seçimi kartların boyunu değiştirebilir, #real-estate gibi bağlantılara yeniden gidilir
   if (kartVar(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
 });

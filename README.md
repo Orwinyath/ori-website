@@ -9,12 +9,14 @@ ori için hazırlanmış, dört dilli (Türkçe, İngilizce, Rusça, Arapça), r
 - `script.js` — ana sayfanın metinleri ve iletişim formu
 - `menu.js` — üst menü ve sektör listesi
 - `dil.js`, `dil.css`, `dil/` — dil seçimi, sağdan sola düzen, Rusça ve Arapça sözlükler
-- `reklam.html`: Google Haritalar kaydı, Google reklamları, kurumsal mail ve reklam videosu
-- `projeler.html`, `projeler.js`: yapılan işler. Yeni iş `projeler.js` içindeki `PROJELER` listesine eklenir, alanların açıklaması dosyanın başındadır. Müşterinin izni olmadan işini eklemeyin
+- `advertising.html`: Google Haritalar kaydı, Google reklamları, kurumsal mail ve reklam videosu
+- `projects.html`, `projeler.js`: yapılan işler. Yeni iş `projeler.js` içindeki `PROJELER` listesine eklenir, alanların açıklaması dosyanın başındadır. Müşterinin izni olmadan işini eklemeyin
 - `sayfa.js`, `sayfa.css`: Reklam, Projelerimiz ve Gizlilik sayfalarının ortak kodu ve görünümü
-- `gizlilik.html`: gizlilik metni. Form servisi ya da toplanan bilgi değişirse burası da güncellenir
-- `demolar.html`, `demolar.css`, `demolar.js`: on iki sektör demosunun vitrini. Kartların Türkçesi ve İngilizcesi `demolar.html` içindedir
-- `demo/`: her sektörün kendi sayfası (`restoran`, `guzellik`, `perakende`, `klinik`, `emlak`, `turizm`, `kimya`, `uretim`, `oto`, `spor`, `dugun`, `kurs`); ortak altyapı `ortak.js` ve `ortak.css` içinde. Bu dosyalar değişince HTML içindeki `?v=` numarasını artırın
+- `privacy.html`: gizlilik metni. Form servisi ya da toplanan bilgi değişirse burası da güncellenir
+- `demos.html`, `demolar.css`, `demolar.js`: on iki sektör demosunun vitrini. Kartların Türkçesi ve İngilizcesi `demos.html` içindedir
+- `demo/`: her sektörün kendi sayfası (`restaurant.html`, `beauty.html` …), kodu ve görünümü Türkçe adlı dosyalarda (`restoran.js`, `restoran.css`); ortak altyapı `ortak.js` ve `ortak.css` içinde. Bu dosyalar değişince HTML içindeki `?v=` numarasını artırın
+- `routes.js`: sayfa, bölüm ve parametre adları. Adresler İngilizcedir (`/demo/restaurant.html#desserts`, `?table=5`). Yeni sayfa ya da bölüm açarken adını İngilizce verin
+- `reklam.html`, `demolar.html`, `projeler.html`, `gizlilik.html` ve `demo/` içindeki Türkçe adlı `.html` dosyaları eski adreslerdir, yalnızca yeni sayfaya yönlendirir. Silmeyin, paylaşılmış linkler ve karekodlar bunlarla çalışır
 - `gorseller/` — demolardaki fotoğraf, video ve sesler; kaynaklar ve lisans `gorseller/KAYNAKLAR.md` içinde
 
 ## GitHub Pages üzerinde yayınlama

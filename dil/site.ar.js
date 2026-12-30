@@ -291,7 +291,7 @@ ORI_DIL.ekle('ar', 'site', {
   'At handover we show your team how to use the panel.': 'عند التسليم نشرح لفريقك كيف يستخدم اللوحة.',
   'At the end of the year': 'في نهاية السنة',
   'If support is to continue, we tell you the fee for the new period before the year runs out. Whether to carry on is up to you.': 'إن استمر الدعم نخبرك برسوم الفترة الجديدة قبل انتهاء المدة. والاستمرار قرارك أنت.',
-  'Your message reaches us by email, and we reply to the address you enter. <a href="gizlilik.html">Read how we use your details.</a>': 'تصلنا رسالتك بالبريد الإلكتروني، ونرد على العنوان الذي تكتبه. <a href="gizlilik.html">اقرأ كيف نستخدم بياناتك</a>',
+  'Your message reaches us by email, and we reply to the address you enter. <a href="privacy.html">Read how we use your details.</a>': 'تصلنا رسالتك بالبريد الإلكتروني، ونرد على العنوان الذي تكتبه. <a href="privacy.html">اقرأ كيف نستخدم بياناتك</a>',
   'Sending...': 'جارٍ الإرسال...',
   'Your message couldn’t be sent. You can copy it with the button below and email it to info@ori.software.': 'تعذّر إرسال رسالتك. انسخها بالزر أدناه وأرسلها إلى info@ori.software',
   'We’ve got your message': 'وصلتنا رسالتك',

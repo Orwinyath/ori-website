@@ -7,7 +7,7 @@ const ORI = (() => {
   const { L } = ORI_DIL; // diller ve sözlükler: ../dil.js
   let cfg, s, view = 'site', toastTimer, shown, still = false;
   // Sayfa kendi içinde, bir telefon ya da bilgisayar çerçevesinde açılmışsa (bkz. "Telefon ve bilgisayar görünümü")
-  const inner = new URLSearchParams(location.search).has('ic') && parent !== window;
+  const inner = new URLSearchParams(location.search).has('inner') && parent !== window;
   if (inner) document.documentElement.classList.add('ic');
   const cache = new Map();
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -217,7 +217,7 @@ const ORI = (() => {
   // ---------- Çizim ----------
   const frame = () => `
     <header class="ori-cubuk">
-      <a class="ori-geri" href="../demolar.html" aria-label="${L('Tüm demolara dön', 'Back to all demos')}"><svg class="ori-logo" viewBox="0 3 113.25 55.5" aria-hidden="true"><path fill-rule="evenodd" d="M0 33a25 25 0 1 0 50 0a25 25 0 1 0 -50 0ZM12.5 33a12.5 12.5 0 1 0 25 0a12.5 12.5 0 1 0 -25 0ZM60 58V32A22 22 0 0 1 82 10H87V22.5H82A9.5 9.5 0 0 0 72.5 32V58ZM99 58V26h12.5V58Z"/><path class="nokta" d="M97.25 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"/></svg><span class="ori-yol">${icon('geri')}${L('Tüm demolar', 'All demos')}</span></a>
+      <a class="ori-geri" href="../demos.html" aria-label="${L('Tüm demolara dön', 'Back to all demos')}"><svg class="ori-logo" viewBox="0 3 113.25 55.5" aria-hidden="true"><path fill-rule="evenodd" d="M0 33a25 25 0 1 0 50 0a25 25 0 1 0 -50 0ZM12.5 33a12.5 12.5 0 1 0 25 0a12.5 12.5 0 1 0 -25 0ZM60 58V32A22 22 0 0 1 82 10H87V22.5H82A9.5 9.5 0 0 0 72.5 32V58ZM99 58V26h12.5V58Z"/><path class="nokta" d="M97.25 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"/></svg><span class="ori-yol">${icon('geri')}${L('Tüm demolar', 'All demos')}</span></a>
       <nav class="ori-gorunum" aria-label="${L('Demo görünümü', 'Demo view')}">
         ${[['site', L('Web sitesi', 'Website')], ['panel', L('Yönetim paneli', 'Control panel')], ['film', cfg.filmAdi ? L(...cfg.filmAdi) : L('Reklam videosu', 'Video ad')]].map(([id, name]) => `<a href="#${id}" data-view="${id}">${name}${id === 'panel' ? '<i class="ori-yeni" hidden></i>' : ''}</a>`).join('')}
       </nav>
@@ -233,7 +233,7 @@ const ORI = (() => {
     <main class="panel gorunum" id="g-panel" hidden>${panelFrame()}</main>
     <main class="cihazlar gorunum" id="g-cihaz" hidden></main>
     <main class="film gorunum" id="g-film" hidden>${filmFrame()}</main>
-    <footer class="ori-alt"><h2>${L('Başka bir işletmeniz mi var?', 'A different kind of business?')}</h2><nav aria-label="${L('Diğer sektörler', 'Other industries')}">${SECTORS.filter(([id]) => id !== cfg.id).map(([id, tr, en]) => `<a href="${id}.html">${L(tr, en)}</a>`).join('')}</nav><button type="button" class="ori-dur alt" data-still aria-pressed="false"></button></footer>
+    <footer class="ori-alt"><h2>${L('Başka bir işletmeniz mi var?', 'A different kind of business?')}</h2><nav aria-label="${L('Diğer sektörler', 'Other industries')}">${SECTORS.filter(([id]) => id !== cfg.id).map(([id, tr, en]) => `<a href="${ORI_ADRES.demo(id)}.html">${L(tr, en)}</a>`).join('')}</nav><button type="button" class="ori-dur alt" data-still aria-pressed="false"></button></footer>
     <dialog class="marka katman" id="katman"><div data-part="katman"></div></dialog>
     <div class="bildirim" role="status" id="bildirim"></div>`;
 
@@ -354,7 +354,7 @@ const ORI = (() => {
     devices.show(framed);
     $$('.ori-gorunum a').forEach(a => a.toggleAttribute('aria-current', a.dataset.view === view));
     document.body.dataset.acik = view;
-    $('[data-cta]').href = `../index.html?demo=${cfg.id}-${view === 'panel' ? 'yazilim' : 'site'}#iletisim`;
+    $('[data-cta]').href = `../index.html?demo=${ORI_ADRES.demo(cfg.id)}-${view === 'panel' ? 'software' : 'site'}#contact`;
     if (inner) return;
     if (view === 'panel' && s.fresh) { s.fresh = false; refresh(); }
     if (view === 'film') film.enter(); else film.stop();
@@ -452,14 +452,14 @@ const ORI = (() => {
   const wide = () => innerWidth > 900;
   const PC = 1280;
   const devices = {
-    want: new URLSearchParams(location.search).get('gorunum'), frames: [],
+    want: { phone: 'telefon', desktop: 'bilgisayar' }[new URLSearchParams(location.search).get('view')], frames: [],
     phone() { return this.want === 'telefon'; },
     on() { return !inner && view !== 'film' && (this.want === 'telefon' ? wide() : this.want === 'bilgisayar' && !wide()); },
     choose(id) {
       this.want = id;
       try {
         const url = new URL(location.href);
-        if (this.on()) url.searchParams.set('gorunum', id); else url.searchParams.delete('gorunum');
+        if (this.on()) url.searchParams.set('view', this.phone() ? 'phone' : 'desktop'); else url.searchParams.delete('view');
         history.replaceState(null, '', url);
       } catch (e) { /* adres değiştirilemiyorsa görünüm yine çalışır */ }
       if (view === 'film') { setView('site'); return; }
@@ -483,7 +483,7 @@ const ORI = (() => {
       box.innerHTML = `<div class="c-yazi"><h1>${phone ? L('Telefonda böyle görünür', 'This is how it looks on a phone') : L('Bilgisayarda böyle görünür', 'This is how it looks on a computer')}</h1>
         <p>${L('İki ekran birbirine bağlı. Müşteriniz sitede ne yaparsa, sizin ekranınızda hemen görünür. Deneyin.', 'The two screens are linked. Whatever your customer does on the site shows up on your screen right away. Try it.')}</p>
         ${phone ? '' : `<p class="c-ipucu">${L('Telefonu yan çevirirseniz ekranlar büyür.', 'Turn your phone sideways for a bigger view.')}</p>`}</div>
-        ${['site', 'panel'].map(id => `<figure class="cihaz" data-id="${id}"><figcaption>${name[id]}${phone ? '' : `<button type="button" data-buyut="${id}" aria-pressed="false">${icon('buyut')}<span>${L('Yakınlaştır', 'Zoom in')}</span></button>`}</figcaption><div class="c-kasa"><div class="c-ekran"><iframe title="${esc(name[id])}" src="${location.pathname.split('/').pop() || `${cfg.id}.html`}?ic=1&lang=${ORI_DIL.kod}#${id}"></iframe></div></div></figure>`).join('')}`;
+        ${['site', 'panel'].map(id => `<figure class="cihaz" data-id="${id}"><figcaption>${name[id]}${phone ? '' : `<button type="button" data-buyut="${id}" aria-pressed="false">${icon('buyut')}<span>${L('Yakınlaştır', 'Zoom in')}</span></button>`}</figcaption><div class="c-kasa"><div class="c-ekran"><iframe title="${esc(name[id])}" src="${location.pathname.split('/').pop() || `${ORI_ADRES.demo(cfg.id)}.html`}?inner=1&lang=${ORI_DIL.kod}#${id}"></iframe></div></div></figure>`).join('')}`;
       this.frames = $$('iframe', box);
     },
     // Çerçeve gerçek ekran ölçüsünde çizilir, sayfaya sığacak kadar küçültülür

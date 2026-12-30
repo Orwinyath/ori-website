@@ -155,7 +155,7 @@ const EN = {
   'form.message': 'Tell us about your business and what you need',
   'form.messagePh': 'For example: we take orders by phone and want to take them online too.',
   'form.submit': 'Send message <span>↗</span>',
-  'form.note': 'Your message reaches us by email, and we reply to the address you enter. <a href="gizlilik.html">Read how we use your details.</a>',
+  'form.note': 'Your message reaches us by email, and we reply to the address you enter. <a href="privacy.html">Read how we use your details.</a>',
   'form.copy': 'Copy message',
   'form.status': 'Sending...',
   'form.failed': 'Your message couldn’t be sent. You can copy it with the button below and email it to info@ori.software.',
@@ -291,7 +291,7 @@ copyButton.addEventListener('click', async () => {
   }
 });
 
-// Demolardan gelen ziyaretçi için formu hazırla (?demo=restoran-yazilim)
+// Demolardan gelen ziyaretçi için formu hazırla (?demo=restaurant-software)
 const DEMO_SECTORS = {
   restoran: ['Restoran & fast-food', 'Restaurants & fast food'],
   guzellik: ['Güzellik & bakım', 'Beauty & care'],
@@ -307,17 +307,17 @@ const DEMO_SECTORS = {
   dugun: ['Düğün & davet mekânı', 'Wedding venue']
 };
 function demodanGelen() {
-  const [sektor, tur] = (new URLSearchParams(location.search).get('demo') || '').split('-');
-  if (!Object.hasOwn(DEMO_SECTORS, sektor)) return;
+  const [, ad, tur] = (new URLSearchParams(location.search).get('demo') || '').match(/^(.+)-(site|software)$/) || [], sektor = ORI_ADRES.demoId(ad);
+  if (!sektor) return;
   const [tr, en] = DEMO_SECTORS[sektor];
   document.getElementById('service').selectedIndex = tur === 'site' ? 0 : 1;
   document.getElementById('message').value = L(`${tr} demonuzu gezdim, işletmem için benzerini istiyorum.\n`, `I tried your ${en} demo and would like something similar for my business.\n`);
 }
 
-// Reklam sayfasından gelen ziyaretçi (?konu=google)
+// Reklam sayfasından gelen ziyaretçi (?topic=google)
 function reklamdanGelen() {
   const secenek = document.querySelector('#service option[data-konu]');
-  if (new URLSearchParams(location.search).get('konu') !== secenek.dataset.konu) return;
+  if (new URLSearchParams(location.search).get('topic') !== secenek.dataset.konu) return;
   secenek.selected = true;
   document.getElementById('message').value = L('İşletmemin adı ve ilçesi: ', 'My business name and district: ');
 }
@@ -350,7 +350,7 @@ async function heroGec(sektor) {
   clearTimeout(heroSayac);
   heroSektor = sektor;
   heroDugmeler.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sektor === sektor)));
-  heroGorsel.href = `demo/${sektor}.html`;
+  heroGorsel.href = `demo/${ORI_ADRES.demo(sektor)}.html`;
   // Yeni resimler inene kadar eskiler ekranda kalır
   const insin = Promise.all(['site', 'panel'].map(tur => { const r = new Image(); r.src = `gorseller/${sektor}/vitrin-${tur}-${ORI_DIL.kod}.webp`; return r.decode().catch(() => {}); }));
   await insin;
