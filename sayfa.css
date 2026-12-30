@@ -106,7 +106,7 @@ html:lang(ru) .sy-bas h1{font-size:clamp(28px,8.2vw,44px)}.sy-liste dd a{text-de
 @media(prefers-reduced-motion:reduce){.pj-ornek img{transition:none}}
 
 /* ---------- Sosyal medya sayfaları: her marka kendi renginde ---------- */
-#kampanya{padding-bottom:0}
+#campaign{padding-bottom:0}
 .sm-sayfalar{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
 .sm-sayfa{display:flex;flex-direction:column;padding-top:24px;border-radius:26px;background:var(--z);color:var(--y);overflow:hidden;box-shadow:0 0 0 1px #ffffff1f}
 .sm-restoran{--z:#14100d;--y:#f4ece1;--s:#b9ae9f;--v:#ffb81c;--vy:#1a1204;--k:#a33d1c;--ky:#ffeede;--u:#f4ead9;--uy:#16110d;--f:italic 900 1em/1.02 'Sansita','Alegreya Sans','Cairo',sans-serif}

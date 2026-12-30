@@ -14,14 +14,14 @@ const PROJELER = [
     ad: 'ori.software', tur: ['Kendi sitemiz', 'Our own website'], tarih: '2026-12', gorsel: 'ori',
     metin: ['Müşterilerimize önerdiğimiz kurulumu önce kendimiz için yaptık. Site dört dilde açılıyor, mail adresimiz de aynı alan adında.', 'We set ourselves up the way we suggest to our clients. The site opens in four languages, and our email runs on the same domain.'],
     yapilan: [['Web sitesi', 'Website'], ['On iki sektör demosu', 'Twelve industry demos'], ['Seslendirmeli reklam videoları', 'Video ads with voice-over'], ['Alan adı ve kurumsal mail', 'Domain and business email']],
-    link: ['demolar.html', 'Çalışan demoları deneyin', 'Try the working demos']
+    link: ['demos.html', 'Çalışan demoları deneyin', 'Try the working demos']
   }
 ];
 
 oriSayfa(() => {
   const { L, kod, yerel } = ORI_DIL;
   const ay = t => new Date(`${t}-15T12:00:00Z`).toLocaleDateString(yerel, { month: 'long', year: 'numeric' });
-  document.getElementById('projeler').innerHTML = PROJELER.map((p, i) => {
+  document.getElementById('projects').innerHTML = PROJELER.map((p, i) => {
     const gor = tel => `gorseller/projeler/${p.gorsel}-${tel ? 'telefon-' : ''}${p.tekDil || kod}.webp`;
     const dis = /^https?:/.test(p.link[0]) ? ' target="_blank" rel="noopener"' : '';
     return `

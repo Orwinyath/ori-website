@@ -98,6 +98,8 @@ const MALZEME = {
   kahve: ['Türk kahvesi, su', 'Turkish coffee, water', [.3, .3, .1, .8, 0, .1, 0], '']
 };
 
+// Kategorilerin sayfadaki bölüm adları: restaurant.html#desserts
+const BOLUM = { burger: 'burgers', izgara: 'grill', baslangic: 'starters', salata: 'salads', yan: 'sides', tatli: 'desserts', icecek: 'drinks' };
 const KATEGORI = [
   ['burger', 'Burgerler', 'Burgers', 'Köfteler 150 gram, kömürde pişiyor. Kıyma olduğu için içini pembe bırakmıyoruz.', 'Patties are 150 g, cooked over charcoal. It’s minced beef, so we don’t leave it pink inside.', 'duman'],
   ['izgara', 'Izgara', 'From the grill', 'Sipariş gelince ateşe koyuyoruz, 20 dakikayı bulabiliyor.', 'It goes on the fire when you order, so allow 20 minutes.', 'antrikot'],
@@ -272,8 +274,8 @@ const karekod = (() => {
   };
 })();
 // Karekod, sitenin yayındaki adresini taşır; telefonla okutulunca menü o masayla açılır
-const YAYIN = 'https://ori.software/demo/restoran.html';
-const menuAdresi = ({ dukkan, masa }) => `${/^https:\/\/[^/]*(github\.io|ori\.software)\//.test(location.href) ? location.origin + location.pathname : YAYIN}?masa=${masa}${dukkan ? `&dukkan=${DUKKAN[dukkan][4]}` : ''}`;
+const YAYIN = 'https://ori.software/demo/restaurant.html';
+const menuAdresi = ({ dukkan, masa }) => `${/^https:\/\/[^/]*(github\.io|ori\.software)\//.test(location.href) ? location.origin + location.pathname : YAYIN}?table=${masa}${dukkan ? `&shop=${DUKKAN[dukkan][4]}` : ''}`;
 const karekodSvg = yeri => { const k = karekod(menuAdresi(yeri)), n = k.length, { masa } = yeri; return `<svg class="kb-karekod" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="${L(`Masa ${masa} karekodu`, `QR code for table ${masa}`)}"><path d="${k.map((r, y) => r.map((x, z) => (x ? `M${z} ${y}h1v1h-1z` : '')).join('')).join('')}"/></svg>`; };
 
 // Kanuna göre karekod kullanan yerin masada bunu yazması gerekiyor
@@ -322,8 +324,8 @@ ORI.basla({
   id: 'restoran', brand: 'Kor Burger', sector: ['Restoran', 'Restaurant'],
   filmAdi: ['Tanıtım videosu', 'Promo video'],
   init: () => {
-    const q = new URLSearchParams(location.search), dukkan = Math.max(0, DUKKAN.findIndex(d => d[4] && d[4] === q.get('dukkan')));
-    const masa = Math.min(DUKKAN[dukkan][3], Math.max(1, parseInt(q.get('masa'), 10) || 7));
+    const q = new URLSearchParams(location.search), dukkan = Math.max(0, DUKKAN.findIndex(d => d[4] && d[4] === q.get('shop')));
+    const masa = Math.min(DUKKAN[dukkan][3], Math.max(1, parseInt(q.get('table'), 10) || 7));
     return {
       dukkan, masa, yemem: [], fiyat: {}, tarif: {}, bitti: ['mantar'], gizli: [], guncel: 10, pkat: 'burger', duzen: 'kor',
       zam: { kat: 'hepsi', oran: 8 }, kod: { dukkan, masa }, okutma: 184,
@@ -334,14 +336,14 @@ ORI.basla({
   yer: { tel: '0232 000 00 00', adres: ['Kıbrıs Şehitleri Cd. 128, Alsancak', '128 Kıbrıs Şehitleri Cd., Alsancak'], harita: 'Kıbrıs Şehitleri Caddesi 128, Alsancak, Konak, İzmir', saat: Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(g => [g, ['11.00', '02.00']])) },
 
   site: s => `
-    <section class="kb-kapak" id="kb-kapak">
+    <section class="kb-kapak" id="cover">
       <picture><source media="(max-width:700px)" srcset="../gorseller/restoran/giris-tel.webp"><img src="../gorseller/restoran/giris.webp" alt="${L('Izgarada alevlerin üstünde pişen etler ve maşayı tutan usta', 'Meat cooking over open flames, the cook’s hands holding tongs')}" fetchpriority="high"></picture>
       <div class="kap"><div class="kb-karsi">
         <p class="kb-masa">${icon('konum')}${virgullu([isim(DUKKAN[s.dukkan][0]), L(`Masa ${s.masa}`, `table ${s.masa}`)])}</p>
         <h1 class="kb-logo">Kor Burger</h1>
         <p class="kb-tanit">${L('Kömürde burger, köfte ve et. 2016’dan beri Kıbrıs Şehitleri’ndeyiz.', 'Burgers, köfte and steak over charcoal. On Kıbrıs Şehitleri Street since 2016.')}</p>
         ${yer.acik()}
-        <div class="kb-basla">${go('kb-burger', `${L('Menüye bakın', 'See the menu')}${icon('ok')}`, 'kb-dugme')}
+        <div class="kb-basla">${go('burgers', `${L('Menüye bakın', 'See the menu')}${icon('ok')}`, 'kb-dugme')}
           <div class="kb-diller" role="group" aria-label="${L('Menü dili', 'Menu language')}">${Object.entries(ORI_DIL.diller).map(([k, [x]]) => `<button type="button" data-lang="${k}" lang="${k}" aria-pressed="${k === ORI_DIL.kod}">${x}</button>`).join('')}</div></div>
         ${part('tarih', 'p', 'kb-kucuk')}
       </div>
@@ -350,15 +352,15 @@ ORI.basla({
 
     <div class="kap kb-govde">
       <div class="kb-yan">
-        <a class="kb-logo" href="#kb-kapak" data-go="kb-kapak">Kor Burger</a>
+        <a class="kb-logo" href="#cover" data-go="cover">Kor Burger</a>
         ${btn('katAc', '', cizim(KARE), 'kb-tumu', `aria-label="${L('Bütün kategoriler', 'All categories')}"`)}
-        <nav class="m-nav kb-katlar" aria-label="${L('Kategoriler', 'Categories')}">${KATEGORI.map(([id, tr, en]) => go(`kb-${id}`, `${L(tr, en)}<small>${URUNLER.filter(u => u.kat === id).length}</small>`)).join('')}</nav>
+        <nav class="m-nav kb-katlar" aria-label="${L('Kategoriler', 'Categories')}">${KATEGORI.map(([id, tr, en]) => go(BOLUM[id], `${L(tr, en)}<small>${URUNLER.filter(u => u.kat === id).length}</small>`)).join('')}</nav>
         ${part('eleme', 'div', 'kb-eleme')}
       </div>
       <div class="kb-menu">
         <p class="kb-not">${L('Seçtiğiniz ürünün numarasını garsona söylemeniz yeter. Ürüne dokununca içindekiler, alerjenler ve besin değerleri açılıyor.', 'Just tell your waiter the number. Tap a dish for its ingredients, allergens and nutrition.')}</p>
         ${part('secim', 'div', 'kb-secim')}
-        ${KATEGORI.map(([id, tr, en, notTr, notEn], i) => `<section class="kb-kat" id="kb-${id}">
+        ${KATEGORI.map(([id, tr, en, notTr, notEn], i) => `<section class="kb-kat" id="${BOLUM[id]}">
           <header class="${i ? '' : 'atesli'}">${i ? '' : `<figure>${img('restoran/ates', L('Izgarada üstünde cheddar eriyen köfteler', 'Patties on the grill with cheddar melting on top'), '', true)}</figure>`}<h2>${L(tr, en)}</h2><p>${L(notTr, notEn)}</p></header>
           ${part(`k_${id}`, 'ul', 'kb-liste')}</section>`).join('')}
         <aside class="kb-bilgi"><h2>${L('Bilmeniz gerekenler', 'Good to know')}</h2>
@@ -370,7 +372,7 @@ ORI.basla({
       </div>
     </div>
 
-    <section class="kb-biz" id="kb-biz"><div class="kap">
+    <section class="kb-biz" id="about"><div class="kap">
       <figure class="kb-cihan">${img('restoran/cihan', L('Cihan Usta mutfak tezgâhından gülümsüyor, önünde burger tabakları', 'Cihan smiling through the kitchen hatch, burgers in front'))}<figcaption>${L('Cihan Aydın, öğle kalabalığından önce', 'Cihan Aydın, just before the lunch rush')}</figcaption></figure>
       <div class="kb-oyku"><h2>${L('Izgaranın başında Cihan var', 'Cihan runs the grill')}</h2>
         <p>${L('Kor’u 2016’da Kıbrıs Şehitleri’nde altı masayla açtık. Et Karabağlar’daki kasabımızdan geliyor, döş ve kaburga karışık. Kıymayı her sabah kendimiz çekiyoruz, akşam biterse o gün bitmiştir.', 'We opened Kor in 2016 with six tables on Kıbrıs Şehitleri Street. The beef comes from our butcher in Karabağlar, a mix of brisket and rib. We mince it ourselves every morning, and when it runs out, that’s it for the day.')}</p>
@@ -384,8 +386,8 @@ ORI.basla({
         <div><dt>${L('Köpekle', 'With a dog')}</dt><dd>${L('Dışarıdaki masalarda. Su kabını biz getiriyoruz.', 'At the outside tables. We’ll bring the water bowl.')}</dd></div></dl></div>
     </div></section>
 
-    <section class="kb-dukkanlar" id="kb-dukkan"><div class="kap"><h2>${L('Dört dükkânımız var', 'We have four shops')}</h2><p>${L('Hepsi her gün 11.00’den 02.00’ye kadar açık.', 'All open every day from 11:00 to 02:00.')}</p><ul>${DUKKAN.map(([ad_, adres, tel]) => `<li><h3>${isim(ad_)}</h3><p><bdi>${adres}</bdi></p><a href="tel:+9${tel.replace(/\D/g, '')}"><bdi>${tel}</bdi></a><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${adres} ${ad_}`)}" target="_blank" rel="noopener">${L('Yol tarifi', 'Directions')}</a></li>`).join('')}</ul></div></section>
-    <footer class="kb-son"><div class="kap"><b class="kb-logo">Kor Burger</b><p>${L('Alsancak, Bornova, Karşıyaka, Bodrum', 'Alsancak, Bornova, Karşıyaka, Bodrum')}</p>${go('kb-kapak', L('Başa dön', 'Back to top'))}</div></footer>`,
+    <section class="kb-dukkanlar" id="locations"><div class="kap"><h2>${L('Dört dükkânımız var', 'We have four shops')}</h2><p>${L('Hepsi her gün 11.00’den 02.00’ye kadar açık.', 'All open every day from 11:00 to 02:00.')}</p><ul>${DUKKAN.map(([ad_, adres, tel]) => `<li><h3>${isim(ad_)}</h3><p><bdi>${adres}</bdi></p><a href="tel:+9${tel.replace(/\D/g, '')}"><bdi>${tel}</bdi></a><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${adres} ${ad_}`)}" target="_blank" rel="noopener">${L('Yol tarifi', 'Directions')}</a></li>`).join('')}</ul></div></section>
+    <footer class="kb-son"><div class="kap"><b class="kb-logo">Kor Burger</b><p>${L('Alsancak, Bornova, Karşıyaka, Bodrum', 'Alsancak, Bornova, Karşıyaka, Bodrum')}</p>${go('cover', L('Başa dön', 'Back to top'))}</div></footer>`,
 
   parts: {
     tarih: s => L(`Fiyat güncelleme tarihi: ${kapakTarihi(s)}`, `Prices updated on ${kapakTarihi(s)}`),
@@ -397,7 +399,7 @@ ORI.basla({
   layers: {
     kategori: s => ({
       type: 'kb-tam', label: L('Kategoriler', 'Categories'),
-      html: `<h2>${L('Kategoriler', 'Categories')}</h2><ul class="kb-karolar">${KATEGORI.map(([id, tr, en, , , foto]) => `<li>${go(`kb-${id}`, `${img(`restoran/${foto}`)}<b>${L(tr, en)}</b><small>${L(`${satista(s).filter(u => u.kat === id).length} ürün`, `${satista(s).filter(u => u.kat === id).length} dishes`)}</small>`)}</li>`).join('')}</ul>`
+      html: `<h2>${L('Kategoriler', 'Categories')}</h2><ul class="kb-karolar">${KATEGORI.map(([id, tr, en, , , foto]) => `<li>${go(BOLUM[id], `${img(`restoran/${foto}`)}<b>${L(tr, en)}</b><small>${L(`${satista(s).filter(u => u.kat === id).length} ürün`, `${satista(s).filter(u => u.kat === id).length} dishes`)}</small>`)}</li>`).join('')}</ul>`
     }),
     eleme: s => ({
       type: 'pencere kb-sayfa kb-dar', label: L('Yemediğiniz şeyler', 'Things you don’t eat'),
