@@ -106,7 +106,7 @@ const KATEGORI = [
   ['izgara', 'Izgara', 'From the grill', 'Sipariş gelince ateşe koyuyoruz, 20 dakikayı bulabiliyor.', 'It goes on the fire when you order, so allow 20 minutes.', 'antrikot'],
   ['baslangic', 'Başlangıçlar', 'Starters', 'Masanın ortasına, paylaşmalık.', 'For the middle of the table.', 'nachos'],
   ['salata', 'Salatalar', 'Salads', 'Sosu ayrı isterseniz söyleyin.', 'Tell us if you’d like the dressing on the side.', 'coban'],
-  ['yan', 'Yanına', 'Sides', 'Patatesi elde kesiyoruz, o yüzden boyları birbirini tutmuyor.', 'We cut the potatoes by hand, so no two are the same size.', 'patates'],
+  ['yan', 'Yanına', 'Sides', '', '', 'patates'],
   ['tatli', 'Tatlılar', 'Desserts', 'Künefe ve sufle sipariş gelince fırına giriyor, 15 dakika.', 'Künefe and the soufflé go into the oven when you order. Allow 15 minutes.', 'kunefe'],
   ['icecek', 'İçecekler', 'Drinks', 'Sürahide su ücretsiz, isteyin getirelim. Alkollü içki satmıyoruz.', 'A jug of water is free, just ask. We don’t serve alcohol.', 'limonata']
 ];
@@ -134,7 +134,7 @@ const URUNLER = [
   { id: 'sezar', kat: 'salata', et: 1, ad: ['Tavuklu Sezar', 'Chicken Caesar'], p: 360, d: ['Izgara tavuk göğsü, göbek marul, yumurta, parmesan, kruton, Sezar sosu', 'Grilled chicken breast, lettuce, egg, parmesan, croutons, Caesar dressing'], s: ['Sosunda ançüez var. Balık yemiyorsanız söyleyin, zeytinyağı ve limonla yapalım.', 'There’s anchovy in the dressing. If you don’t eat fish, tell us and we’ll use olive oil and lemon.'], al: [['marul', 120], ['gogus', 100], ['haslanmis', 50], ['sezarsos', 35], ['kruton', 20], ['parmesan', 12]], cik: ['haslanmis', 'sezarsos', 'kruton', 'parmesan'] },
   { id: 'coban', kat: 'salata', ad: ['Nar Ekşili Çoban Salata', 'Shepherd’s Salad with Pomegranate'], p: 220, d: ['Domates, salatalık, kırmızı soğan, yeşil biber, nar, maydanoz', 'Tomato, cucumber, red onion, green pepper, pomegranate, parsley'], s: ['Her şeyini siz söyleyince doğruyoruz.', 'We chop everything once you order.'], al: [['domates', 110], ['salatalik', 80], ['kirmizisogan', 25], ['yesilbiber', 20], ['nar', 20], ['nareksi', 10], ['zeytinyagi', 10], ['maydanoz', 5]], cik: [] },
 
-  { id: 'patates', kat: 'yan', buyuk: 1, ad: ['Elde Kesilmiş Patates', 'Hand-cut Fries'], p: 150, d: ['Patates, tuz. Yanında ketçap ve mayonez', 'Potatoes, salt. Ketchup and mayo on the side'], s: ['Kabuğuyla kesip iki kere kızartıyoruz.', 'Cut with the skin on and fried twice.'], al: [['patates', 180], ['ketcap', 20], ['mayonez', 15]], cik: ['mayonez'] },
+  { id: 'patates', kat: 'yan', buyuk: 1, ad: ['Ev Yapımı Patates', 'Homemade Fries'], p: 150, d: ['Patates, tuz. Yanında ketçap ve mayonez', 'Potatoes, salt. Ketchup and mayo on the side'], s: ['Kabuğuyla kesip iki kere kızartıyoruz.', 'Cut with the skin on and fried twice.'], al: [['patates', 180], ['ketcap', 20], ['mayonez', 15]], cik: ['mayonez'] },
   { id: 'tatli', kat: 'yan', ad: ['Tatlı Patates', 'Sweet Potato Fries'], p: 190, d: ['Tatlı patates, tuz', 'Sweet potatoes, salt'], s: ['Çıtırlığı kısa sürüyor, gelir gelmez başlayın.', 'They don’t stay crisp for long, so start right away.'], al: [['tatlipatates', 160]], cik: [] },
   { id: 'sogan', kat: 'yan', ad: ['Soğan Halkası', 'Onion Rings'], p: 170, d: ['8 parça, yanında sarımsaklı mayonez', '8 pieces with garlic mayo'], s: ['Soğanı kalın kesiyoruz, içi yumuşak kalıyor.', 'We cut the onion thick so it stays soft inside.'], al: [['halka', 130], ['sarimsakli', 25]], cik: ['sarimsakli'] },
 
@@ -381,7 +381,7 @@ ORI.basla({
         <p class="kb-not">${s.masa ? L('Seçtiğiniz ürünün numarasını garsona söylemeniz yeter. Ürüne dokununca içindekiler, alerjenler ve besin değerleri açılıyor.', 'Just tell your waiter the number. Tap a dish for its ingredients, allergens and nutrition.') : L('Ürüne dokununca içindekiler, alerjenler ve besin değerleri açılıyor.', 'Tap a dish for its ingredients, allergens and nutrition.')}</p>
         ${part('secim', 'div', 'kb-secim')}
         ${KATEGORI.map(([id, tr, en, notTr, notEn], i) => `<section class="kb-kat" id="${BOLUM[id]}">
-          <header class="${i ? '' : 'atesli'}">${i ? '' : `<figure>${img('restoran/ates', L('Izgarada üstünde cheddar eriyen köfteler', 'Patties on the grill with cheddar melting on top'), '', true)}</figure>`}<h2>${L(tr, en)}</h2><p>${L(notTr, notEn)}</p></header>
+          <header class="${i ? '' : 'atesli'}">${i ? '' : `<figure>${img('restoran/ates', L('Izgarada üstünde cheddar eriyen köfteler', 'Patties on the grill with cheddar melting on top'), '', true)}</figure>`}<h2>${L(tr, en)}</h2>${notTr ? `<p>${L(notTr, notEn)}</p>` : ''}</header>
           ${part(`k_${id}`, 'ul', 'kb-liste')}</section>`).join('')}
         <aside class="kb-bilgi"><h2>${L('Bilmeniz gerekenler', 'Good to know')}</h2>
           <ul><li>${L('Fiyatlar Türk lirasıdır, KDV dahildir. Servis, kuver ya da masa ücreti almıyoruz.', 'Prices are in Turkish lira and include VAT. We don’t add service, cover or table charges.')}</li>
