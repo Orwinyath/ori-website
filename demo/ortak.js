@@ -125,7 +125,8 @@ const ORI = (() => {
     // Üst şerit: adres, açık mı bilgisi ve isteğe bağlı bir bağlantı
     serit: (sag = '') => `<div class="y-serit"><div class="kap"><a class="y-adres" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cfg.yer.harita)}" target="_blank" rel="noopener">${icon('konum')}<span>${L(...cfg.yer.adres)}</span></a>${yer.acik()}${sag}</div></div>`,
     // Aynı saatte açılıp kapanan ardışık günler tek satırda yazılır, bugünün satırı işaretlenir
-    saatler(saat = calisma()) {
+    // gunlu: yedi gün aynıysa “Her gün” yerine “Pazartesi – Pazar” yazar
+    saatler(saat = calisma(), gunlu = false) {
       const bugun = istanbul().gun;
       const satir = [1, 2, 3, 4, 5, 6, 0].reduce((l, g) => {
         const t = saat === 'hep' ? '00.00–24.00' : saat[g]?.join('–') || '', son = l.at(-1);
@@ -133,7 +134,7 @@ const ORI = (() => {
         return l;
       }, []);
       const ad = (g, ikinci) => { const x = L(buyuk(GUNLER[g][0]), GUNLER[g][1]); return ikinci && ORI_DIL.kod === 'ru' ? x.toLowerCase() : x; }; // Rusçada gün adı yalnız satır başında büyük yazılır
-      return `<dl class="y-saatler">${satir.map(({ t, g }) => `<div ${g.includes(bugun) ? 'aria-current="date"' : ''}><dt>${g.length === 7 ? L('Her gün', 'Every day') : `${ad(g[0])}${g.length > 1 ? `${g.length > 2 ? ' – ' : L(' ve ', ' and ')}${ad(g.at(-1), true)}` : ''}`}</dt><dd>${t ? vakit(t) : L('Kapalı', 'Closed')}</dd></div>`).join('')}</dl>`;
+      return `<dl class="y-saatler">${satir.map(({ t, g }) => `<div ${g.includes(bugun) ? 'aria-current="date"' : ''}><dt>${g.length === 7 && !gunlu ? L('Her gün', 'Every day') : `${ad(g[0])}${g.length > 1 ? `${g.length > 2 ? ' – ' : L(' ve ', ' and ')}${ad(g.at(-1), true)}` : ''}`}</dt><dd>${t ? vakit(t) : L('Kapalı', 'Closed')}</dd></div>`).join('')}</dl>`;
     },
     // Alt bilgi: yazi işletmenin kendi cümlesi, sutunlar [başlık, [bağlantılar]] listesi
     alt: (yazi, sutunlar, son = '') => `<footer class="y-alt"><div class="kap y-sutunlar"><div><p class="y-ad">${cfg.brand}</p><p>${yazi}</p></div>${sutunlar.map(([baslik, liste]) => `<div><h3>${baslik}</h3><ul>${liste.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div><p class="y-son kap">© ${new Date().getFullYear()} ${cfg.brand}${son ? `. ${son}` : ''}</p></footer>`,

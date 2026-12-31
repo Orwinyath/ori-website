@@ -1,6 +1,10 @@
 // Restoran menüsü, Arapça
 // Anahtar İngilizce cümle, {} değişen parça. Yazım kuralları: dil.js, "Sözlükler"
 ORI_DIL.ekle('ar', 'restoran', {
+  '{} opening hours': 'ساعات العمل في {1}',
+  'Shops and hours': 'الفروع والمواعيد',
+  'About us': 'من نحن',
+  'Menu at the table': 'القائمة على الطاولة',
   'See the menu guests open at the table': 'شاهد القائمة التي تُفتح على الطاولة',
   'Scan the code on your table and today’s menu opens on your phone': 'امسح الرمز على طاولتك لتفتح قائمة اليوم على هاتفك',
   'There’s a card on every table. Point your phone’s camera at it, there’s no app to download. If a price has changed you see the new one, and anything that has run out is marked “sold out today”.': 'على كل طاولة بطاقة. وجّه إليها كاميرا هاتفك، ولا حاجة إلى تنزيل تطبيق. إن تغيّر السعر رأيت الجديد، وما نفد من الأطباق مكتوب عليه «نفد اليوم».',

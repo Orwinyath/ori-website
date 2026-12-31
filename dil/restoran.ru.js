@@ -1,6 +1,10 @@
 // Restoran menüsü, Rusça
 // Anahtar İngilizce cümle, {} değişen parça. Yazım kuralları: dil.js, "Sözlükler"
 ORI_DIL.ekle('ru', 'restoran', {
+  '{} opening hours': '{1}: часы работы',
+  'Shops and hours': 'Рестораны и часы',
+  'About us': 'О нас',
+  'Menu at the table': 'Меню за столиком',
   'See the menu guests open at the table': 'Посмотреть меню, которое открывается за столиком',
   'Scan the code on your table and today’s menu opens on your phone': 'Наведите камеру на код на столике, и сегодняшнее меню откроется в телефоне',
   'There’s a card on every table. Point your phone’s camera at it, there’s no app to download. If a price has changed you see the new one, and anything that has run out is marked “sold out today”.': 'На каждом столике стоит карточка. Наведите на неё камеру телефона, приложение скачивать не нужно. Если цена изменилась, вы увидите новую, а на том, что закончилось, написано «сегодня закончилось».',
