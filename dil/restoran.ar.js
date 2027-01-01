@@ -1,13 +1,19 @@
 // Restoran menüsü, Arapça
 // Anahtar İngilizce cümle, {} değişen parça. Yazım kuralları: dil.js, "Sözlükler"
 ORI_DIL.ekle('ar', 'restoran', {
+  'Kor started in Alsancak in 2016': 'بدأ Kor في ألسنجاك عام 2016',
+  'Cihan Aydın founded Kor. The first shop had six tables and one charcoal grill, and Cihan cooked the burgers himself.': 'أسّس جيهان أيدن مطعم Kor. كان في الفرع الأول ست طاولات وشواية فحم واحدة، وكان جيهان يشوي البرغر بنفسه.',
+  'The patty recipe hasn’t changed since: brisket and rib, 150 grams. The beef comes from our butcher in Karabağlar and we mince it ourselves every morning.': 'وصفة قرص اللحم لم تتغيّر منذ ذلك الوقت: صدر وضلوع، 150 غرامًا. اللحم من جزّارنا في كاراباغلار، ونفرمه بأنفسنا كل صباح.',
+  'Over the years': 'عبر السنوات',
+  'We opened the first shop on Kıbrıs Şehitleri Street.': 'افتتحنا الفرع الأول في شارع Kıbrıs Şehitleri.',
+  'The second shop opened in Küçükpark. Ece Yalın joined the team that year.': 'افتُتح الفرع الثاني في كوتشوك بارك، وانضمت إيجه يالن إلى الفريق في السنة نفسها.',
+  'We opened on Kemalpaşa Street, in the middle of the bazaar.': 'افتتحنا فرعًا في شارع Kemalpaşa وسط السوق.',
+  'We opened our first shop outside İzmir.': 'افتتحنا أول فرع لنا خارج إزمير.',
   'Shops': 'الفروع',
   'Home page': 'الصفحة الرئيسية',
   '{} opening hours': 'ساعات العمل في {1}',
   'About us': 'من نحن',
   'Tap a dish for its ingredients, allergens and nutrition.': 'المس أي طبق لترى مكوناته ومسببات الحساسية وقيمته الغذائية.',
-  'Before you come': 'قبل أن تأتي',
-  'Yes. The password is on the menu you open at the table.': 'متوفر. كلمة المرور في القائمة التي تفتحها على الطاولة.',
   'Kor Burger website': 'موقع Kor Burger',
   'In the shop, just ask for number {}.': 'في المطعم يكفي أن تطلب من النادل رقم {1}.',
   'New Year’s Eve': 'ليلة رأس السنة',
@@ -172,12 +178,7 @@ ORI_DIL.ekle('ar', 'restoran', {
   'Everything is made in the same kitchen. If you have a serious allergy, please tell us before you order.': 'كل الأطباق تُحضَّر في مطبخ واحد. إن كانت لديك حساسية شديدة فأخبرنا قبل الطلب.',
   'No phone with you? We’ll bring a printed menu and price list.': 'هاتفك ليس معك؟ نحضر لك قائمة مطبوعة بالأسعار.',
   'Cihan smiling through the kitchen hatch, burgers in front': 'ابتسامة جيهان من نافذة المطبخ، والبرغر في المقدمة',
-  'Cihan Aydın, just before the lunch rush': 'جيهان أيدن، قبيل زحمة الغداء',
-  'Cihan runs the grill': 'على الشواية جيهان',
-  'We opened Kor in 2016 with six tables on Kıbrıs Şehitleri Street. The beef comes from our butcher in Karabağlar, a mix of brisket and rib. We mince it ourselves every morning, and when it runs out, that’s it for the day.': 'افتتحنا Kor عام 2016 بست طاولات في شارع Kıbrıs Şehitleri. نأخذ اللحم من جزّارنا في Karabağlar، وهو خليط من الصدر والضلوع. نفرمه بأنفسنا كل صباح، وحين ينتهي لا يبقى برغر في ذلك اليوم.',
-  'We’d just opened in Bodrum in 2021 and I couldn’t mince enough beef. I bought frozen patties for a week. On the third day a customer rang from Gümbet: “Cihan, this isn’t your patty.” The week after, I put a mincer in that kitchen too.': 'افتتحنا فرع بودروم عام 2021 ولم نلحق على فرم اللحم، فاشترينا أقراصًا مجمدة لمدة أسبوع. في اليوم الثالث اتصل ضيف من غومبت: «جيهان، هذا ليس قرصكم». وبعد أسبوع وضعنا مفرمة في ذلك المطبخ أيضًا.',
   'Ece Yalın among the tables during evening service': 'إيجه يالن بين الطاولات في خدمة المساء',
-  'Ece Yalın looks after the tables and bakes the cheesecake': 'الصالة والتشيزكيك على إيجه يالن',
   'While you’re here': 'وأنت على الطاولة',
   'kor-misafir, password': 'kor-misafir، كلمة المرور',
   'Paying': 'الدفع',
@@ -403,5 +404,4 @@ ORI_DIL.ekle('ar', 'restoran', {
   'Bornova': 'بورنوفا',
   'Karşıyaka': 'كارشياكا',
   'Bodrum': 'بودروم',
-  'Cihan Aydın': 'جيهان أيدن'
 }, 'El+Messiri:wght@600;700&family=Lalezar');

@@ -112,22 +112,21 @@ body[data-kb=menu] .kb-ust [data-go=menu],body[data-kb=about] .kb-ust [data-go=a
 .one .kb-baslik{grid-template-columns:1fr}.one .kb-baslik i{font-size:18px}.one .kb-baslik b{font-size:clamp(32px,3.4vw,44px);line-height:1.08}.one .kb-baslik strong{font-size:26px;margin-top:8px}
 .one .kb-ic{font-size:17px}.one .kb-deger{font-size:16px}.one .kb-alerjen{font-size:15px}
 
-.kap>.kb-bilgi{margin-block:56px 70px}.kb-menu .kb-bilgi{margin-top:76px}.kb-bilgi{padding:28px 30px;border-radius:var(--kose);background:var(--yuzey)}
+.kb-menu .kb-bilgi{margin-top:76px}.kb-bilgi{padding:28px 30px;border-radius:var(--kose);background:var(--yuzey)}
 .kb-bilgi h2{font-size:26px}.kb-bilgi ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 34px;margin-top:16px;color:#d2c8ba;font-size:15px}
 
 /* ---------- Dükkânın kendisi ---------- */
 .kb-biz{padding-block:90px;background:var(--koyu)}
 .kb-biz>.kap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 34px;align-items:center}
 .kb-biz figure img{width:100%;border-radius:var(--kose);object-fit:cover}
-.kb-biz figcaption{margin-top:10px;font-size:14px;color:var(--soluk)}
 .kb-cihan{grid-column:1/8}.kb-cihan img{aspect-ratio:1.24}.kb-oyku{grid-column:8/-1}
 .kb-oyku p{margin-top:16px;color:#d8cdbf}
-.kb-oyku blockquote{margin:26px 0 0;padding-inline-start:20px;border-inline-start:3px solid var(--vurgu)}
-.kb-oyku blockquote p{margin:0;font:500 19px/1.45 var(--baslik);color:var(--yazi)}.kb-oyku footer{margin-top:10px;font-size:14px;color:var(--soluk)}
 .kb-ece{grid-column:1/6}.kb-ece img{aspect-ratio:1.1}.kb-evde{grid-column:7/-1}
 .kb-evde h3{font-weight:700;font-size:30px;line-height:1.15;margin-bottom:14px}
 .kb-evde dl>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:15px 0;border-top:1px solid var(--cizgi)}
 .kb-evde dt{font:700 17px/1.45 var(--baslik)}.kb-evde dd{color:#d8cdbf}.kb-evde bdi{font-weight:700;color:var(--vurgu)}
+.kb-yillar dt{font-size:22px;line-height:1.2;color:var(--vurgu)}.kb-yillar dd b{display:block;color:var(--yazi)}
+.kb-masada{padding-block:10px 80px}.kb-masada .kb-evde{max-width:760px}
 
 .kb-dukkanlar{padding-block:80px 84px}
 .kb-dukkanlar ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin:30px 0 34px}
