@@ -175,10 +175,10 @@ const ozelYaz = (plan, kac, enCok) => ozelGunler(plan, kac).slice(0, enCok).map(
 const yolAdresi = ([ad_, adres]) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${adres} ${ad_}`)}`;
 // Aynı sayfanın masadaki ya da (yeri boşsa) genel hâli
 const sayfa = yeri => { const u = new URL(location.href); ['table', 'shop'].forEach(k => u.searchParams.delete(k)); if (yeri) { u.searchParams.set('table', yeri.masa); if (yeri.dukkan) u.searchParams.set('shop', DUKKAN[yeri.dukkan][4]); } u.hash = ''; return esc(u.href); };
-// Genel site üç sayfadır: giriş, menü, hakkımızda. Hangisinin göründüğü <body data-kb> ile seçilir, bölüm adı adreste kalır (#menu, #desserts, #about).
+// Genel site beş sayfadır: giriş, menü, deneyim, tarih, hakkımızda. Hangisinin göründüğü <body data-kb> ile seçilir, bölüm adı adreste kalır (#menu, #desserts, #about).
 // Masadaki koddan açılan menü tek sayfadır, data-kb yazılmaz
 const GENEL = !(parseInt(new URLSearchParams(location.search).get('table'), 10) > 0);
-const sayfasi = id => (id === 'menu' || Object.values(BOLUM).includes(id) ? 'menu' : id === 'about' ? 'about' : 'cover');
+const sayfasi = id => (id === 'menu' || Object.values(BOLUM).includes(id) ? 'menu' : ['experience', 'history', 'about'].includes(id) ? id : 'cover');
 if (GENEL) {
   const ac = id => { document.body.dataset.kb = sayfasi(id); };
   ac(location.hash.slice(1));
@@ -380,7 +380,7 @@ ORI.basla({
   },
   yer: { tel: '0232 000 00 00', adres: ['Kıbrıs Şehitleri Cd. 128, Alsancak', '128 Kıbrıs Şehitleri Cd., Alsancak'], harita: 'Kıbrıs Şehitleri Caddesi 128, Alsancak, Konak, İzmir', saat: s => s.calisma[s.dukkan] },
 
-  // Genel sitede giriş, menü ve hakkımızda ayrı sayfalardır; masadaki misafirde hepsi alt alta, önce menü
+  // Genel sitede giriş, menü, deneyim, tarih ve hakkımızda ayrı sayfalardır; masadaki misafirde hepsi alt alta, önce menü
   site: s => {
     const dukkanlar = `<section class="kb-dukkanlar" id="locations"><div class="kap"><h2>${L('Dört dükkânımız var', 'We have four shops')}</h2>${part('dukkanlar', 'ul')}</div></section>`;
     const biz = `<section class="kb-biz" id="about"><div class="kap">
@@ -390,12 +390,31 @@ ORI.basla({
         <p>${L('Köftenin tarifi o günden beri aynı: döş ve kaburga, 150 gram. Et Karabağlar’daki kasabımızdan geliyor, kıymayı her sabah kendimiz çekiyoruz.', 'The patty recipe hasn’t changed since: brisket and rib, 150 grams. The beef comes from our butcher in Karabağlar and we mince it ourselves every morning.')}</p>
       </div>
       <figure class="kb-ece">${img('restoran/ece', L('Ece Yalın akşam servisinde masaların arasında', 'Ece Yalın among the tables during evening service'))}</figure>
-      <div class="kb-evde kb-yillar"><h3>${L('Yıllar içinde', 'Over the years')}</h3><dl>${[
-        [2016, 'Alsancak', L('Kıbrıs Şehitleri Caddesi’ndeki ilk dükkânı açtık.', 'We opened the first shop on Kıbrıs Şehitleri Street.')],
-        [2018, 'Bornova', L('Küçükpark’ta ikinci dükkân açıldı. Ece Yalın ekibe bu yıl katıldı.', 'The second shop opened in Küçükpark. Ece Yalın joined the team that year.')],
-        [2019, 'Karşıyaka', L('Kemalpaşa Caddesi’nde, çarşının içinde açtık.', 'We opened on Kemalpaşa Street, in the middle of the bazaar.')],
-        [2021, 'Bodrum', L('İzmir dışındaki ilk dükkânımızı açtık.', 'We opened our first shop outside İzmir.')]
-      ].map(([yil, yer, x]) => `<div><dt>${yil}</dt><dd><b>${isim(yer)}</b>${x}</dd></div>`).join('')}</dl></div>
+      <div class="kb-oyku"><h3>${L('Bugün 46 kişiyiz', 'There are 46 of us now')}</h3>
+        <p>${L('Dört dükkânda 46 kişi çalışıyor. Cihan Alsancak’taki mutfağın başında. Ece Yalın 2018’den beri ekipte, salonlardan o sorumlu.', 'Forty-six people work in our four shops. Cihan runs the kitchen in Alsancak. Ece Yalın has been on the team since 2018 and is in charge of the dining rooms.')}</p>
+      </div>
+    </div></section>`;
+    const deneyim = `<section class="kb-sicak" id="experience">${img('restoran/alev', L('Kömür ızgarasında yükselen alev', 'Flames rising from the charcoal grill'))}<div class="kap"><h2>${L('Deneyim', 'Experience')}</h2>
+        <p>${L('Izgara salonun içinde, burgerinizin pişmesini oturduğunuz yerden izleyebilirsiniz. Kömürü açılıştan bir saat önce yakıyoruz, köfteyi siparişiniz gelince ızgaraya koyuyoruz.', 'The grill is in the dining room, so you can watch your burger cook from your seat. We light the charcoal an hour before opening and put the patty on when you order.')}</p></div></section>
+      <section class="kb-aksam"><div class="kap">
+        <figure>${img('restoran/sofra', L('Masada burger, patates ve sos', 'A burger, potatoes and dip on the table'))}</figure>
+        <div class="kb-oyku"><h3>${L('Masada', 'At the table')}</h3><p>${L('Burger tahta üstünde geliyor, yanına patates söyleyebilirsiniz. Ortaya söylerseniz burgerleri ikiye kesip getiriyoruz.', 'Burgers come on a wooden board, and you can add potatoes on the side. If you’re sharing, we cut them in half.')}</p></div>
+        <figure>${img('restoran/salon', L('Akşam ışığında ahşap masalar ve mumlar', 'Wooden tables and candles in the evening light'))}</figure>
+        <div class="kb-oyku"><h3>${L('Akşamları', 'In the evening')}</h3><p>${L('En kalabalık saatimiz 19.00 ile 21.00 arası. Altı kişiden kalabalıksanız gelmeden önce arayın, masaları birleştirelim.', 'We’re busiest between 19:00 and 21:00. If there are more than six of you, call ahead and we’ll put tables together.')}</p>
+          ${go('locations', `${L('Dükkânlar ve telefonlar', 'Shops and phone numbers')}`, 'kb-cerceve')}</div>
+      </div></section>`;
+    const gecmis = `<section class="kb-gecmis" id="history"><div class="kap">
+      <figure>${img('restoran/duman-izgara', L('Dumanı tüten ızgarada köfteler ve etler', 'Patties and steaks on a smoking grill'))}</figure>
+      <div><h2>${L('Tarih', 'History')}</h2>
+        <p>${L('Kor bir pazar tezgâhıyla başladı, bugün İzmir ve Bodrum’da dört dükkânımız var.', 'Kor began as a market stall. Today we have four shops in İzmir and Bodrum.')}</p>
+        <ol>${[
+        [2014, L('Pazar tezgâhı', 'The market stall'), L('Cihan Aydın hafta sonları Alsancak’ta kurulan pazarda burger satmaya başladı.', 'Cihan Aydın started selling burgers at the weekend market in Alsancak.')],
+        [2016, isim('Alsancak'), L('Kıbrıs Şehitleri Caddesi’ndeki ilk dükkânı altı masayla açtık.', 'We opened the first shop on Kıbrıs Şehitleri Street, with six tables.')],
+        [2018, isim('Bornova'), L('İkinci dükkân Küçükpark’ta açıldı.', 'The second shop opened in Küçükpark.')],
+        [2019, isim('Karşıyaka'), L('Kemalpaşa Caddesi’nde, çarşının içinde açtık.', 'We opened on Kemalpaşa Street, in the middle of the bazaar.')],
+        [2021, isim('Bodrum'), L('İzmir dışındaki ilk dükkânımızı açtık.', 'We opened our first shop outside İzmir.')],
+        [2023, L('Izgara', 'The grill menu'), L('Menüye ızgara köfte, tavuk kanat ve antrikot eklendi.', 'We added grilled köfte, chicken wings and ribeye to the menu.')]
+      ].map(([yil, b, x]) => `<li><b>${yil}</b><div><h3>${b}</h3><p>${x}</p></div></li>`).join('')}</ol></div>
     </div></section>`;
     // Yalnız masadaki kodla açılan menüde
     const masada = `<section class="kap kb-masada"><div class="kb-evde"><h3>${L('Masadayken', 'While you’re here')}</h3><dl>
@@ -410,7 +429,7 @@ ORI.basla({
           <li>${L('Bütün yemekler aynı mutfakta hazırlanıyor. Ağır bir alerjiniz varsa sipariş vermeden önce söyleyin.', 'Everything is made in the same kitchen. If you have a serious allergy, please tell us before you order.')}</li>
           <li>${L('Telefonunuz yanınızda değilse basılı menüyü ve fiyat listesini getiriyoruz.', 'No phone with you? We’ll bring a printed menu and price list.')}</li></ul></aside>`;
     return `${s.masa ? '' : `
-    <header class="kb-ust"><div class="kap">${go('cover', 'Kor Burger', 'kb-logo')}<nav aria-label="Kor Burger">${[['menu', L('Menü', 'Menu')], ['locations', L('Dükkânlar', 'Shops')], ['about', L('Hakkımızda', 'About us')]].map(([id, x]) => go(id, x)).join('')}</nav></div></header>`}
+    <header class="kb-ust"><div class="kap">${go('cover', 'Kor Burger', 'kb-logo')}<nav aria-label="Kor Burger">${[['menu', L('Menü', 'Menu')], ['experience', L('Deneyim', 'Experience')], ['history', L('Tarih', 'History')], ['about', L('Hakkımızda', 'About us')], ['locations', L('Dükkânlar', 'Shops')]].map(([id, x]) => go(id, x)).join('')}</nav></div></header>`}
     <div data-sayfa="cover"><section class="kb-kapak" id="cover">
       <picture><source media="(max-width:700px)" srcset="../gorseller/restoran/giris-tel.webp"><img src="../gorseller/restoran/giris.webp" alt="${L('Izgarada alevlerin üstünde pişen etler ve maşayı tutan usta', 'Meat cooking over open flames, the cook’s hands holding tongs')}" fetchpriority="high"></picture>
       <div class="kap"><div class="kb-karsi">
@@ -447,7 +466,7 @@ ORI.basla({
 
 
     </div>
-    ${s.masa ? `${masada}${biz}${dukkanlar}` : `<div data-sayfa="about">${biz}</div>`}
+    ${s.masa ? `${masada}${biz}${dukkanlar}` : `<div data-sayfa="experience">${deneyim}</div><div data-sayfa="history">${gecmis}</div><div data-sayfa="about">${biz}</div>`}
     <footer class="kb-son"><div class="kap"><b class="kb-logo">Kor Burger</b><p>${L('Alsancak, Bornova, Karşıyaka, Bodrum', 'Alsancak, Bornova, Karşıyaka, Bodrum')}</p>${s.masa ? `<a href="${sayfa()}">${L('Kor Burger web sitesi', 'Kor Burger website')}</a>` : ''}${go('cover', s.masa ? L('Başa dön', 'Back to top') : L('Giriş sayfası', 'Home page'))}</div></footer>`;
   },
 
