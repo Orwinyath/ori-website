@@ -1,21 +1,14 @@
 // Restoran menüsü, Arapça
 // Anahtar İngilizce cümle, {} değişen parça. Yazım kuralları: dil.js, "Sözlükler"
 ORI_DIL.ekle('ar', 'restoran', {
+  'Shops': 'الفروع',
+  'Home page': 'الصفحة الرئيسية',
   '{} opening hours': 'ساعات العمل في {1}',
-  'Shops and hours': 'الفروع والمواعيد',
   'About us': 'من نحن',
-  'Menu at the table': 'القائمة على الطاولة',
-  'See the menu guests open at the table': 'شاهد القائمة التي تُفتح على الطاولة',
-  'Scan the code on your table and today’s menu opens on your phone': 'امسح الرمز على طاولتك لتفتح قائمة اليوم على هاتفك',
-  'There’s a card on every table. Point your phone’s camera at it, there’s no app to download. If a price has changed you see the new one, and anything that has run out is marked “sold out today”.': 'على كل طاولة بطاقة. وجّه إليها كاميرا هاتفك، ولا حاجة إلى تنزيل تطبيق. إن تغيّر السعر رأيت الجديد، وما نفد من الأطباق مكتوب عليه «نفد اليوم».',
-  'The menu is in Turkish, English, Russian and Arabic. If you don’t have your phone with you, we’ll bring a printed one.': 'القائمة بالتركية والإنجليزية والروسية والعربية. وإن لم يكن هاتفك معك أحضرنا لك قائمة مطبوعة.',
-  'The card from one of our Alsancak tables. You can try it with your phone.': 'بطاقة من إحدى طاولات فرع ألسنجاك. يمكنك تجربتها بهاتفك.',
   'Tap a dish for its ingredients, allergens and nutrition.': 'المس أي طبق لترى مكوناته ومسببات الحساسية وقيمته الغذائية.',
   'Before you come': 'قبل أن تأتي',
   'Yes. The password is on the menu you open at the table.': 'متوفر. كلمة المرور في القائمة التي تفتحها على الطاولة.',
   'Kor Burger website': 'موقع Kor Burger',
-  'Kor Classic burger with cheddar melting over the grilled patty': 'برغر Kor كلاسيك والشيدر يذوب فوق اللحم المشوي',
-  '150 g patty, over charcoal': '150 غ لحم، على الفحم',
   'In the shop, just ask for number {}.': 'في المطعم يكفي أن تطلب من النادل رقم {1}.',
   'New Year’s Eve': 'ليلة رأس السنة',
   'New Year’s Day': 'رأس السنة',

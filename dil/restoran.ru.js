@@ -1,21 +1,14 @@
 // Restoran menüsü, Rusça
 // Anahtar İngilizce cümle, {} değişen parça. Yazım kuralları: dil.js, "Sözlükler"
 ORI_DIL.ekle('ru', 'restoran', {
+  'Shops': 'Рестораны',
+  'Home page': 'Главная',
   '{} opening hours': '{1}: часы работы',
-  'Shops and hours': 'Рестораны и часы',
   'About us': 'О нас',
-  'Menu at the table': 'Меню за столиком',
-  'See the menu guests open at the table': 'Посмотреть меню, которое открывается за столиком',
-  'Scan the code on your table and today’s menu opens on your phone': 'Наведите камеру на код на столике, и сегодняшнее меню откроется в телефоне',
-  'There’s a card on every table. Point your phone’s camera at it, there’s no app to download. If a price has changed you see the new one, and anything that has run out is marked “sold out today”.': 'На каждом столике стоит карточка. Наведите на неё камеру телефона, приложение скачивать не нужно. Если цена изменилась, вы увидите новую, а на том, что закончилось, написано «сегодня закончилось».',
-  'The menu is in Turkish, English, Russian and Arabic. If you don’t have your phone with you, we’ll bring a printed one.': 'Меню есть на турецком, английском, русском и арабском. Если телефона с собой нет, принесём печатное.',
-  'The card from one of our Alsancak tables. You can try it with your phone.': 'Карточка с одного из столиков в Алсанджаке. Можно попробовать со своего телефона.',
   'Tap a dish for its ingredients, allergens and nutrition.': 'Нажмите на блюдо, чтобы увидеть состав, аллергены и пищевую ценность.',
   'Before you come': 'Перед визитом',
   'Yes. The password is on the menu you open at the table.': 'Есть. Пароль написан в меню, которое открывается за столиком.',
   'Kor Burger website': 'Сайт Kor Burger',
-  'Kor Classic burger with cheddar melting over the grilled patty': 'Бургер Kor Классик, по котлете с гриля стекает чеддер',
-  '150 g patty, over charcoal': 'Котлета 150 г, на углях',
   'In the shop, just ask for number {}.': 'В ресторане просто назовите официанту номер {1}.',
   'New Year’s Eve': 'Канун Нового года',
   'New Year’s Day': 'Новый год',
