@@ -79,30 +79,38 @@ const ORI = (() => {
   // ---------- İşletmeye ulaşma ----------
   // Telefon, adres ve saatler cfg.yer içinde bir kez yazılır; üst şerit, iletişim bölümü, alt bilgi ve panel oradan okur.
   // cfg.yer = { tel, adres: [tr, en], harita, saat: { 1: ['08.30', '18.30'], ... } }   0 pazar; yazılmayan gün kapalı, 'hep' ise gece gündüz açık
+  // Saatleri panelden değişen işletmede saat bir işlevdir: s => aynı biçimde saatler. İçindeki ozel: { '2026-12-31': ['11.00', '20.00'], '2027-01-01': null }
+  // o tarihte haftalık saatin yerine geçer, null o gün kapalı demektir.
   const GUNLER = [['pazar', 'Sunday'], ['pazartesi', 'Monday'], ['salı', 'Tuesday'], ['çarşamba', 'Wednesday'], ['perşembe', 'Thursday'], ['cuma', 'Friday'], ['cumartesi', 'Saturday']];
   const dakika = t => { const [h, m] = t.split('.'); return h * 60 + +m; };
   // İşletme Türkiye'de: ziyaretçinin saati ne olursa olsun İstanbul saatine bakılır
   function istanbul() {
-    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
-    return { gun: GUNLER.findIndex(g => g[1] === p.weekday), dk: p.hour * 60 + +p.minute, saat: `${p.hour}.${p.minute}` };
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', weekday: 'long', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { gun: GUNLER.findIndex(g => g[1] === p.weekday), dk: p.hour * 60 + +p.minute, saat: `${p.hour}.${p.minute}`, tarih: `${p.year}-${p.month}-${p.day}` };
   }
+  const calisma = () => (typeof cfg.yer.saat === 'function' ? cfg.yer.saat(s) : cfg.yer.saat);
+  const gunSonra = (tarih, n) => new Date(Date.parse(tarih) + n * 864e5).toISOString().slice(0, 10);
+  const tarihYaz = (tarih, opts = { day: 'numeric', month: 'long' }) => new Date(`${tarih}T12:00`).toLocaleDateString(locale(), opts);
   // Saatin okunuşuna göre ek: 18.30’a, 20.00’ye, 08.30’da, 15.00’te
   const EKLER = { 1: 'e de', 2: 'ye de', 3: 'e te', 4: 'e te', 5: 'e te', 6: 'ya da', 7: 'ye de', 8: 'e de', 9: 'a da', 10: 'a da', 20: 'ye de', 30: 'a da', 40: 'a ta', 50: 'ye de' };
   const saatEk = (t, n) => { const [h, m] = t.split('.').map(Number), x = m || h; return `${t}’${(EKLER[x % 10 || x] || 'a da').split(' ')[n]}`; };
-  function acikMi() {
-    const z = istanbul(), { saat } = cfg.yer;
+  function acikMi(saat = calisma()) {
+    const z = istanbul();
     if (saat === 'hep') return { acik: true, kisa: L('Şu an açığız', 'We’re open'), ne: L('gece gündüz buradayız', 'day and night') };
     const aralik = g => {
-      const a = saat[(z.gun + g + 7) % 7];
+      const t = gunSonra(z.tarih, g), a = saat.ozel && t in saat.ozel ? saat.ozel[t] : saat[(z.gun + g + 7) % 7];
       if (!a) return null;
       const bas = g * 1440 + dakika(a[0]), son = g * 1440 + dakika(a[1]);
       return { a, bas, son: son > bas ? son : son + 1440 };
     };
     const simdi = [-1, 0].map(aralik).find(x => x && x.bas <= z.dk && z.dk < x.son);
     if (simdi) return { acik: true, kisa: L('Şu an açığız', 'We’re open'), ne: L(`${saatEk(simdi.a[1], 0)} kadar buradayız`, `until ${vakit(simdi.a[1])}`) };
-    const g = [0, 1, 2, 3, 4, 5, 6, 7].find(n => aralik(n)?.bas > z.dk), t = aralik(g).a[0], ad = GUNLER[(z.gun + g) % 7];
+    const g = Array.from({ length: 60 }, (_, n) => n).find(n => aralik(n)?.bas > z.dk);
+    if (g === undefined) return { acik: false, kisa: L('Şu an kapalıyız', 'We’re closed'), ne: L('açılış gününü buraya yazacağız', 'we’ll post the reopening date here') };
+    const t = aralik(g).a[0], ad = g < 7 ? GUNLER[(z.gun + g) % 7] : Array(2).fill(tarihYaz(gunSonra(z.tarih, g)));
     return { acik: false, kisa: L('Şu an kapalıyız', 'We’re closed'), ne: L(`${['bugün', 'yarın'][g] || ad[0]} ${saatEk(t, 1)} açıyoruz`, `open ${['today', 'tomorrow'][g] || ad[1]} at ${vakit(t)}`) };
   }
+  const acikYazi = d => `<i class="${d.acik ? 'acik' : ''}"></i><span><b>${d.kisa}${virgul()}</b> ${d.ne}</span>`;
   const buyuk = t => t[0].toLocaleUpperCase('tr') + t.slice(1);
   const yer = {
     ara: (cls = '', label) => `<a class="${cls}" href="tel:+9${cfg.yer.tel.replace(/\D/g, '')}">${icon('tel')}<span>${label || `<bdi dir="ltr">${cfg.yer.tel}</bdi>`}</span></a>`,
@@ -110,19 +118,23 @@ const ORI = (() => {
     yol: (cls = '', label) => `<a class="${cls}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(cfg.yer.harita)}" target="_blank" rel="noopener">${icon('yol')}<span>${label || L('Yol tarifi', 'Directions')}</span></a>`,
     acik: (cls = '') => part('acik', 'span', `y-acik ${cls}`),
     simdi: () => istanbul().saat, // '09.05' gibi, saat listeleriyle doğrudan karşılaştırılır
-    durum: acikMi, // { acik, kisa, ne }: işletme şu an açık mı
+    durum: acikMi, // { acik, kisa, ne }: işletme şu an açık mı. Birden çok şubesi olan, şubenin saatlerini verir
+    durumYaz: saat => `<span class="y-acik">${acikYazi(acikMi(saat))}</span>`,
+    bugun: () => istanbul().tarih, // '2026-12-31'
+    gunSonra, tarihYaz, GUNLER,
     // Üst şerit: adres, açık mı bilgisi ve isteğe bağlı bir bağlantı
     serit: (sag = '') => `<div class="y-serit"><div class="kap"><a class="y-adres" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cfg.yer.harita)}" target="_blank" rel="noopener">${icon('konum')}<span>${L(...cfg.yer.adres)}</span></a>${yer.acik()}${sag}</div></div>`,
     // Aynı saatte açılıp kapanan ardışık günler tek satırda yazılır, bugünün satırı işaretlenir
-    saatler() {
-      const { saat } = cfg.yer, bugun = istanbul().gun;
+    // gunlu: yedi gün aynıysa “Her gün” yerine “Pazartesi – Pazar” yazar
+    saatler(saat = calisma(), gunlu = false) {
+      const bugun = istanbul().gun;
       const satir = [1, 2, 3, 4, 5, 6, 0].reduce((l, g) => {
         const t = saat === 'hep' ? '00.00–24.00' : saat[g]?.join('–') || '', son = l.at(-1);
         if (son?.t === t) son.g.push(g); else l.push({ t, g: [g] });
         return l;
       }, []);
       const ad = (g, ikinci) => { const x = L(buyuk(GUNLER[g][0]), GUNLER[g][1]); return ikinci && ORI_DIL.kod === 'ru' ? x.toLowerCase() : x; }; // Rusçada gün adı yalnız satır başında büyük yazılır
-      return `<dl class="y-saatler">${satir.map(({ t, g }) => `<div ${g.includes(bugun) ? 'aria-current="date"' : ''}><dt>${g.length === 7 ? L('Her gün', 'Every day') : `${ad(g[0])}${g.length > 1 ? `${g.length > 2 ? ' – ' : L(' ve ', ' and ')}${ad(g.at(-1), true)}` : ''}`}</dt><dd>${t ? vakit(t) : L('Kapalı', 'Closed')}</dd></div>`).join('')}</dl>`;
+      return `<dl class="y-saatler">${satir.map(({ t, g }) => `<div ${g.includes(bugun) ? 'aria-current="date"' : ''}><dt>${g.length === 7 && !gunlu ? L('Her gün', 'Every day') : `${ad(g[0])}${g.length > 1 ? `${g.length > 2 ? ' – ' : L(' ve ', ' and ')}${ad(g.at(-1), true)}` : ''}`}</dt><dd>${t ? vakit(t) : L('Kapalı', 'Closed')}</dd></div>`).join('')}</dl>`;
     },
     // Alt bilgi: yazi işletmenin kendi cümlesi, sutunlar [başlık, [bağlantılar]] listesi
     alt: (yazi, sutunlar, son = '') => `<footer class="y-alt"><div class="kap y-sutunlar"><div><p class="y-ad">${cfg.brand}</p><p>${yazi}</p></div>${sutunlar.map(([baslik, liste]) => `<div><h3>${baslik}</h3><ul>${liste.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div><p class="y-son kap">© ${new Date().getFullYear()} ${cfg.brand}${son ? `. ${son}` : ''}</p></footer>`,
@@ -260,7 +272,7 @@ const ORI = (() => {
       return btn('panelTab', id, `<span>${L(...name)}</span>${n ? `<b>${n}</b>` : ''}`, '', s.tab === id ? 'aria-current="page"' : '');
     }).join(''),
     panel: () => cfg.panel.view[s.tab](s),
-    acik: () => { const d = acikMi(); return `<i class="${d.acik ? 'acik' : ''}"></i><span><b>${d.kisa}${virgul()}</b> ${d.ne}</span>`; },
+    acik: () => acikYazi(acikMi()),
     // Geniş ekranda ve telefonda köşede duran WhatsApp düğmesi; telefon çerçevesinde alt çubuk.
     // Çubuğun son düğmesi cfg.mesaj.asil: [bölüm, yazı] ya da [iş, yazı, true]; dördüncüsü takvim yerine kullanılacak simge
     sabit: s => {
@@ -483,7 +495,7 @@ const ORI = (() => {
       box.innerHTML = `<div class="c-yazi"><h1>${phone ? L('Telefonda böyle görünür', 'This is how it looks on a phone') : L('Bilgisayarda böyle görünür', 'This is how it looks on a computer')}</h1>
         <p>${L('İki ekran birbirine bağlı. Müşteriniz sitede ne yaparsa, sizin ekranınızda hemen görünür. Deneyin.', 'The two screens are linked. Whatever your customer does on the site shows up on your screen right away. Try it.')}</p>
         ${phone ? '' : `<p class="c-ipucu">${L('Telefonu yan çevirirseniz ekranlar büyür.', 'Turn your phone sideways for a bigger view.')}</p>`}</div>
-        ${['site', 'panel'].map(id => `<figure class="cihaz" data-id="${id}"><figcaption>${name[id]}${phone ? '' : `<button type="button" data-buyut="${id}" aria-pressed="false">${icon('buyut')}<span>${L('Yakınlaştır', 'Zoom in')}</span></button>`}</figcaption><div class="c-kasa"><div class="c-ekran"><iframe title="${esc(name[id])}" src="${location.pathname.split('/').pop() || `${ORI_ADRES.demo(cfg.id)}.html`}?inner=1&lang=${ORI_DIL.kod}#${id}"></iframe></div></div></figure>`).join('')}`;
+        ${['site', 'panel'].map(id => `<figure class="cihaz" data-id="${id}"><figcaption>${name[id]}${phone ? '' : `<button type="button" data-buyut="${id}" aria-pressed="false">${icon('buyut')}<span>${L('Yakınlaştır', 'Zoom in')}</span></button>`}</figcaption><div class="c-kasa"><div class="c-ekran"><iframe title="${esc(name[id])}" src="${location.pathname.split('/').pop() || `${ORI_ADRES.demo(cfg.id)}.html`}?inner=1&lang=${ORI_DIL.kod}${['table', 'shop'].map(k => { const v = new URLSearchParams(location.search).get(k); return v ? `&${k}=${encodeURIComponent(v)}` : ''; }).join('')}#${id}"></iframe></div></div></figure>`).join('')}`;
       this.frames = $$('iframe', box);
     },
     // Çerçeve gerçek ekran ölçüsünde çizilir, sayfaya sığacak kadar küçültülür

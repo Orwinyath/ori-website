@@ -49,6 +49,7 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `klinik/rontgen-anlat.webp` | [Fotoğraf 5355709](https://www.pexels.com/photo/5355709/) | sayfasında |
 | `klinik/sohbet.webp` | [Fotoğraf 5622018](https://www.pexels.com/photo/5622018/) | sayfasında |
 | `restoran/kor.webp` | [Fotoğraf 4080534](https://www.pexels.com/photo/4080534/) | sayfasında |
+| `restoran/kapak-kor.webp`, `kapak-tahta.webp`, `kapak-brios.webp`, `kapak-uclu.webp`, `kapak-duman.webp`, `kapak-klasik.webp`, `kapak-bahce.webp`, `kapak-mantar.webp` (burgerler fonundan ayrıldı) | Fotoğraf [4080534](https://www.pexels.com/photo/4080534/), [38660122](https://www.pexels.com/photo/38660122/), [24595902](https://www.pexels.com/photo/24595902/), [28902884](https://www.pexels.com/photo/28902884/), [30500742](https://www.pexels.com/photo/30500742/), [15007045](https://www.pexels.com/photo/15007045/), [21820166](https://www.pexels.com/photo/21820166/) | sayfalarında |
 | `restoran/uclu.webp` | [Fotoğraf 24595902](https://www.pexels.com/photo/24595902/) | sayfasında |
 | `restoran/klasik.webp` | [Fotoğraf 30500742](https://www.pexels.com/photo/30500742/) | sayfasında |
 | `restoran/bahce.webp` | [Fotoğraf 15007045](https://www.pexels.com/photo/15007045/) | sayfasında |
@@ -60,6 +61,10 @@ Buradaki fotoğraf ve videolar Pexels'ten alındı, kırpıldı ve sıkıştır�
 | `restoran/limonata.webp` | [Fotoğraf 4134388](https://www.pexels.com/photo/4134388/) | sayfasında |
 | `restoran/cihan.webp` | [Fotoğraf 19420186](https://www.pexels.com/photo/19420186/) | sayfasında |
 | `restoran/ece.webp` | [Fotoğraf 19420183](https://www.pexels.com/photo/19420183/) | sayfasında |
+| `restoran/alev.webp` | [Fotoğraf 36782542](https://www.pexels.com/photo/36782542/) | sayfasında |
+| `restoran/sofra.webp` | [Fotoğraf 11344983](https://www.pexels.com/photo/11344983/) | sayfasında |
+| `restoran/salon.webp` | [Fotoğraf 19420182](https://www.pexels.com/photo/19420182/) | sayfasında |
+| `restoran/duman-izgara.webp` | [Fotoğraf 36782587](https://www.pexels.com/photo/36782587/) | sayfasında |
 | `restoran/duman.webp` | [Fotoğraf 28902884](https://www.pexels.com/photo/28902884/) | sayfasında |
 | `restoran/mantar.webp` | [Fotoğraf 21820166](https://www.pexels.com/photo/21820166/) | sayfasında |
 | `restoran/kofte.webp` | [Fotoğraf 36782550](https://www.pexels.com/photo/36782550/) | sayfasında |
